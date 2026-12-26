@@ -227,7 +227,7 @@ export function injectSsrMetadata(htmlTemplate: string, requestUrl: string): str
   const ogDesc = escapeHtml(seoConfig.ogDescription || seoConfig.description);
   const ogImg = seoConfig.ogImage || DEFAULT_OG_IMAGE;
   const ogType = seoConfig.ogType || "website";
-  const author = escapeHtml(seoConfig.author || "GoTrek Travels Dharchula Pithoragarh");
+  const author = escapeHtml(seoConfig.author || "Gotrek travels Pithoragarh");
   const robots = escapeHtml(seoConfig.robots || "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
 
   // Format dynamic Schema.org JSON-LD

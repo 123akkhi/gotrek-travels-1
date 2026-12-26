@@ -53,11 +53,11 @@ export const ADI_KAILASH_HOTELS: AccommodationStay[] = [
     id: "Gunji Dharchula",
     name: "Athithi Homestay",
     hindiName: "धारचूला रिवरसाइड ग्रैंड रिसॉर्ट",
-    tier: "premium",
-    tierBadge: "Premium Deluxe Hotel",
+    tier: "standard",
+    tierBadge: "Standard Deluxe Hotel",
     location: "Dharchula Base",
     altitude: "3,000 FT",
-    image: "/hotels/atithi homestay/atithi-homestay1.webp",
+    image: "/hotels/atithi homestay/atithi-homestay2.webp",
     rating: 4.9,
     reviewsCount: 210,
     packageInclusion: "Included in Premium 4x4 Package",
@@ -78,7 +78,7 @@ export const ADI_KAILASH_HOTELS: AccommodationStay[] = [
   },
   {
     id: "nabi-heritage-rung-cottage",
-    name: "Nabi Heritage Rung Deluxe Wooden Stay",
+    name: "Cp-Residency Heritage Rung Cottage",
     hindiName: "नाबी हेरिटेज रंग वुडन कॉटेज",
     tier: "premium",
     tierBadge: "Premium Deluxe Cottage",
@@ -112,7 +112,7 @@ export const ADI_KAILASH_HOTELS: AccommodationStay[] = [
     tierBadge: "Premium Deluxe Hotel",
     location: "Pithoragarh City",
     altitude: "5,350 FT",
-    image: "/hotels/gold petals/gold-petal-1.webp",
+    image: "/hotels/green hills/green-hills-1.webp",
     rating: 4.9,
     reviewsCount: 190,
     packageInclusion: "Included in Premium Package (Kathgodam/Pithoragarh)",
@@ -132,12 +132,12 @@ export const ADI_KAILASH_HOTELS: AccommodationStay[] = [
     description: "Sweeping  views over the kumaon hills with spacious doublle rooms and  a peacefull stay for premium yatris."
   },
   {
-    id: "Gunji homestay",
-    name: "Kuber Homestay",
+    id: "ishwar-homestay",
+    name: "Ishwar Homestay",
     tier: "standard",
     tierBadge: "Standard Village Homestay",
     location: "Nabi Heritage Village",
-    altitude: "10,200 FT",
+    altitude: "5,200 FT",
     image: "/hotels/ishwar/ishwar-1.webp",
     rating: 4.8,
     reviewsCount: 240,
@@ -155,7 +155,7 @@ export const ADI_KAILASH_HOTELS: AccommodationStay[] = [
     keyHighlights: [
       "Live with indigenous Rung mountain families and experience genuine warmth",
       "Piping hot Sattvik thali made with high-altitude organic valley grains",
-      "Clean sanitized bedding and clean western washrooms checked by GoTrek leads"
+      "Clean sanitized bedding and clean western washrooms checked by Gotrek leads"
     ],
     description: "The authentic heart of high-altitude yatra hospitality. Sleep in spotless, traditional stone-and-timber village homes where local families welcome yatris like sacred guests."
   },
@@ -188,7 +188,7 @@ export const ADI_KAILASH_HOTELS: AccommodationStay[] = [
   },
   {
     id: "Pithoragarh",
-    name: "Pithoragarh Valley",
+    name: "Maa Bhagwati Alpine Transit Stay",
     tier: "standard",
     tierBadge: "city base",
     location: "Pithoragarh(Head Quarter)",
@@ -215,14 +215,14 @@ export const ADI_KAILASH_HOTELS: AccommodationStay[] = [
     description: "The highest outpost on the Adi Kailash circuit. Specially engineered multi-layered weather shelter positioned just 2.5 km from the base of Lord Shiva's holy peak."
   },
   {
-    id: "kuti-village-stone-homestay",
-    name: "Kuti Village Ancient Heritage Homestay",
+    id: "Nabi-village-stone-homestay",
+    name: "Nabi Hills Homestay",
     hindiName: "कुटी ग्राम प्राचीन हेरिटेज होमस्टे",
-    tier: "standard",
-    tierBadge: "Standard Authentic Stay",
-    location: "Kuti Valley",
+    tier: "premium",
+    tierBadge: "Premium Authentic Stay",
+    location: "Nabi Village",
     altitude: "12,300 FT",
-    image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=720&q=75&fm=webp",
+    image: "/hotels/nabi homestay/nabi-homestay2.webp",
     rating: 4.8,
     reviewsCount: 110,
     packageInclusion: "Included in Extended Circuit Packages",
@@ -244,14 +244,13 @@ export const ADI_KAILASH_HOTELS: AccommodationStay[] = [
     description: "Step back in time in the last inhabited Indian village before the Indo-Tibetan border, sheltered by ancient stone walls, warm wood-fire stoves, and peerless serenity."
   },
   {
-    id: "vyas-valley-swiss-camps",
-    name: "Vyas Valley Alpine Swiss Glamping Resort",
-    hindiName: "व्यास वैली अल्पाइन स्विस ग्लैम्पिंग रिसॉर्ट",
+    id: "pithoragarh-rio-hotel",
+    name: "Rio Hotel Luxury Stay",
     tier: "premium",
     tierBadge: "Premium Luxury Glamping",
-    location: "Upper Gunji Helipad",
-    altitude: "10,600 FT",
-    image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=720&q=75&fm=webp",
+    location: "Pithoragarh Valley",
+    altitude: "02,600 FT",
+    image: "/hotels/rio hotel/rio-hotel2.webp",
     rating: 4.9,
     reviewsCount: 132,
     packageInclusion: "Included in VIP Helicopter / Luxury 4x4",
@@ -273,14 +272,14 @@ export const ADI_KAILASH_HOTELS: AccommodationStay[] = [
     description: "State-of-the-art alpine glamping tents constructed with heavy multi-layer wind insulation, private en-suite tiled bathrooms, and panoramic glass dining facing the Vyas peaks."
   },
   {
-    id: "kathgodam-gateway-heritage",
-    name: "Kathgodam Gateway Heritage Hotel",
-    hindiName: "काठगोदाम गेटवे हेरिटेज होटल",
+    id: "pithoragarh-pine-resort",
+    name: "Pithoragarh Pine Valley Resort",
+    hindiName: "पिथोराघर पाइन वैली रिसॉर्ट",
     tier: "premium",
     tierBadge: "Premium Gateway Hotel",
-    location: "Kathgodam Hub",
-    altitude: "1,800 FT",
-    image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=720&q=75&fm=webp",
+    location: "Pithoragarh Hub",
+    altitude: "2,500 FT",
+    image: "/hotels/pine resort/pine-resort1.webp",
     rating: 4.8,
     reviewsCount: 220,
     packageInclusion: "Included in All Premium Ex-Kathgodam Batches",
@@ -299,17 +298,17 @@ export const ADI_KAILASH_HOTELS: AccommodationStay[] = [
       "Express check-in and secure luggage locker room for extra city bags",
       "Lavish vegetarian dining preparing yatris for the sacred journey ahead"
     ],
-    description: "The premier staging hotel in Kathgodam foothills. Unwind after your train journey in plush air-conditioned rooms before meeting your GoTrek 4x4 convoy."
+    description: "The premier staging hotel in Kathgodam foothills. Unwind after your train journey in plush air-conditioned rooms before meeting your Gotrek 4x4 convoy."
   },
   {
-    id: "chaukori-panchachuli-retreat",
-    name: "Chaukori Himalayan Snow-View Retreat",
-    hindiName: "चौकोड़ी हिमालयन स्नो-व्यू रिट्रीट",
+    id: "pithoragarh-satkar-hotel",
+    name: "Hotel Satkar",
+    hindiName: "पिथोराघर हिमालयन स्नो-व्यू रिट्रीट",
     tier: "premium",
     tierBadge: "Premium Mountain Retreat",
-    location: "Chaukori Pine Ridge",
-    altitude: "6,600 FT",
-    image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=720&q=75&fm=webp",
+    location: "Pithoragarh Valley",
+    altitude: "2,600 FT",
+    image: "/hotels/premium/pithoragarh/satkar-1.webp",
     rating: 4.9,
     reviewsCount: 175,
     packageInclusion: "Included in Extended Kumaon Heritage Package",
@@ -331,14 +330,14 @@ export const ADI_KAILASH_HOTELS: AccommodationStay[] = [
     description: "Nestled amidst tea gardens and fragrant pine ridges in Chaukori, offering jaw-dropping unobstructed panoramas of Nanda Devi and Panchachuli."
   },
   {
-    id: "garbyang-heritage-lodge",
-    name: "Garbyang Heritage Travelers Lodge",
-    hindiName: "गर्ब्यांग हेरिटेज ट्रेवलर्स लॉज",
+    id: "hotel-gold-petal",
+    name: "Hotel Gold Petal",
+    hindiName: "पिथोराघर गोल्ड पेटल होटल",
     tier: "standard",
     tierBadge: "Standard Mountain Lodge",
     location: "Garbyang Village",
-    altitude: "7,800 FT",
-    image: "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=720&q=75&fm=webp",
+    altitude: "2,500 FT",
+    image: "/hotels/gold petals/gold-petal-1.webp",
     rating: 4.7,
     reviewsCount: 95,
     packageInclusion: "Included in Standard Yatra Package",
@@ -359,93 +358,7 @@ export const ADI_KAILASH_HOTELS: AccommodationStay[] = [
     ],
     description: "An authentic alpine stopover steeped in Indo-Tibetan trade history. Offers sturdy timber architecture, clean beds, and nourishing hot meals."
   },
-  {
-    id: "budhi-pine-yatri-camp",
-    name: "Budhi High-Pine Homestay & Yatri Halt",
-    hindiName: "बूढ़ी हाई-पाइन होमस्टे एवं यात्री पड़ाव",
-    tier: "standard",
-    tierBadge: "Standard Transit Stay",
-    location: "Budhi Ascent Halt",
-    altitude: "8,900 FT",
-    image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=720&q=75&fm=webp",
-    rating: 4.6,
-    reviewsCount: 88,
-    packageInclusion: "Included in Standard Yatra Package",
-    roomType: "Cozy Wooden Bunk & Family Rooms",
-    sharingType: "Triple / Multi Sharing",
-    amenities: [
-      "Quilted Thermal Bedding",
-      "Clean Western Toilet",
-      "Hot Bucket Water",
-      "Wood Fire Dining Area",
-      "Mineral Spring Water",
-      "ITBP Coordination Desk"
-    ],
-    keyHighlights: [
-      "Vital acclimatization stop located right before the steep Chhialekh climb",
-      "Calming sounds of gushing glacial stream and towering pine canopies",
-      "Nourishing hot Dal, Rice, Subzi, and Phulkas served continuously"
-    ],
-    description: "Peaceful alpine haven positioned at the base of the thrilling Chhialekh zig-zag pass, providing crucial rest and hydration before climbing past 10,000 feet."
-  },
-  {
-    id: "dharchula-kailash-yatri-bhawan",
-    name: "Dharchula Kailash Yatri Bhawan",
-    hindiName: "धारचूला कैलाश यात्री भवन",
-    tier: "standard",
-    tierBadge: "Standard Pilgrim Bhawan",
-    location: "Dharchula Market",
-    altitude: "3,000 FT",
-    image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=720&q=75&fm=webp",
-    rating: 4.7,
-    reviewsCount: 160,
-    packageInclusion: "Included in Standard Yatra Package",
-    roomType: "Clean Double & Triple Sharing Rooms",
-    sharingType: "Triple Sharing",
-    amenities: [
-      "Western Clean Bathrooms",
-      "24/7 Running Water & Geyser",
-      "Large Satsang / Prayer Hall",
-      "Sattvik Pure Veg Kitchen",
-      "Permit Verification Counter",
-      "Luggage Storage"
-    ],
-    keyHighlights: [
-      "Walkable distance to SDM Dharchula permit office and local market",
-      "Specialized prayer hall for Morning Shiv Aarti before departures",
-      "Sanitized rooms with dedicated locker storage for non-trekking gear"
-    ],
-    description: "Clean, purpose-built pilgrim accommodation in Dharchula town offering comfortable beds, dependable hot water, and a peaceful prayer hall for yatris."
-  },
-  {
-    id: "kalapani-border-view-rest",
-    name: "Kalapani Kali Mandir Pilgrim Rest",
-    hindiName: "कालापानी काली मंदिर विश्राम गृह",
-    tier: "standard",
-    tierBadge: "High-Altitude Sacred Stay",
-    location: "Kalapani Kali Temple",
-    altitude: "11,800 FT",
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=720&q=75&fm=webp",
-    rating: 4.8,
-    reviewsCount: 115,
-    packageInclusion: "Included in All Adi Kailash & Om Parvat Yatras",
-    roomType: "Alpine Insulated Yatri Dormitory",
-    sharingType: "Multi-Bed Heated Dorm",
-    amenities: [
-      "Thick Feather Quilts",
-      "24/7 ITBP Medical Post Nearby",
-      "Hot Kali Spring Darshan Access",
-      "Fresh Khichdi & Halwa Prasad",
-      "Oxygen Concentrators on Standby",
-      "Sacred Temple Aarti Entry"
-    ],
-    keyHighlights: [
-      "Located adjacent to the divine origin shrine of the sacred Kali River",
-      "Immediate assistance from ITBP high-altitude paramedical staff",
-      "Magnificent vistas of Mount Vyas and the historic ancient pine groves"
-    ],
-    description: "A deeply spiritual high-altitude transit stay next to the sacred Kali Temple origin spring at 11,800 ft, featuring warm thermal quilts and emergency oxygen readiness."
-  }
+  
 ];
 
 export const HOTELS_BY_LOCATION: LocationHotels[] = [

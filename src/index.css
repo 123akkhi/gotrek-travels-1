@@ -16,11 +16,16 @@
     background-color: #FDFBF7;
     color: #1E293B;
     font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    @apply antialiased selection:bg-amber-600 selection:text-white;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overscroll-behavior-y: none;
     touch-action: manipulation;
+  }
+
+  body::selection,
+  body *::selection {
+    background-color: #d97706;
+    color: #fff;
   }
 
   /* Prevent iOS Safari automatic zoom on form input focus and ensure crystal-clear text */
@@ -97,9 +102,6 @@
   img {
     max-width: 100%;
     height: auto;
-    /* Prevent image repaint flicker & enable async decoding */
-    transform: translateZ(0);
-    backface-visibility: hidden;
   }
 
   /* Optimized modal backdrop & prevent scroll bleed */
@@ -137,16 +139,12 @@
 }
 
 .smooth-page-wrapper {
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
-  will-change: transform, opacity;
   min-height: 100vh;
 }
 
-/* Below-the-fold fast rendering with native content-visibility */
+/* Keep below-the-fold sections painted stably without blank-frame flashing */
 .fast-section {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 650px;
+  position: relative;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -181,18 +179,15 @@
   border-radius: 9999px;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
-  transform: translateZ(0);
-  backface-visibility: hidden;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .btn-smooth:hover {
-  transform: translateY(-1px) translateZ(0);
+  transform: translateY(-1px);
 }
 
 .btn-smooth:active {
-  transform: scale(0.97) translateY(0) translateZ(0);
+  transform: scale(0.97) translateY(0);
 }
 
 .btn-smooth-primary {
@@ -327,8 +322,6 @@
 /* Smooth motion utilities */
 .smooth-hover {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  transform: translateZ(0);
-  backface-visibility: hidden;
 }
 
 /* Reveal utility */
@@ -458,6 +451,7 @@
   background-size: 200% 100%;
   animation: textShimmer 3s ease-in-out infinite;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -482,10 +476,10 @@
   background-size: 200% auto;
   color: #FEF08A;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: textFlowWave 3.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   display: inline-block;
-  will-change: background-position;
 }
 
 .flowing-shimmer-white {
@@ -498,10 +492,10 @@
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: textFlowWave 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   display: inline-block;
-  will-change: background-position;
 }
 
 .flowing-shimmer-amber {
@@ -515,10 +509,10 @@
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: textFlowWave 3.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   display: inline-block;
-  will-change: background-position;
 }
 
 .flowing-shimmer-crimson {
@@ -532,10 +526,10 @@
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: textFlowWave 3.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   display: inline-block;
-  will-change: background-position;
 }
 
 .text-flow-glow {
@@ -580,3 +574,225 @@
 .menu-brand-gradient {
   background: linear-gradient(135deg, #E8590C 0%, #F76707 50%, #D9480F 100%);
 }
+
+/* ─────────────────────────────────────────────────────────────
+   FESTIVE CHRISTMAS & NEW YEAR SNOWFALL (COMPOSITOR-ONLY)
+   ───────────────────────────────────────────────────────────── */
+@keyframes festive-snowfall {
+  0% {
+    transform: translate3d(0, -16px, 0);
+  }
+  50% {
+    transform: translate3d(18px, 52vh, 0);
+  }
+  100% {
+    transform: translate3d(-10px, 105vh, 0);
+  }
+}
+
+.festive-snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(254, 243, 199, 0.4) 100%);
+  animation-name: festive-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+@keyframes hero-snow-fall-a {
+  0% {
+    transform: translate3d(0px, -20px, 0);
+  }
+  25% {
+    transform: translate3d(16px, 165px, 0);
+  }
+  50% {
+    transform: translate3d(-8px, 345px, 0);
+  }
+  75% {
+    transform: translate3d(14px, 520px, 0);
+  }
+  100% {
+    transform: translate3d(-4px, 700px, 0);
+  }
+}
+
+@keyframes hero-snow-fall-b {
+  0% {
+    transform: translate3d(0px, -20px, 0);
+  }
+  25% {
+    transform: translate3d(-18px, 170px, 0);
+  }
+  50% {
+    transform: translate3d(12px, 355px, 0);
+  }
+  75% {
+    transform: translate3d(-14px, 530px, 0);
+  }
+  100% {
+    transform: translate3d(6px, 700px, 0);
+  }
+}
+
+.hero-snowflake {
+  position: absolute;
+  top: -18px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 38% 35%,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(241, 247, 255, 0.96) 58%,
+    rgba(219, 234, 254, 0.72) 100%
+  );
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.32),
+    0 0 5px rgba(255, 255, 255, 0.7);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.hero-snowflake--bold {
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(226, 236, 248, 0.98) 62%,
+    rgba(148, 163, 184, 0.78) 100%
+  );
+  box-shadow:
+    0 1px 4px rgba(15, 23, 42, 0.5),
+    0 0 2px rgba(30, 41, 59, 0.38);
+}
+
+.hero-snowflake--a {
+  animation-name: hero-snow-fall-a;
+}
+
+.hero-snowflake--b {
+  animation-name: hero-snow-fall-b;
+}
+
+.festive-emoji-fall {
+  position: absolute;
+  top: -28px;
+  line-height: 1;
+  user-select: none;
+  animation-name: festive-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+@keyframes santa-run-across {
+  0% {
+    transform: translate3d(-60px, 0, 0);
+  }
+  12% {
+    transform: translate3d(8%, -4px, 0);
+  }
+  24% {
+    transform: translate3d(20%, 0, 0);
+  }
+  36% {
+    transform: translate3d(34%, -5px, 0);
+  }
+  48% {
+    transform: translate3d(48%, 0, 0);
+  }
+  60% {
+    transform: translate3d(62%, -4px, 0);
+  }
+  72% {
+    transform: translate3d(76%, 0, 0);
+  }
+  84% {
+    transform: translate3d(90%, -4px, 0);
+  }
+  100% {
+    transform: translate3d(calc(100% + 40px), 0, 0);
+  }
+}
+
+.santa-runner-track {
+  position: relative;
+  overflow: hidden;
+}
+
+.santa-runner-sprite {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  line-height: 1;
+  white-space: nowrap;
+  will-change: transform;
+  animation: santa-run-across 8.5s linear infinite;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 640px) {
+  .santa-runner-sprite {
+    animation-duration: 7.2s;
+  }
+}
+
+@keyframes gift-hop {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(5deg);
+  }
+}
+
+.gift-bounce {
+  display: inline-block;
+  animation: gift-hop 0.85s ease-in-out infinite;
+}
+
+@keyframes tree-glow-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.tree-twinkle {
+  display: inline-block;
+  animation: tree-glow-pulse 2.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-snowflake,
+  .hero-snowflake,
+  .festive-emoji-fall {
+    display: none !important;
+  }
+
+  .santa-runner-sprite {
+    animation: none !important;
+    width: auto !important;
+    left: 50% !important;
+    transform: translate3d(-50%, 0, 0) !important;
+  }
+
+  .gift-bounce,
+  .tree-twinkle {
+    animation: none !important;
+  }
+}
+
+
+

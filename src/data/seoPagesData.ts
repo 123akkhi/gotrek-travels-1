@@ -226,7 +226,7 @@ export const SEO_PAGES: SeoPageData[] = [
     readTime: "5 min read",
     keyFacts: [
       { label: "Partner Category", value: "Travel Agents, DMCs, Tour Leaders, Corporate Operators" },
-      { label: "B2B Discount", value: "Up to 25% Off Retail Tariffs" },
+      { label: "B2B Tariff", value: "Confidential — Not Disclosed Publicly" },
       { label: "White Labeling", value: "Your Brand Name on Vehicle Banners & Vouchers" },
       { label: "Support Officer", value: "Captain Devendra (B2B Desk Manager Dharchula)" }
     ],
@@ -239,7 +239,7 @@ export const SEO_PAGES: SeoPageData[] = [
       heading: "Exclusive B2B Agent Privileges",
       description: "Why 80+ Indian Travel Agencies Partner With GoTrek Ground Team in Dharchula:",
       perks: [
-        "Confidential B2B Price Matrix with maximum agent margins.",
+        "Confidential B2B Price Matrix shared privately only with verified travel partners.",
         "100% White-Label Service: Vehicles, briefing banners, and local guides represent YOUR agency name.",
         "Dedicated B2B Desk WhatsApp Group for live batch tracking, photo sharing & vehicle updates.",
         "Guaranteed SDM Inner Line Permit filing & fast-track medical clearance at Dharchula hospital.",
@@ -247,21 +247,22 @@ export const SEO_PAGES: SeoPageData[] = [
       ]
     },
     tableData: {
-      title: "GoTrek B2B Agent Commission & Pricing Slab (2027 Season)",
-      headers: ["Batch Size / Season", "Retail Price / Yatri", "B2B Partner Rate", "Agent Profit Margin"],
+      title: "GoTrek B2B Partner Rate Access (2027 Season — Undisclosed Publicly)",
+      headers: ["Package / Batch Type", "Availability", "B2B Partner Rate", "How to Request"],
       rows: [
-        ["Fixed Departure (1-5 Yatris)", "₹24,500", "₹18,500", "₹6,000 / Yatri"],
-        ["Group Departure (6-12 Yatris)", "₹22,500", "₹16,500", "₹6,000 / Yatri"],
-        ["Custom Private Vehicle (4x4)", "₹28,000", "₹21,000", "₹7,000 / Yatri"],
-        ["Helicopter VIP Circuit", "₹55,000", "₹45,000", "₹10,000 / Yatri"]
+        ["Fixed Departure (1–5 Yatris)", "Open · 2027 Season", "Not Disclosed — Shared Privately", "Submit B2B Form / WhatsApp"],
+        ["Group Departure (6–12+ Yatris)", "Open · 2027 Season", "Not Disclosed — Shared Privately", "Submit B2B Form / WhatsApp"],
+        ["Custom Private Vehicle (4x4)", "On-Demand Allocation", "Not Disclosed — Shared Privately", "Submit B2B Form / WhatsApp"],
+        ["Helicopter VIP Circuit", "Limited Priority Slots", "Not Disclosed — Shared Privately", "Submit B2B Form / WhatsApp"]
       ]
     },
     highlights: [
-      "Direct direct contact with Pithoragarh headquarters (No middleman broker).",
+      "Direct contact with Pithoragarh headquarters (No middleman broker).",
       "Instant booking confirmation vouchers with customized client logo branding.",
       "Dedicated 24/7 B2B duty manager stationed at SDM office Dharchula."
     ],
     faqs: [
+      { q: "Why are B2B partner rates not listed publicly?", a: "To protect our partner agencies' pricing and confidentiality, net B2B rates and slabs are never published online. Verified travel agents and DMCs receive the private rate sheet directly via WhatsApp or email." },
       { q: "How can my travel agency register as a GoTrek B2B partner?", a: "Fill out the B2B registration form on this page or text our B2B Desk Officer on WhatsApp (+91 72482 85767) with your GST / Travel License details." },
       { q: "Do you provide white-label client management?", a: "Yes. Our local drivers and trip coordinators will receive your guests holding your agency's name placard and provide complete white-label service." }
     ]

@@ -418,7 +418,7 @@ export async function generateItineraryPdf(data: ItineraryPdfData) {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(6.5);
     doc.setTextColor(slate600[0], slate600[1], slate600[2]);
-    doc.text("GoTrek Travels • Pithoragarh HQ • +91 72482 85767 • gotrek.in", marginX, footerY + 1);
+    doc.text("Gotrek travels • Pithoragarh HQ • +91 72482 85767 • gotrek.in", marginX, footerY + 1);
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(6.5);

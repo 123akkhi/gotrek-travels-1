@@ -14,7 +14,7 @@ export interface MedicalPassData {
   clearedStatus: "VERIFIED_READY_TO_GO" | "CONDITIONAL_PHYSICIAN_CLEARANCE";
 }
 
-const BRAND_NAME = "GoTrek Travels (Pithoragarh & Dharchula)";
+const BRAND_NAME = "Gotrek travels (Pithoragarh & Dharchula)";
 const REG_DETAILS = "UTDB Reg: UK/PITH/YATRA/2024/0981 • SDM Dharchula Liaison";
 const BASE_CAMP = "Transit Hub, Near SDM Office, Dharchula Base Camp, Pithoragarh, Uttarakhand";
 const HELPLINE = "+91 72482 85767 • mailgotrek@gmail.com";

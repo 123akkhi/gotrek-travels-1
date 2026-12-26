@@ -1,4 +1,4 @@
-// High performance, silk-smooth Framer Motion animation presets for GoTrek Travels
+// High performance, silk-smooth Framer Motion animation presets for Gotrek travels
 
 export const pageSlideVariants = {
   initial: {

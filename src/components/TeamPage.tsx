@@ -63,22 +63,10 @@ const ALL_TEAM_MEMBERS: TeamMember[] = [
     bio: "Manages our dedicated fleet of 45+ 4x4 Mahindra Scorpios and Boleros with seasoned Kumaoni drivers trained in high-altitude mountain navigation, snow chains, and emergency repair.",
     highlights: ["45+ Dedicated 4x4 Bolero Vehicles", "Snow & Landslide Rescue Certified", "Daily Vehicle Safety Audits"]
   },
-  {
-    id: "Priyanka",
-    name: "Priyanka",
-    role: "Head of Pilgrim Relations & Yatra Sales Director",
-    category: "marketing-sales",
-    location: "Dehradun, Rishikesh & Pithoragarh HQ",
-    experience: "4+ Years",
-    avatar: "/images/team/team7.webp",
-    specialty: "Senior Citizen Guidance, Custom Batches & Advisory",
-    badge: "Sales & Pilgrim Relations Lead",
-    bio: "Leads our direct yatra consultation desk. Has assisted over 6,000 pilgrims with custom itineraries, altitude acclimation plans, senior citizen clearance forms, and seamless booking consultations.",
-    highlights: ["Senior Citizen Yatra Consultations", "Customized Family & Ashram Batches", "Direct WhatsApp Itinerary Quotations"]
-  },
+  
   {
     id: "Akshay Kumar",
-    name: "Rohit Verma",
+    name: "Akshay Kumar",
     role: "Head of Digital Marketing & Himalayan Media Outreach",
     category: "marketing-sales",
     location: "Pithoragarh HQ & Delhi NCR",

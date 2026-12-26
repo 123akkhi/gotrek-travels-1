@@ -1281,7 +1281,7 @@ export const DEFAULT_BLOG_ARTICLES: BlogArticle[] = [
           "In contrast, the entire 8-Day All-Inclusive Adi Kailash & Om Parvat Yatra by 4x4 SUV from Kathgodam/Pantnagar ranges between ₹38,000 and ₹48,000 per person — nearly 80% more affordable while providing warm heritage homestays, authentic pure vegetarian cuisine, and dedicated local Sherpas.",
         ],
         bulletPoints: [
-          "Mt. Kailash Mansarovar (Tibet Overland / Aerial Circuit): ₹2,50,000 – ₹3,80,000 per person (14 to 18 Days)",
+          "Mt. Kailash Mansarovar (Tibet Overland / Aerial Circuit): ₹2,55,000 – ₹3,80,000 per person (14 to 18 Days)",
           "Adi Kailash & Om Parvat (Uttarakhand Route): ₹38,000 – ₹48,000 per person (7 to 8 Days All-Inclusive)",
           "Kedarnath + Adi Kailash Combo: ₹65,000 – ₹80,000 per person",
         ],

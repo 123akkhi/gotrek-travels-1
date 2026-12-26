@@ -366,7 +366,7 @@ const ALL_CIRCUIT_PACKAGES: CircuitPackage[] = [
     title: "Kailash Mansarovar Overland Parikrama",
     location: "Kathmandu / Lipulekh → Mansarovar Lake → Mt. Kailash",
     duration: "14D / 13N",
-    price: "₹2,50,000",
+    price: "₹2,55,000",
     slug: "kailash-mansarovar",
     type: "destination",
     image: "/images/destinations/kailash-mansarovar-1.webp",

@@ -36,17 +36,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     badge: "Safety Fleet Lead",
     bio: "Manages our fleet of 4x4 Mahindra Scorpios and Boleros with seasoned Kumaoni drivers trained in high-altitude mountain navigation.",
   },
-  {
-    name: "Priyanka",
-    role: "Head of Pilgrim Relations & Yatra Sales Director",
-    category: "marketing-sales",
-    location: "Dehradun, Rishikesh & Pithoragarh HQ",
-    experience: "8+ Years",
-    avatar: "/images/team/team7.webp",
-    specialty: "Senior Citizen Guidance, Custom Batches & Advisory",
-    badge: "Sales & Pilgrim Relations Lead",
-    bio: "Leads our direct yatra consultation desk. Has assisted over 6,000 pilgrims with custom itineraries, altitude acclimation plans, and family batch bookings.",
-  },
+  
   {
     name: "Neelam",
     role: "Head of Digital Marketing & Himalayan Media Outreach",
@@ -58,17 +48,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     badge: "Growth & Brand Strategy Lead",
     bio: "Spearheads pan-India awareness for the sacred Adi Kailash & Om Parvat pilgrimage. Directs ground video broadcasts, weather alerts, and pilgrim docuseries.",
   },
-  {
-    name: "Priyanka",
-    role: "Senior Corporate & Group Sales Specialist",
-    category: "marketing-sales",
-    location: "Rishikesh, Haridwar & Pithoragarh",
-    experience: "5+ Years",
-    avatar: "/images/team/team7.webp",
-    specialty: "Ashram Trusts, Corporate Retreats & B2B Alliances",
-    badge: "Group Sales Specialist",
-    bio: "Dedicated to organizing customized group pilgrimages for spiritual trusts and corporate groups with dedicated 4x4 convoys and private catering.",
-  },
+  
   {
     name: "Deepak Singh Mehta",
     role: "Lead High-Altitude Guide & Alpine Safety Manager",

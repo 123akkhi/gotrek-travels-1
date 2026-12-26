@@ -15,13 +15,41 @@ import { PageBreadcrumbs } from './PageBreadcrumbs';
 import { TravelQuickActionStrip } from './TravelQuickActionStrip';
 import { BlurUpImage } from './BlurUpImage';
 import { getDestinationBlurPlaceholder } from '../utils/blurPlaceholders';
+import {
+  AltitudeProfileSection,
+  Departures2027Table,
+  HealthFitnessSection,
+  KAILASH_DAY_IMAGES,
+  KailashGallerySection,
+  KailashRouteMapSection,
+  KeyFactsGrid,
+  PaymentAndBookingSection,
+  VisaProcessSection,
+  WhyGotrekSection,
+  YatraKitGrid
+} from './KailashMansarovarSections';
+import { AdiKailashCalendar2027 } from './AdiKailashCalendar 2027';
+import {
+  CHAR_DHAM_DAY_VISUALS,
+  CharDhamBatchesSection,
+  CharDhamBriefItinerarySection,
+  CharDhamKedarnathTrekBanner,
+  CharDhamKeyInfoSection,
+  CharDhamPaymentSection,
+  CharDhamRegistrationSection,
+  CharDhamRouteMapSection,
+  CharDhamTermsSection,
+  CharDhamTransitSection,
+  CharDhamTrekPrepAndGoodToKnow,
+} from './CharDhamSections';
+import { AdiKailashPriceChart2027, DarmaValleyPriceChart2027 } from './PriceList2027Sections';
 
 // Lazy-load heavy non-critical modals and sections to slash TBT and initial bundle execution
 const RazorpayCheckoutModal = lazy(() =>
   import('./RazorpayCheckoutModal').then(m => ({ default: m.RazorpayCheckoutModal }))
 );
 const HotelsAccommodationSection = lazy(() =>
-  import('./HotelsAccommodationSection')
+  import('./HotelsAccommodationSection').then(m => ({ default: m.default }))
 );
 const YatraWeatherCard = lazy(() =>
   import('./YatraWeatherCard').then(m => ({ default: m.YatraWeatherCard }))
@@ -44,7 +72,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
   onSelectPackage,
   onOpenInquiry,
 }) => {
-  const [activeTab, setActiveTab] = useState<'overview' | 'spots' | 'itinerary' | 'weather' | 'clothing' | 'permits' | 'faqs' | 'hotels'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'spots' | 'itinerary' | 'batches' | 'calendar2027' | 'gallery' | 'weather' | 'clothing' | 'permits' | 'payment' | 'faqs' | 'hotels'>('overview');
   const [openDay, setOpenDay] = useState<number | null>(1);
   const [isRazorpayOpen, setIsRazorpayOpen] = useState(false);
 
@@ -78,6 +106,10 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
     { id: 'permits', label: isHimachal ? 'Permits & Guidelines' : 'Inner Line Permits & Rules', icon: FileText },
     { id: 'faqs', label: 'FAQs & Guidelines', icon: HelpCircle },
   ];
+
+  const isKailash2027 = dest.slug === 'kailash-mansarovar';
+  const isCharDham2027 = dest.slug === 'chardham-yatra';
+  const isDarmaValley = dest.slug === 'darma-valley';
 
   return (
     <motion.div 
@@ -188,7 +220,9 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
               <div className="text-[10px] uppercase font-bold text-amber-300 flex items-center gap-1">
                 <ShieldCheck size={12} /> Permit Status
               </div>
-              <div className="font-bold text-xs sm:text-sm text-emerald-300">100% SDM Managed</div>
+              <div className="font-bold text-xs sm:text-sm text-emerald-300">
+                {dest.permitBadgeLabel || '100% SDM Managed'}
+              </div>
             </div>
           </motion.div>
         </div>
@@ -230,8 +264,49 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                 : 'bg-[#F5F2ED] text-[#5A5A40] hover:bg-[#E6E2D3]'
             }`}
           >
-            Day-Wise Itinerary ({dest.itinerary.length} Days)
+            Day-Wise Itinerary ({isCharDham2027 ? 'Days 0–10' : `${dest.itinerary.length} Days`})
           </button>
+
+          {dest.batches && dest.batches.length > 0 && (
+            <button
+              onClick={() => setActiveTab('batches')}
+              className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                activeTab === 'batches'
+                  ? 'bg-amber-900 text-white shadow-2xs'
+                  : 'bg-amber-100 text-amber-950 hover:bg-amber-200 border border-amber-300'
+              }`}
+            >
+              <Calendar size={14} className={activeTab === 'batches' ? 'text-amber-300' : 'text-amber-700'} />
+              <span>2027 Batches ({dest.batches.length})</span>
+            </button>
+          )}
+
+          {isKailash2027 && (
+            <button
+              onClick={() => setActiveTab('gallery')}
+              className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                activeTab === 'gallery'
+                  ? 'bg-[#1E293B] text-white shadow-2xs'
+                  : 'bg-[#F5F2ED] text-[#5A5A40] hover:bg-[#E6E2D3]'
+              }`}
+            >
+              <span>Photo Gallery (17)</span>
+            </button>
+          )}
+
+          {isAdiKailash && (
+            <button
+              onClick={() => setActiveTab('calendar2027')}
+              className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                activeTab === 'calendar2027'
+                  ? 'bg-[#1B2A4A] text-[#F5C563] shadow-2xs'
+                  : 'bg-amber-100 text-amber-950 hover:bg-amber-200 border border-amber-300'
+              }`}
+            >
+              <Calendar size={14} className={activeTab === 'calendar2027' ? 'text-[#F5C563]' : 'text-amber-700'} />
+              <span>2027 Calendar (65)</span>
+            </button>
+          )}
 
           {isAdiKailash && (
             <button
@@ -279,12 +354,26 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                 : 'bg-[#F5F2ED] text-[#5A5A40] hover:bg-[#E6E2D3]'
             }`}
           >
-            Inner Line Permits (ILP)
+            {dest.visaProcess ? 'Documents & Group Visa' : isCharDham2027 ? 'Char Dham Registration Guide' : 'Inner Line Permits (ILP)'}
           </button>
+
+          {dest.bankDetails && (
+            <button
+              onClick={() => setActiveTab('payment')}
+              className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                activeTab === 'payment'
+                  ? 'bg-[#1E293B] text-amber-300 shadow-2xs'
+                  : 'bg-[#F5F2ED] text-[#5A5A40] hover:bg-[#E6E2D3]'
+              }`}
+            >
+              <CreditCard size={14} />
+              <span>Payment & Booking</span>
+            </button>
+          )}
 
           <button
             onClick={() => setActiveTab('faqs')}
-            className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
+            className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
               activeTab === 'faqs'
                 ? 'bg-[#1E293B] text-white shadow-2xs'
                 : 'bg-[#F5F2ED] text-[#5A5A40] hover:bg-[#E6E2D3]'
@@ -312,10 +401,93 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                 </p>
 
                 <div className="p-4 rounded-2xl bg-[#F5F2ED] border-l-4 border-amber-700 text-xs text-[#1E293B] space-y-1 italic">
-                  <div className="font-bold not-italic uppercase tracking-wider text-amber-900">Spiritual Significance</div>
+                  <div className="font-bold not-italic uppercase tracking-wider text-amber-900">
+                    {dest.visaProcess ? 'Know Before You Go' : 'Spiritual Significance'}
+                  </div>
                   <p>{dest.spiritualSignificance}</p>
                 </div>
               </div>
+
+              {dest.keyFacts && dest.keyFacts.length > 0 && (
+                <KeyFactsGrid facts={dest.keyFacts} />
+              )}
+
+              {isKailash2027 && <WhyGotrekSection />}
+
+              {dest.yatraKit && dest.yatraKit.length > 0 && (
+                <YatraKitGrid kit={dest.yatraKit} />
+              )}
+
+              {dest.altitudeProfile && dest.parikramaStats && (
+                <AltitudeProfileSection
+                  profile={dest.altitudeProfile}
+                  stats={dest.parikramaStats}
+                />
+              )}
+
+              {isKailash2027 && <KailashRouteMapSection />}
+
+              {isCharDham2027 && (
+                <>
+                  <CharDhamKeyInfoSection onSelectDestination={onSelectDestination} />
+                  <CharDhamRouteMapSection />
+                  <CharDhamBriefItinerarySection
+                    onJumpToDay={(day) => {
+                      setOpenDay(day);
+                      setActiveTab('itinerary');
+                    }}
+                  />
+                  <CharDhamTransitSection />
+                </>
+              )}
+
+              {isAdiKailash && (
+                <>
+                  <div className="p-6 sm:p-8 rounded-[28px] bg-white border border-[#E6E2D3] shadow-2xs">
+                    <AdiKailashPriceChart2027
+                      onSelectRate={(summary) => {
+                        if (onOpenInquiry) {
+                          onOpenInquiry(summary);
+                        } else {
+                          window.open(
+                            `https://wa.me/917248285767?text=${encodeURIComponent(`Hello GoTrek Team, I would like to book: ${summary}`)}`,
+                            '_blank'
+                          );
+                        }
+                      }}
+                    />
+                  </div>
+                  <AdiKailashCalendar2027
+                    onReserveDate={(label: string) => {
+                      if (onOpenInquiry) {
+                        onOpenInquiry(`${dest.title} — ${label}`);
+                      } else {
+                        window.open(
+                          `https://wa.me/917248285767?text=${encodeURIComponent(`Hello GoTrek Team, I would like to reserve a seat for ${dest.title} — ${label}.`)}`,
+                          '_blank'
+                        );
+                      }
+                    }}
+                  />
+                </>
+              )}
+
+              {isDarmaValley && (
+                <div className="p-6 sm:p-8 rounded-[28px] bg-white border border-[#E6E2D3] shadow-2xs">
+                  <DarmaValleyPriceChart2027
+                    onSelectRate={(summary) => {
+                      if (onOpenInquiry) {
+                        onOpenInquiry(summary);
+                      } else {
+                        window.open(
+                          `https://wa.me/917248285767?text=${encodeURIComponent(`Hello GoTrek Team, I would like to book: ${summary}`)}`,
+                          '_blank'
+                        );
+                      }
+                    }}
+                  />
+                </div>
+              )}
 
               {/* Famous Spots & Sacred Landmarks Component */}
               {dest.famousSpots && dest.famousSpots.length > 0 && (
@@ -348,8 +520,8 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                 <YatraWeatherCard slug={dest.slug} onOpenInquiry={onOpenInquiry} />
               </Suspense>
 
-              {/* 4 Sacred Dhams Complete Detailed Breakdown */}
-              {(dest.slug === 'chardham-yatra' || dest.slug.includes('dham')) && (
+              {/* 4 Sacred Dhams Complete Detailed Breakdown (for individual/other Dham pages) */}
+              {!isCharDham2027 && dest.slug.includes('dham') && (
                 <div className="p-6 sm:p-8 rounded-[28px] bg-[#FFFDF9] border border-amber-300 space-y-6 shadow-sm">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-200/80 pb-4">
                     <div>
@@ -533,6 +705,8 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                   </div>
                 </div>
               </div>
+
+              {isCharDham2027 && <CharDhamTermsSection />}
             </div>
           )}
 
@@ -602,7 +776,109 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
 
                       {isOpen && (
                         <div className="p-5 pt-0 border-t border-[#E6E2D3]/60 space-y-3 text-xs bg-[#FDFBF7]">
+                          {isKailash2027 && KAILASH_DAY_IMAGES[day.day] && (
+                            <div className="pt-3 space-y-1.5">
+                              <div className="rounded-2xl overflow-hidden border border-[#E6E2D3] aspect-[16/10] bg-[#FAF6EF]">
+                                <img
+                                  src={KAILASH_DAY_IMAGES[day.day].image}
+                                  alt={KAILASH_DAY_IMAGES[day.day].caption}
+                                  loading="lazy"
+                                  referrerPolicy="no-referrer"
+                                  className="w-full h-full object-cover"
+                                />
+                              </div>
+                              <div className="text-[11px] text-[#5A5A40] italic">
+                                {KAILASH_DAY_IMAGES[day.day].caption}
+                              </div>
+                            </div>
+                          )}
+
+                          {isCharDham2027 && CHAR_DHAM_DAY_VISUALS[day.day] && (
+                            <div className="pt-3 space-y-3">
+                              <div className="rounded-2xl overflow-hidden border border-[#E6E2D3] bg-[#18181B] grid grid-cols-1 sm:grid-cols-2">
+                                <div className="aspect-[16/10] sm:aspect-auto sm:min-h-[210px] overflow-hidden">
+                                  <img
+                                    src={CHAR_DHAM_DAY_VISUALS[day.day].image}
+                                    alt={CHAR_DHAM_DAY_VISUALS[day.day].alt}
+                                    loading="lazy"
+                                    referrerPolicy="no-referrer"
+                                    className="w-full h-full object-cover"
+                                  />
+                                </div>
+                                <div className="p-4 sm:p-5 text-white flex flex-col justify-center space-y-2 border-t-4 sm:border-t-0 sm:border-l-4 border-[#F5C563]">
+                                  <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#F5C563]">
+                                    {CHAR_DHAM_DAY_VISUALS[day.day].badge}
+                                  </div>
+                                  <h5 className="text-xl sm:text-2xl font-serif font-bold">
+                                    {CHAR_DHAM_DAY_VISUALS[day.day].title}
+                                  </h5>
+                                  <div className="space-y-1 text-[11px] pt-1">
+                                    <div>
+                                      <span className="text-[#F5C563] block text-[10px] uppercase tracking-wider">Altitude</span>
+                                      <span className="font-bold tabular-nums">{CHAR_DHAM_DAY_VISUALS[day.day].altitude}</span>
+                                    </div>
+                                    <div>
+                                      <span className="text-[#F5C563] block text-[10px] uppercase tracking-wider">Dedicated to</span>
+                                      <span className="font-bold">{CHAR_DHAM_DAY_VISUALS[day.day].dedicatedTo}</span>
+                                    </div>
+                                    {CHAR_DHAM_DAY_VISUALS[day.day].significance && (
+                                      <div>
+                                        <span className="text-[#F5C563] block text-[10px] uppercase tracking-wider">Significance</span>
+                                        <span className="font-bold">{CHAR_DHAM_DAY_VISUALS[day.day].significance}</span>
+                                      </div>
+                                    )}
+                                    <div>
+                                      <span className="text-[#F5C563] block text-[10px] uppercase tracking-wider">
+                                        {CHAR_DHAM_DAY_VISUALS[day.day].accessLabel}
+                                      </span>
+                                      <span className="font-bold">{CHAR_DHAM_DAY_VISUALS[day.day].accessValue}</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                {CHAR_DHAM_DAY_VISUALS[day.day].spots.map((spot) => (
+                                  <div key={spot.name} className="p-2.5 rounded-xl bg-white border border-[#E6E2D3] border-l-2 border-l-[#D97706]">
+                                    <div className="font-bold text-[#1B2A4A] text-[11px]">{spot.name}</div>
+                                    <div className="text-[11px] text-[#5A5A40]">{spot.detail}</div>
+                                  </div>
+                                ))}
+                              </div>
+
+                              {CHAR_DHAM_DAY_VISUALS[day.day].secondarySpots && (
+                                <div className="space-y-2 pt-1">
+                                  <div className="font-bold text-[#B45309] text-[11px] uppercase tracking-wider">
+                                    {CHAR_DHAM_DAY_VISUALS[day.day].secondaryGroupTitle}
+                                  </div>
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    {CHAR_DHAM_DAY_VISUALS[day.day].secondarySpots!.map((spot) => (
+                                      <div key={spot.name} className="p-2.5 rounded-xl bg-white border border-[#E6E2D3] border-l-2 border-l-[#D97706]">
+                                        <div className="font-bold text-[#1B2A4A] text-[11px]">{spot.name}</div>
+                                        <div className="text-[11px] text-[#5A5A40]">{spot.detail}</div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          )}
+
                           <p className="leading-relaxed text-[#5A5A40] pt-2">{day.desc}</p>
+
+                          {isCharDham2027 && day.day === 6 && <CharDhamKedarnathTrekBanner />}
+
+                          {isKailash2027 && KAILASH_DAY_IMAGES[day.day]?.note && (
+                            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-[11px]">
+                              <strong>Note:</strong> {KAILASH_DAY_IMAGES[day.day].note}
+                            </div>
+                          )}
+
+                          {isKailash2027 && KAILASH_DAY_IMAGES[day.day]?.tip && (
+                            <div className="p-3 rounded-xl bg-[#FAF6EF] border border-[#E6E2D3] text-[#1E293B] text-[11px]">
+                              <strong>Tip:</strong> {KAILASH_DAY_IMAGES[day.day].tip}
+                            </div>
+                          )}
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-[11px]">
                             <div className="p-2.5 rounded-xl bg-white border border-[#E6E2D3]">
@@ -631,6 +907,77 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                   );
                 })}
               </div>
+
+              {dest.altitudeProfile && dest.parikramaStats && (
+                <AltitudeProfileSection
+                  profile={dest.altitudeProfile}
+                  stats={dest.parikramaStats}
+                />
+              )}
+
+              {isKailash2027 && <KailashRouteMapSection />}
+
+              {isCharDham2027 && <CharDhamTrekPrepAndGoodToKnow />}
+            </div>
+          )}
+
+          {/* TAB: 2027 GROUP DEPARTURES */}
+          {activeTab === 'batches' && dest.batches && dest.batches.length > 0 && (
+            <div className="animate-in fade-in duration-300">
+              {isCharDham2027 ? (
+                <CharDhamBatchesSection
+                  onReserveBatch={(label) => {
+                    if (onOpenInquiry) {
+                      onOpenInquiry(`${dest.title} — ${label}`);
+                    } else {
+                      window.open(
+                        `https://wa.me/917248285767?text=${encodeURIComponent(`Hello GoTrek Team, please share the price and availability for ${dest.title} — ${label}.`)}`,
+                        '_blank'
+                      );
+                    }
+                  }}
+                />
+              ) : (
+                <Departures2027Table
+                  batches={dest.batches}
+                  priceText={`₹${(dest.priceStandard ?? 0).toLocaleString('en-IN')}${dest.priceNote ? ` ${dest.priceNote}` : ''} per person`}
+                  onReserveBatch={(label) => {
+                    if (onOpenInquiry) {
+                      onOpenInquiry(`${dest.title} — ${label}`);
+                    } else {
+                      window.open(
+                        `https://wa.me/917248285767?text=${encodeURIComponent(`Hello GoTrek Team, I would like to reserve a seat for ${dest.title} — ${label}.`)}`,
+                        '_blank'
+                      );
+                    }
+                  }}
+                />
+              )}
+            </div>
+          )}
+
+          {/* TAB: ADI KAILASH 2027 CALENDAR */}
+          {activeTab === 'calendar2027' && isAdiKailash && (
+            <div className="animate-in fade-in duration-300">
+              <AdiKailashCalendar2027
+                onReserveDate={(label) => {
+                  if (onOpenInquiry) {
+                    onOpenInquiry(`${dest.title} — ${label}`);
+                  } else {
+                    window.open(
+                      `https://wa.me/917248285767?text=${encodeURIComponent(`Hello GoTrek Team, I would like to reserve a seat for ${dest.title} — ${label}.`)}`,
+                      '_blank'
+                    );
+                  }
+                }}
+              />
+            </div>
+          )}
+
+          {/* TAB: KAILASH 2027 PHOTO GALLERY */}
+          {activeTab === 'gallery' && isKailash2027 && (
+            <div className="animate-in fade-in duration-300">
+              <KailashGallerySection />
             </div>
           )}
 
@@ -678,46 +1025,109 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                   </div>
                 </div>
               ))}
+
+              {dest.healthGuidance && dest.medicalKit && (
+                <HealthFitnessSection
+                  guidance={dest.healthGuidance}
+                  medicalKit={dest.medicalKit}
+                />
+              )}
             </div>
           )}
 
           {/* TAB 4: PERMITS */}
           {activeTab === 'permits' && (
             <div className="space-y-6 animate-in fade-in duration-300">
-              <div className="p-6 sm:p-8 rounded-[28px] bg-white border border-[#E6E2D3] space-y-4 shadow-2xs">
-                <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-full bg-emerald-100 text-emerald-900">
-                    <ShieldCheck size={24} />
+              {isCharDham2027 ? (
+                <CharDhamRegistrationSection />
+              ) : dest.visaProcess && dest.visaPhotoSpecs && dest.registrationDocs && dest.preDepartureDocs ? (
+                <VisaProcessSection
+                  visaProcess={dest.visaProcess}
+                  visaPhotoSpecs={dest.visaPhotoSpecs}
+                  registrationDocs={dest.registrationDocs}
+                  preDepartureDocs={dest.preDepartureDocs}
+                />
+              ) : (
+                <div className="p-6 sm:p-8 rounded-[28px] bg-white border border-[#E6E2D3] space-y-4 shadow-2xs">
+                  <div className="flex items-center gap-3">
+                    <div className="p-3 rounded-full bg-emerald-100 text-emerald-900">
+                      <ShieldCheck size={24} />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-serif font-bold text-[#1E293B]">
+                        {isHimachal ? 'Travel Permits & Regulations Guide' : 'Inner Line Permit (ILP) Guide'}
+                      </h3>
+                      <p className="text-xs text-[#5A5A40]">
+                        {isHimachal
+                          ? '100% processed by GoTrek via Himachal Tourism & District Administration'
+                          : '100% processed by GoTrek via SDM Office Dharchula / Uttarakhand Tourism'}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-xl font-serif font-bold text-[#1E293B]">
-                      {isHimachal ? 'Travel Permits & Regulations Guide' : 'Inner Line Permit (ILP) Guide'}
-                    </h3>
-                    <p className="text-xs text-[#5A5A40]">
-                      {isHimachal
-                        ? '100% processed by GoTrek via Himachal Tourism & District Administration'
-                        : '100% processed by GoTrek via SDM Office Dharchula / Uttarakhand Tourism'}
-                    </p>
+
+                  <div className="space-y-3 pt-2 text-xs">
+                    <div className="font-bold text-[#1E293B] uppercase tracking-wider text-[11px]">Required Official Documents:</div>
+                    <div className="space-y-2">
+                      {dest.permitDetails.requiredDocs.map((doc, i) => (
+                        <div key={i} className="p-3 rounded-2xl bg-[#F5F2ED] border border-[#E6E2D3] flex items-center gap-2 text-[#1E293B]">
+                          <CheckCircle2 size={16} className="text-emerald-700 shrink-0" />
+                          <span>{doc}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs space-y-1">
+                    <div className="font-bold uppercase tracking-wider text-[10px]">Processing Timeline:</div>
+                    <p>{dest.permitDetails.processingDays}</p>
                   </div>
                 </div>
+              )}
 
-                <div className="space-y-3 pt-2 text-xs">
-                  <div className="font-bold text-[#1E293B] uppercase tracking-wider text-[11px]">Required Official Documents:</div>
-                  <div className="space-y-2">
-                    {dest.permitDetails.requiredDocs.map((doc, i) => (
-                      <div key={i} className="p-3 rounded-2xl bg-[#F5F2ED] border border-[#E6E2D3] flex items-center gap-2 text-[#1E293B]">
-                        <CheckCircle2 size={16} className="text-emerald-700 shrink-0" />
-                        <span>{doc}</span>
-                      </div>
+              {dest.permitDetails.guidelines && dest.permitDetails.guidelines.length > 0 && dest.visaProcess && (
+                <div className="p-5 sm:p-6 rounded-[24px] bg-white border border-[#E6E2D3] space-y-3 text-xs shadow-2xs">
+                  <div className="font-bold uppercase tracking-wider text-[#1E293B]">Permit Basics</div>
+                  <ul className="space-y-2 text-[#5A5A40]">
+                    {dest.permitDetails.guidelines.map((g, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="h-1.5 w-1.5 rounded-full bg-amber-600 mt-1.5 shrink-0" />
+                        <span>{g}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
+              )}
+            </div>
+          )}
 
-                <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs space-y-1">
-                  <div className="font-bold uppercase tracking-wider text-[10px]">Processing Timeline:</div>
-                  <p>{dest.permitDetails.processingDays}</p>
-                </div>
-              </div>
+          {/* TAB: PAYMENT & BOOKING */}
+          {activeTab === 'payment' && dest.bankDetails && dest.bookingSteps && (
+            <div className="animate-in fade-in duration-300">
+              {isCharDham2027 ? (
+                <CharDhamPaymentSection
+                  onOpenRazorpay={() => setIsRazorpayOpen(true)}
+                  onOpenWhatsApp={() => {
+                    const msg = encodeURIComponent(
+                      `Hello GoTrek Team, please share vehicle-wise rates and batch availability for Char Dham Yatra 2027 (8 May / 20 May / 10 June / 20 June).`
+                    );
+                    window.open(`https://wa.me/917248285767?text=${msg}`, '_blank');
+                  }}
+                />
+              ) : (
+                <PaymentAndBookingSection
+                  bankDetails={dest.bankDetails}
+                  bookingSteps={dest.bookingSteps}
+                  priceFormatted={`₹${(dest.priceStandard ?? 0).toLocaleString('en-IN')}`}
+                  priceNote={dest.priceNote}
+                  onOpenRazorpay={() => setIsRazorpayOpen(true)}
+                  onOpenWhatsApp={() => {
+                    const msg = encodeURIComponent(
+                      `Hello GoTrek Team, I would like to book ${dest.title} (${dest.duration}, ₹${(dest.priceStandard ?? 0).toLocaleString('en-IN')}${dest.priceNote ? ` ${dest.priceNote}` : ''}). Please share registration form & batch availability.`
+                    );
+                    window.open(`https://wa.me/917248285767?text=${msg}`, '_blank');
+                  }}
+                />
+              )}
             </div>
           )}
 
@@ -746,7 +1156,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
           {activeTab === 'hotels' && isAdiKailash && (
             <div className="animate-in fade-in duration-300">
               <Suspense fallback={<div className="h-64 rounded-2xl bg-amber-50/50 animate-pulse" />}>
-                <HotelsAccommodationSection onBack={onBack} />
+                <HotelsAccommodationSection onBack={onBack} onOpenInquiry={onOpenInquiry} />
               </Suspense>
             </div>
           )}
@@ -756,48 +1166,88 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
         <div className="space-y-6">
           <div className="sticky top-[120px] p-6 sm:p-8 rounded-[32px] bg-white border border-[#E6E2D3] shadow-lg space-y-6">
             <div className="space-y-2 border-b border-[#E6E2D3] pb-4">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold uppercase tracking-wider">
                   2027 Batch Reservations
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-[10px] font-bold flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-ping" />
-                  <span>12 Seats Left</span>
-                </span>
+                {isCharDham2027 ? (
+                  <span className="text-[11px] font-bold text-[#1B2A4A]">
+                    4 Fixed Batches
+                  </span>
+                ) : (
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-[10px] font-bold flex items-center gap-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-ping" />
+                    <span>12 Seats Left</span>
+                  </span>
+                )}
               </div>
-              <div className="flex items-baseline gap-2 pt-1">
-                <span className="text-3xl font-serif font-bold text-[#1E293B]">
-                  ₹{(dest.priceStandard ?? 0).toLocaleString('en-IN')}
-                </span>
-                <span className="text-xs text-[#5A5A40]">/ pilgrim (Standard)</span>
+              <div className="flex flex-wrap items-baseline gap-2 pt-1">
+                {isCharDham2027 ? (
+                  <>
+                    <span className="text-3xl font-serif font-bold text-[#1B2A4A] tabular-nums">
+                      From ₹19,999
+                    </span>
+                    <span className="text-xs font-semibold text-[#B45309]">
+                      + 5% GST · ₹3,000 booking token
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span className="text-3xl font-serif font-bold text-[#1E293B]">
+                      ₹{(dest.priceStandard ?? 0).toLocaleString('en-IN')}
+                    </span>
+                    {dest.priceNote ? (
+                      <span className="text-xs font-bold text-amber-900">{dest.priceNote} / person</span>
+                    ) : (
+                      <span className="text-xs text-[#5A5A40]">/ pilgrim (Standard)</span>
+                    )}
+                  </>
+                )}
               </div>
-              <div className="text-xs text-[#5A5A40]">
-                Premium SUV Option: <span className="font-bold text-amber-900">₹{(dest.pricePremium ?? 0).toLocaleString('en-IN')}</span>
-              </div>
+              {dest.pricePremium > 0 ? (
+                <div className="text-xs text-[#5A5A40]">
+                  Premium SUV Option: <span className="font-bold text-amber-900">₹{dest.pricePremium.toLocaleString('en-IN')}</span>
+                </div>
+              ) : (
+                <div className="text-xs text-[#5A5A40]">
+                  {dest.duration} · Ex-{dest.startingPoint.replace(' Airport', '')}
+                </div>
+              )}
             </div>
 
             <div className="space-y-3 text-xs">
               <div className="p-3 rounded-2xl bg-[#F5F2ED] border border-[#E6E2D3] space-y-2">
                 <div className="font-bold text-[#1E293B] flex items-center gap-1.5">
                   <Lock size={12} className="text-amber-800" />
-                  <span>Razorpay Gateway Deposit</span>
+                  <span>{dest.bankDetails ? 'Official Registration Payment' : 'Razorpay Gateway Deposit'}</span>
                 </div>
                 <p className="text-[11px] text-[#5A5A40]">
-                  Pay <strong className="text-[#1E293B]">₹3,000 / seat advance</strong> online now. Balance payable upon {dest.startingPoint ? dest.startingPoint.split('/')[0].trim() : 'trip'} departure briefing.
+                  {dest.bankDetails ? (
+                    <>
+                      UPI: <strong className="font-mono text-[#1E293B]">{dest.bankDetails.upiId}</strong> · UCO Bank ({dest.bankDetails.ifsc}) or Razorpay.
+                    </>
+                  ) : (
+                    <>
+                      Pay <strong className="text-[#1E293B]">₹3,000 / seat advance</strong> online now. Balance payable upon {dest.startingPoint ? dest.startingPoint.split('/')[0].trim() : 'trip'} departure briefing.
+                    </>
+                  )}
                 </p>
               </div>
 
               <button
                 onClick={() => setIsRazorpayOpen(true)}
-                className="w-full py-4 rounded-full bg-[#1E293B] hover:bg-[#5A5A40] text-white font-bold text-xs uppercase tracking-widest shadow-md transition-all flex items-center justify-center gap-2 group"
+                className="w-full py-4 rounded-full bg-[#1E293B] hover:bg-[#5A5A40] text-white font-bold text-xs uppercase tracking-widest shadow-md transition-all flex items-center justify-center gap-2 group cursor-pointer"
               >
                 <CreditCard size={16} className="text-amber-300" />
-                <span>Pay ₹3,000 Advance via Razorpay</span>
+                <span>{isCharDham2027 ? 'Pay ₹3,000 Booking Token' : dest.bankDetails ? 'Book / Pay Registration Online' : 'Pay ₹3,000 Advance via Razorpay'}</span>
               </button>
 
               <button
                 onClick={() => {
-                  const msg = `*Yatra Booking Consultation — GoTrek Travels 2027*%0A%0A*Package:* ${encodeURIComponent(dest.title)}%0A*Standard Rate:* ₹${(dest.priceStandard ?? 0).toLocaleString('en-IN')}%0A*Location:* ${encodeURIComponent(dest.location)}%0A*Duration:* ${encodeURIComponent(dest.duration)}%0A%0A_Hello GoTrek Team, I would like to consult with your team regarding package itinerary, batch dates, inner line permits, and payment options._`;
+                  const rateLabel = isCharDham2027
+                    ? 'From ₹19,999 + 5% GST (₹3,000 booking token)'
+                    : `₹${(dest.priceStandard ?? 0).toLocaleString('en-IN')}${dest.priceNote ? ` ${dest.priceNote}` : ''}`;
+                  const msg = `*Yatra Booking Consultation — GoTrek Travels 2027*%0A%0A*Package:* ${encodeURIComponent(dest.title)}%0A*Rate:* ${encodeURIComponent(rateLabel)}%0A*Location:* ${encodeURIComponent(dest.location)}%0A*Duration:* ${encodeURIComponent(dest.duration)}%0A%0A_Hello GoTrek Team, I would like to consult regarding itinerary, 2027 batch dates, permits, and booking options._`;
                   window.open(`https://wa.me/917248285767?text=${msg}`, '_blank');
                 }}
                 className="w-full py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all hover:scale-[1.01] cursor-pointer"
@@ -806,42 +1256,55 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                 <span>Consult with Team on WhatsApp</span>
               </button>
 
-              <button
-                onClick={async () => {
-                  const { generateItineraryPdf } = await import('../utils/pdfGenerator');
-                  generateItineraryPdf({
-                    title: dest.title,
-                    subtitle: dest.subtitle,
-                    duration: dest.duration,
-                    altitude: dest.altitude,
-                    startingPoint: dest.startingPoint,
-                    endingPoint: dest.endingPoint,
-                    bestSeason: dest.bestMonths,
-                    difficulty: dest.difficulty,
-                    highlights: dest.highlights,
-                    itinerary: dest.itinerary.map((it) => ({
-                      day: it.day,
-                      title: it.title,
-                      description: it.desc,
-                      stay: it.stay,
-                      altitude: it.altitude,
-                      meals: it.meals,
-                      activities: it.activities,
-                    })),
-                    inclusions: dest.inclusions,
-                    exclusions: dest.exclusions,
-                    permitsRequired: dest.permitDetails.requiredDocs,
-                  });
-                }}
-                className="w-full py-3 rounded-full bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-2xs cursor-pointer"
-              >
-                <Download size={15} className="text-amber-800" />
-                <span>Download Full Itinerary PDF</span>
-              </button>
+              {dest.brochureUrl ? (
+                <a
+                  href={dest.brochureUrl}
+                  download={isCharDham2027 ? 'Char-Dham-Yatra-2027-GoTrek.pdf' : 'Kailash-Mansarovar-Yatra-2027-GoTrek.pdf'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 rounded-full bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-2xs cursor-pointer"
+                >
+                  <Download size={15} className="text-amber-800" />
+                  <span>Download Official 2027 PDF Brochure</span>
+                </a>
+              ) : (
+                <button
+                  onClick={async () => {
+                    const { generateItineraryPdf } = await import('../utils/pdfGenerator');
+                    generateItineraryPdf({
+                      title: dest.title,
+                      subtitle: dest.subtitle,
+                      duration: dest.duration,
+                      altitude: dest.altitude,
+                      startingPoint: dest.startingPoint,
+                      endingPoint: dest.endingPoint,
+                      bestSeason: dest.bestMonths,
+                      difficulty: dest.difficulty,
+                      highlights: dest.highlights,
+                      itinerary: dest.itinerary.map((it) => ({
+                        day: it.day,
+                        title: it.title,
+                        description: it.desc,
+                        stay: it.stay,
+                        altitude: it.altitude,
+                        meals: it.meals,
+                        activities: it.activities,
+                      })),
+                      inclusions: dest.inclusions,
+                      exclusions: dest.exclusions,
+                      permitsRequired: dest.permitDetails.requiredDocs,
+                    });
+                  }}
+                  className="w-full py-3 rounded-full bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-2xs cursor-pointer"
+                >
+                  <Download size={15} className="text-amber-800" />
+                  <span>Download Full Itinerary PDF</span>
+                </button>
+              )}
 
               <button
                 onClick={onOpenConsultant}
-                className="w-full py-3 rounded-full bg-white border border-[#E6E2D3] hover:bg-[#F5F2ED] text-[#1E293B] font-bold text-xs flex items-center justify-center gap-2 transition-all"
+                className="w-full py-3 rounded-full bg-white border border-[#E6E2D3] hover:bg-[#F5F2ED] text-[#1E293B] font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <Sparkles size={14} className="text-amber-700" />
                 <span>Consult AI Yatra Lead</span>
@@ -849,8 +1312,13 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
             </div>
 
             <div className="text-[10px] text-[#5A5A40] text-center pt-2 space-y-1">
-              <div>📞 24/7 Ground Support: +91 72482 85767</div>
-              <div>📍 Head Office: Roadways Workshop Road, Opp. Joshi Bhawan, Chandrabhaga, Pithoragarh, Uttarakhand</div>
+              <div>📞 24/7 Support: +91 72482 85767 · +91 72482 35767</div>
+              <div>📍 Chandrabhaga, SSB Road, Aincholi, Pithoragarh 262530</div>
+              {dest.bankDetails && (
+                <div className="pt-0.5 text-[9.5px] text-amber-900/80">
+                  UTDB: UTTR/PITHORAGARH/04-2026/450066 · MSME: UDYAM-UK-09-0011014
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -873,7 +1341,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
             isOpen={isRazorpayOpen}
             onClose={() => setIsRazorpayOpen(false)}
             destinationTitle={dest.title}
-            defaultAmount={5000}
+            defaultAmount={isCharDham2027 ? 3000 : 5000}
           />
         </Suspense>
       )}
@@ -882,4 +1350,3 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
 };
 
 export default DestinationDetailPage;
-

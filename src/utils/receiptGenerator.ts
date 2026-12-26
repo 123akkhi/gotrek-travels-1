@@ -20,7 +20,7 @@ export interface BookingReceiptData {
 }
 
 const COMPANY_DETAILS = {
-  name: "GoTrek Travels (Pithoragarh)",
+  name: "Gotrek travels (Pithoragarh)",
   tagline: "Government Authorized Himalayan Yatra Operator",
   regNo: "UTDB Reg: UK/PITH/YATRA/2024/0981",
   gstin: "GSTIN: 05AAACG1234F1Z5",
@@ -337,15 +337,15 @@ export const downloadPdfReceipt = async (data: BookingReceiptData): Promise<void
   doc.setFont("helvetica", "normal");
   doc.setFontSize(7);
   doc.setTextColor(mutedColor[0], mutedColor[1], mutedColor[2]);
-  doc.text("GoTrek Travels Operations Team — Kumaon Region", 190, y + 4, { align: "right" });
-  doc.text("Digitally generated on GoTrek Secure Gateway", 190, y + 8, { align: "right" });
+  doc.text("Gotrek travels Operations Team — Kumaon Region", 190, y + 4, { align: "right" });
+  doc.text("Digitally generated on Gotrek Secure Gateway", 190, y + 8, { align: "right" });
 
   doc.text("Head Office: Saur Valley, Near Naini Saini Airport, Pithoragarh, Uttarakhand - 262501", 14, y);
   doc.text("Helpline: +91 72482 85767  |  Web: www.gotrektravel.com  |  Email: mailgotrek@gmail.com", 14, y + 4);
   doc.text("Jai Baba Adi Kailash  *  Jai Om Parvat  *  Jai Maa Parvati", 14, y + 8);
 
   // Save the PDF
-  const safeFilename = `GoTrek_Payment_Receipt_${data.bookingId.replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`;
+  const safeFilename = `Gotrek_Payment_Receipt_${data.bookingId.replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`;
   doc.save(safeFilename);
 };
 

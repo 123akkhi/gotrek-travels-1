@@ -84,12 +84,12 @@ const DESTINATION_ITEMS: DropdownItem[] = [
     type: "destination",
     badge: "Most Sacred",
   },
-  {
-    title: "Kailash Mansarovar View",
-    desc: "Direct darshan from Old Lipulekh (No China Visa)",
+   {
+    title: "Kailash Mansarovar Yatra 2027",
+    desc: "15D/14N Ex-Kathmandu · Kyirong / Nyalam overland",
     slug: "kailash-mansarovar",
     type: "destination",
-    badge: "New Route",
+    badge: "9 Fixed Batches",
   },
   {
     title: "Spiti Valley & Chandratal",
@@ -430,14 +430,14 @@ const PACKAGES_SHOWCASE: PackageShowcaseCard[] = [
     type: "package",
   },
   {
-    title: "Kailash Mansarovar (Old Lipulekh)",
-    duration: "7D / 6N",
-    price: "₹42,000",
-    badge: "No China Visa",
+    title: "Kailash Mansarovar Yatra 2027",
+    duration: "15D / 14N",
+    price: "₹2,55,000 + GST",
+    badge: "9 Fixed Batches",
     destSlug: "kailash-mansarovar",
     category: "mansarovar",
-    image: "/images/destinations/kailash-mansarovar.webp",
-    highlights: ["Direct Peak Darshan", "Om Parvat Included", "100% Indian Territory"],
+    image: "/images/kailash/hero-kailash-cover.webp",
+    highlights: ["Lake Mansarovar Stay", "Dolma La (5,630 m)", "Tibet Group Visa & Kit"],
     type: "destination",
   },
   {
@@ -2045,23 +2045,6 @@ export const Navbar = memo(function Navbar({
               Pass
             </span>
           </button>
-
-          {/* Cost Calculator Link */}
-          <a
-            href="#calculator"
-            onClick={(e) => {
-              e.preventDefault();
-              if (onGoHome) onGoHome();
-              const elem = document.getElementById("calculator");
-              if (elem) {
-                elem.scrollIntoView({ behavior: "smooth" });
-              }
-            }}
-            className="px-2.5 py-1.5 rounded-lg hover:bg-white/15 hover:text-amber-200 transition-colors cursor-pointer text-white flex items-center gap-1 shrink-0"
-          >
-            <Calculator size={13} className="text-amber-300" />
-            <span>Cost Calculator</span>
-          </a>
 
           {/* Our Team Direct Link */}
           <button

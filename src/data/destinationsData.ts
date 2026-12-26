@@ -36,11 +36,27 @@ export interface DestinationDetail {
   endingPoint: string;
   priceStandard: number;
   pricePremium: number;
+  priceNote?: string;
+  permitBadgeLabel?: string;
+  brochureUrl?: string;
   bannerImage: string;
   galleryImages: string[];
   overview: string;
   spiritualSignificance: string;
   highlights: string[];
+  keyFacts?: { label: string; value: string }[];
+  batches?: { month: string; code: string; startDate: string; endDate: string }[];
+  altitudeProfile?: { place: string; day: string; meters: number; highlight?: boolean }[];
+  parikramaStats?: { day: string; trek: string; distance: string; time: string; highestPoint: string }[];
+  yatraKit?: { category: string; subtitle: string; items: { name: string; desc: string }[] }[];
+  healthGuidance?: { title: string; detail: string }[];
+  medicalKit?: string[];
+  registrationDocs?: string[];
+  preDepartureDocs?: string[];
+  visaProcess?: { step: number; title: string; desc: string }[];
+  visaPhotoSpecs?: { label: string; value: string }[];
+  bankDetails?: { accountName: string; accountNumber: string; ifsc: string; bank: string; upiId: string; razorpayLink: string; safetyNote: string };
+  bookingSteps?: { step: number; title: string; desc: string }[];
   famousSpots?: FamousSpot[];
   itinerary: {
     day: number;
@@ -78,8 +94,9 @@ export const DESTINATIONS_DATA: Record<string, DestinationDetail> = {
     bestMonths: "May to June (Snow) & September to October (Clear Sky)",
     startingPoint: "Kathgodam Railway Station / Dharchula",
     endingPoint: "Kathgodam Railway Station / Dharchula",
-    priceStandard: 28000,
-    pricePremium: 38000,
+    priceStandard: 25000,
+    pricePremium: 30000,
+    priceNote: "Ex Kathgodam (from ₹19,000 Ex Pithoragarh)",
     bannerImage: "/images/destinations/adi-kailash3.webp",
     galleryImages: [
       "/images/destinations/group-memory-03.webp",
@@ -352,8 +369,9 @@ export const DESTINATIONS_DATA: Record<string, DestinationDetail> = {
     bestMonths: "May to June & September to November",
     startingPoint: "Kathgodam / Dharchula",
     endingPoint: "Kathgodam / Dharchula",
-    priceStandard: 22000,
-    pricePremium: 30000,
+    priceStandard: 20000,
+    pricePremium: 24000,
+    priceNote: "Ex Kathgodam (4D/3N from ₹18,500)",
     bannerImage: "/images/destinations/darma-valley.webp",
     galleryImages: [
       "/images/destinations/darma-valley-1.webp",
@@ -462,137 +480,451 @@ export const DESTINATIONS_DATA: Record<string, DestinationDetail> = {
       }
     ]
   },
-
-  "kailash-mansarovar": {
+"kailash-mansarovar": {
     slug: "kailash-mansarovar",
-    title: "Kailash Mansarovar View Point Yatra 2027 (Lipulekh)",
-    subtitle: "Old Lipulekh Pass · 18,300 ft · Witness Holy Mt. Kailash from India",
-    tagline: "Sacred Vision of Holy Mt. Kailash & Lake Mansarovar from Indian Territory",
-    location: "Old Lipulekh Pass, Pithoragarh, India-Tibet Border",
-    duration: "7 Days / 6 Nights",
-    altitude: "18,300 ft (5,577 m)",
-    difficulty: "High Altitude Expedition",
-    bestMonths: "May to June & September to October",
-    startingPoint: "Kathgodam / Dharchula",
-    endingPoint: "Kathgodam / Dharchula",
-    priceStandard: 45000,
-    pricePremium: 65000,
-    bannerImage: "/images/destinations/kailash-mansarovar-1.webp",
+    title: "Kailash Mansarovar Yatra 2027",
+    subtitle: "By Road via Nepal · 15D/14N · Ex-Kathmandu · Overland via Kyirong / Nyalam",
+    tagline: "A sacred journey to Lake Mansarovar and the Kailash Parikrama, overland via Kyirong / Nyalam",
+    location: "Kathmandu → Kyirong / Nyalam → Mansarovar → Mt. Kailash (Tibet)",
+    duration: "15 Days / 14 Nights",
+    altitude: "18,600 ft (5,630 m)",
+    difficulty: "Challenging",
+    bestMonths: "May to September 2027",
+    startingPoint: "Kathmandu Airport",
+    endingPoint: "Kathmandu Airport",
+    priceStandard: 255000,
+    pricePremium: 0,
+    priceNote: "+ 5% GST",
+    permitBadgeLabel: "Group Visa & Tibet Permit",
+    brochureUrl: "/assets/aistudio/Kailash-Mansarovar-2027_34b003a0.pdf",
+    bannerImage: "/images/kailash/hero-kailash-cover.webp",
     galleryImages: [
-      "/images/destinations/kailash-mansarovar.webp",
-      
+      "/images/kailash/hero-kailash-cover.webp",
+      "/images/kailash/day-07-mansarovar.webp",
+      "/images/kailash/day-09-dirapuk-north.webp",
+      "/images/kailash/day-10-dolma-la.webp",
+      "/images/kailash/day-02-pashupatinath.webp",
+      "/images/kailash/mansarovar-yaks.webp"
     ],
-    overview: "A groundbreaking spiritual discovery by BRO and Government of India! Indian pilgrims can now stand at Old Lipulekh Pass (18,300 ft) in Pithoragarh district and behold the direct holy darshan of Mount Kailash and Lake Mansarovar situated inside Tibet, without requiring a Chinese visa or passport passport stamps.",
-    spiritualSignificance: "Being able to see Mount Kailash from Indian soil fulfills the lifelong dream of millions of devout Shiv bhakts.",
+    overview: "A sacred 15-day overland pilgrimage to Holy Lake Mansarovar and the outer Kailash Parikrama (approx. 41 km on foot over Dolma La Pass at 5,630 m / 18,600 ft) via Nepal and the Kyirong / Nyalam border. Includes 4 nights in Kathmandu (3–4 star), 1 night in Dhulikhel / Timmuray, 9 nights in Tibet hotels & guest houses, all pure vegetarian meals, Tibet Group Visa & permits, full Yatra kit, tour escort, Sherpa team, English-speaking Tibetan guide, oxygen cylinder, and pulse oximeter.",
+    spiritualSignificance: "Know before you go: Kailash Mansarovar is remote. Beyond Kathmandu, rooms are basic, washrooms are often shared, and weather or border rules can change the plan. This is a pilgrimage best undertaken with faith, patience, and good preparation. Har Har Mahadev!",
     highlights: [
-      "Direct unobstructed Darshan of Holy Mt. Kailash Peak from Old Lipulekh Pass",
-      "Glimpse of sacred Lake Mansarovar shining in the Tibetan plateau",
-      "Journey along ancient Silk Route and Kali river origin",
-      "Acclimatization halts at Gunji & Nabhidhang with medical oxygen support"
+      "Pashupatinath, Guhyeshwari & Budhanilkantha darshan in Kathmandu before heading north",
+      "Full rest day at Nyalam / Kyirong (3,750 m) for safe high-altitude acclimatisation",
+      "Vehicle Parikrama of Holy Lake Mansarovar (90 km) plus overnight stay on the lake shore",
+      "Dedicated day for holy bath (snan), puja & collecting holy water at Mansarovar",
+      "3-day Kailash Parikrama (~41 km on foot) over Dolma La Pass (5,630 m / 18,600 ft)",
+      "4 nights Kathmandu (3–4 star) + 1 night Dhulikhel + 9 nights Tibet stays with all pure veg meals",
+      "Tibet Group Visa, Travel Permits, Yak luggage support & English-speaking Tibetan guide included",
+      "Full GoTrek Yatra Kit (down jacket, duffel bag, backpack, devotional kit) & completion certificate"
+    ],
+    keyFacts: [
+      { label: "Arrival / Departure", value: "Kathmandu to Kathmandu" },
+      { label: "Duration", value: "15 Days / 14 Nights" },
+      { label: "Trip Type", value: "Group pilgrimage by road" },
+      { label: "Border Crossing", value: "Nepal – Tibet border via Kyirong / Nyalam, subject to opening" },
+      { label: "Transport", value: "Bus in Nepal · Tourist coach / bus in Tibet · Truck for luggage" },
+      { label: "Accommodation", value: "4 nights Kathmandu (3–4 star) · 1 night Dhulikhel / Timmuray · 9 nights hotels / guest houses in Tibet" },
+      { label: "Meals", value: "All pure vegetarian meals: breakfast, lunch and dinner" },
+      { label: "Parikrama", value: "3 days on foot · approx. 41 km · Dolma La 5,630 m (18,600 ft)" },
+      { label: "Documents", value: "Passport (6 months valid), PAN, Voter ID, photo (35 × 45 mm white background), medical certificate" }
+    ],
+    batches: [
+      { month: "MAY", code: "Batch 01", startDate: "Wed, 26 May", endDate: "Wed, 09 Jun" },
+      { month: "JUNE", code: "Batch 02", startDate: "Sun, 06 Jun", endDate: "Sun, 20 Jun" },
+      { month: "JUNE", code: "Batch 03", startDate: "Sat, 19 Jun", endDate: "Sat, 03 Jul" },
+      { month: "JUNE", code: "Batch 04", startDate: "Fri, 25 Jun", endDate: "Fri, 09 Jul" },
+      { month: "JULY", code: "Batch 05", startDate: "Tue, 27 Jul", endDate: "Tue, 10 Aug" },
+      { month: "AUGUST", code: "Batch 06", startDate: "Thu, 19 Aug", endDate: "Thu, 02 Sep" },
+      { month: "AUGUST", code: "Batch 07", startDate: "Tue, 24 Aug", endDate: "Tue, 07 Sep" },
+      { month: "SEPTEMBER", code: "Batch 08", startDate: "Fri, 03 Sep", endDate: "Fri, 17 Sep" },
+      { month: "SEPTEMBER", code: "Batch 09", startDate: "Tue, 14 Sep", endDate: "Tue, 28 Sep" }
+    ],
+    altitudeProfile: [
+      { place: "Kathmandu", day: "Day 1", meters: 1300 },
+      { place: "Dhulikhel", day: "Day 3", meters: 1550 },
+      { place: "Nyalam", day: "Day 4", meters: 3750 },
+      { place: "Saga", day: "Day 6", meters: 4640 },
+      { place: "Mansarovar", day: "Day 7", meters: 4556 },
+      { place: "Darchen", day: "Day 8", meters: 4670 },
+      { place: "Dirapuk", day: "Day 9", meters: 4900 },
+      { place: "Dolma La", day: "Day 10", meters: 5630, highlight: true },
+      { place: "Zuthulphuk", day: "Day 10", meters: 4835 },
+      { place: "Saga", day: "Day 11", meters: 4640 },
+      { place: "Nyalam", day: "Day 12", meters: 3750 },
+      { place: "Kathmandu", day: "Day 13", meters: 1300 }
+    ],
+    parikramaStats: [
+      { day: "Day 9", trek: "Yam Dwar to Dirapuk", distance: "14 km", time: "5–6 hrs", highestPoint: "4,900 m" },
+      { day: "Day 10", trek: "Dirapuk to Zuthulphuk via Dolma La", distance: "22 km", time: "9–10 hrs", highestPoint: "5,630 m" },
+      { day: "Day 11", trek: "Zuthulphuk to vehicle point", distance: "approx. 5 km", time: "approx. 2 hrs", highestPoint: "4,835 m" }
+    ],
+    yatraKit: [
+      {
+        category: "Travel Essentials",
+        subtitle: "Built for the cold, dust and long road days in Tibet",
+        items: [
+          { name: "Backpack", desc: "For your day items on the bus and the Parikrama" },
+          { name: "Water-resistant duffel bag", desc: "For your main luggage across Tibet" },
+          { name: "High-quality down jacket", desc: "Warmth for freezing mornings and Dolma La" }
+        ]
+      },
+      {
+        category: "Gotrek Yatri Extras",
+        subtitle: "Small things that make the journey easier",
+        items: [
+          { name: "Sling bag for passport", desc: "Keeps passport and permits safe and handy" },
+          { name: "Luggage tag", desc: "Easy to spot your bag in the group" },
+          { name: "Toiletry pouch", desc: "Keeps your daily essentials together" },
+          { name: "“I Am Kailashi” T-shirt", desc: "For group days and photos" },
+          { name: "Gotrek cap", desc: "Shade from the strong plateau sun" },
+          { name: "Gotrek keychain", desc: "A keepsake of your yatra" }
+        ]
+      },
+      {
+        category: "Sacred & Devotional",
+        subtitle: "For your puja and prayers at the holy lake and mountain",
+        items: [
+          { name: "Shri Shiv Chalisa", desc: "For daily path during the yatra" },
+          { name: "Rudraksha band", desc: "A blessed band to wear on the journey" },
+          { name: "Shivling", desc: "Carry home the blessings of Kailash" },
+          { name: "Puja kit", desc: "Everything needed for puja at Mansarovar" }
+        ]
+      }
     ],
     itinerary: [
       {
         day: 1,
-        title: "Kathgodam to Dharchula Base",
-        altitude: "3,000 ft",
-        distance: "275 km drive",
-        stay: "Hotel in Dharchula",
-        meals: "Breakfast, Lunch, Dinner",
-        desc: "Arrive in Dharchula. Submit medical test certificates at Government Hospital Dharchula.",
-        activities: ["Medical Health Checkup", "ILP Processing"]
+        title: "Arrival in Kathmandu",
+        altitude: "1,300 m",
+        distance: "Airport pickup",
+        stay: "Hotel in Kathmandu (3–4 star), twin / triple sharing",
+        meals: "Dinner",
+        desc: "On arrival at Kathmandu airport, our team receives you and transfers you to the hotel. The rest of the day is free to relax after your journey. Tip: Plan your flight to land by afternoon so you are fresh for Day 2.",
+        activities: ["Arrival at Kathmandu airport", "Hotel check-in", "Overnight stay in Kathmandu"]
       },
       {
         day: 2,
-        title: "Dharchula to Gunji Acclimatization Camp",
-        altitude: "10,500 ft",
-        distance: "75 km 4x4 drive",
-        stay: "Specialized High-Altitude Wooden Lodge",
-        meals: "All meals",
-        desc: "Ascend to Gunji. Mandatory 24-hour acclimatization and blood pressure monitoring.",
-        activities: ["Acclimatization Walk", "Pulse Oximeter Monitoring"]
+        title: "Kathmandu Sightseeing & Yatra Briefing",
+        altitude: "1,300 m",
+        distance: "Local sightseeing",
+        stay: "Hotel in Kathmandu (3–4 star), twin / triple sharing",
+        meals: "Breakfast & Dinner",
+        desc: "Wake-up at 6:00 AM, breakfast 7:00–8:00 AM. Leave at 8:15 AM for darshan at Pashupatinath Temple, Guhyeshwari Temple and Budhanilkantha. Dinner at 8:00 PM followed by yatra briefing. Pack your Kailash bags light; a holdall bag will be provided. Main suitcases stay at the Kathmandu hotel.",
+        activities: ["Pashupatinath", "Guhyeshwari Temple", "Budhanilkantha", "Yatra Briefing"]
       },
       {
         day: 3,
-        title: "Gunji to Nabhidhang Base Camp",
-        altitude: "14,000 ft",
-        distance: "28 km drive",
-        stay: "High-Altitude Camp at Nabhidhang",
-        meals: "All meals",
-        desc: "Drive to Nabhidhang. View Om Parvat in evening light.",
-        activities: ["Om Parvat Sunset View"]
+        title: "Kathmandu to Dhulikhel / Timmuray",
+        altitude: "1,550 m",
+        distance: "32 km · approx. 1 hr",
+        stay: "Hotel in Dhulikhel / Timmuray, twin / triple sharing",
+        meals: "Breakfast, Lunch & Dinner",
+        desc: "Wake-up 6:00 AM, breakfast 8:00 AM, check out 11:00 AM leaving main suitcases at Kathmandu hotel. At 12:30 PM drive to Dhulikhel visiting Doleshwar Mahadev Temple on the way. Tip: Keep passport and permit copies in your hand bag for tomorrow's border.",
+        activities: ["Doleshwar Mahadev Temple", "Overnight stay in Dhulikhel / Timmuray"]
       },
       {
         day: 4,
-        title: "Nabhidhang to Old Lipulekh Pass (18,300 ft) · Mt. Kailash Darshan",
-        altitude: "18,300 ft",
-        distance: "15 km high pass road drive",
-        stay: "Gunji Lodge",
-        meals: "All meals",
-        desc: "Early morning drive up to Old Lipulekh Pass. Stand on the crest and behold Mount Kailash in Tibet with binoculars & telescopes.",
-        activities: ["Holy Mt. Kailash Darshan from India", "Prayer Chanting & Parikrama Spirit"]
+        title: "Nepal – Tibet Border to Nyalam / Kyirong",
+        altitude: "3,750 m",
+        distance: "90 km (3–4 hrs) + 35 km",
+        stay: "Hotel in Nyalam / Kyirong, sharing basis",
+        meals: "Breakfast, Lunch & Dinner",
+        desc: "Wake-up 5:00 AM, breakfast 6:30 AM. At 7:30 AM drive to the Nepal–Tibet border and complete immigration and customs formalities on both sides. Continue to Nyalam County (3,750 m) or Kyirong for overnight stay. Walk slowly after reaching.",
+        activities: ["Kodari / Kyirong border", "Immigration & customs", "Overnight in Nyalam / Kyirong"]
       },
       {
         day: 5,
-        title: "Gunji to Adi Kailash & Parvati Sarovar to Dharchula",
-        altitude: "14,500 ft to 3,000 ft",
-        distance: "110 km drive",
-        stay: "Hotel in Dharchula",
-        meals: "All meals",
-        desc: "Visit Adi Kailash before descending back to Dharchula.",
-        activities: ["Adi Kailash Visit", "Descent to Dharchula"]
+        title: "Rest Day for Acclimatisation",
+        altitude: "3,750 m",
+        distance: "Local gentle walk",
+        stay: "Hotel in Nyalam / Kyirong, sharing basis",
+        meals: "Breakfast, Lunch & Dinner",
+        desc: "A full rest day to let your body adjust to the altitude before heading towards Mount Kailash. Gradual ascent over several days is the safest way to acclimatise. Take a short slow walk, drink water and sleep early. Do not skip meals.",
+        activities: ["Rest & acclimatisation", "Hydration & short walk"]
       },
       {
         day: 6,
-        title: "Dharchula to Pithoragarh / Almora",
-        altitude: "5,000 ft",
-        distance: "180 km drive",
-        stay: "Hotel in Almora",
-        meals: "All meals",
-        desc: "Relaxing drive back toward lower hills.",
-        activities: ["Relaxation"]
+        title: "Drive to Saga",
+        altitude: "4,640 m",
+        distance: "240 km · 6–7 hrs",
+        stay: "Hotel in Saga, sharing basis",
+        meals: "Breakfast, Lunch & Dinner",
+        desc: "Wake-up 6:00 AM, breakfast 7:00 AM. Drive across the scenic Tibetan plateau to Saga. Drink water often and tell the guide early about any headache or nausea.",
+        activities: ["Tibetan plateau drive", "Overnight stay in Saga"]
       },
       {
         day: 7,
-        title: "Almora to Kathgodam Railway Station Drop",
-        altitude: "1,700 ft",
-        distance: "90 km drive",
+        title: "Saga to Holy Mansarovar Lake",
+        altitude: "4,556 m",
+        distance: "450 km (7–8 hrs) + 90 km lake parikrama",
+        stay: "Guest house / mud house on the lake shore",
+        meals: "Breakfast, Lunch & Dinner",
+        desc: "Wake-up 5:00 AM, breakfast 6:00 AM, leave 7:30 AM towards Mansarovar Lake. Do the Parikrama of Mansarovar by vehicle (approx. 2 hrs) and collect holy water. Note: Pilgrims fit for Kailash Parikrama are decided on this day and should speak to the guide about pony booking. Keep a torch, wet wipes and warm layers handy.",
+        activities: ["Mansarovar Parikrama by vehicle", "Collect holy water", "Overnight on lake shore"]
+      },
+      {
+        day: 8,
+        title: "Mansarovar to Darchen",
+        altitude: "4,670 m",
+        distance: "Approx. 2 hrs drive",
+        stay: "Hotel in Darchen, sharing basis",
+        meals: "Breakfast, Lunch & Dinner",
+        desc: "Most of the day is reserved for holy bath (snan) and puja at sacred Mansarovar Lake. At 4:00 PM drive to Darchen for dinner and overnight stay. Pack a small day bag for the Parikrama: water, snacks, rain layer, torch.",
+        activities: ["Holy bath & puja at Mansarovar", "Overnight stay in Darchen"]
+      },
+      {
+        day: 9,
+        title: "Kailash Parikrama Day 1: Darchen to Dirapuk",
+        altitude: "4,900 m",
+        distance: "8 km bus + 14 km trek (5–6 hrs)",
+        stay: "Guest house in Dirapuk (4–6 persons per room)",
+        meals: "Breakfast, Packed Lunch & Light Dinner",
+        desc: "Wake-up 5:00 AM, breakfast 6:00 AM. Drive 8 km by bus to the pony station to begin the Kailash Parikrama on foot or by pony (pony at own expense). Visit Yam Dwar en route. Overnight facing the majestic North Face of Mount Kailash.",
+        activities: ["Yam Dwar", "North Face of Mt. Kailash", "Overnight in Dirapuk"]
+      },
+      {
+        day: 10,
+        title: "Parikrama Day 2: Dolma La Pass to Zuthulphuk",
+        altitude: "5,630 m → 4,835 m",
+        distance: "22 km · 9–10 hrs trek",
+        stay: "Guest house in Zuthulphuk",
+        meals: "Breakfast, Packed Lunch & Dinner",
+        desc: "The most challenging day of the yatra. After tea/coffee and light breakfast at 4:00–5:00 AM, trek up from Dirapuk to Dolma La Pass (18,600 ft / 5,630 m). Descend past Gauri Kund and walk along the river to Zuthulphuk. Do not stop long at the top of Dolma La.",
+        activities: ["Dolma La Pass (18,600 ft)", "Gauri Kund", "Overnight in Zuthulphuk"]
+      },
+      {
+        day: 11,
+        title: "Parikrama Day 3: Zuthulphuk to Saga",
+        altitude: "4,640 m",
+        distance: "Approx. 5 km trek (2 hrs) + drive",
+        stay: "Hotel / guest house in Saga",
+        meals: "Breakfast, Lunch & Dinner",
+        desc: "After breakfast at 7:00 AM, a short trek of about 5 km brings you to the waiting bus. Drive to Darchen to rejoin members who stayed back, then continue together to Saga for dinner and overnight stay.",
+        activities: ["Final 5 km Parikrama walk", "Rejoin group at Darchen", "Overnight in Saga"]
+      },
+      {
+        day: 12,
+        title: "Saga to Nyalam / Kyirong",
+        altitude: "3,750 m",
+        distance: "Return highway drive",
+        stay: "Hotel in Nyalam / Kyirong",
+        meals: "Breakfast, Lunch & Dinner",
+        desc: "Wake-up 6:00 AM, breakfast 7:30 AM. Begin the return drive along the Friendship Highway to Nyalam / Kyirong County with lunch on the way. Keep your passport handy for exit formalities.",
+        activities: ["Return journey", "Overnight in Nyalam / Kyirong"]
+      },
+      {
+        day: 13,
+        title: "Nyalam / Kyirong to Kathmandu",
+        altitude: "1,300 m",
+        distance: "150 km",
+        stay: "Hotel in Kathmandu",
+        meals: "Breakfast, Lunch & Dinner",
+        desc: "Wake-up 6:30 AM, breakfast 7:30 AM. Drive back to Kathmandu completing immigration formalities on the Nepal side. Lunch en route; collect your main suitcase and hand in any group items at the hotel.",
+        activities: ["Immigration formalities", "Collect main suitcase", "Overnight in Kathmandu"]
+      },
+      {
+        day: 14,
+        title: "Free Day in Kathmandu",
+        altitude: "1,300 m",
+        distance: "Free day",
+        stay: "Hotel in Kathmandu",
+        meals: "Breakfast, Lunch & Dinner",
+        desc: "A free day for rest, shopping, or personal sightseeing (e.g., Swayambhunath / Boudhanath). Receive your official Certificate of Completion of the Kailash Mansarovar Yatra. Great day to buy prasad and gifts before flying home.",
+        activities: ["Rest & shopping", "Certificate of completion"]
+      },
+      {
+        day: 15,
+        title: "Departure from Kathmandu",
+        altitude: "1,300 m",
+        distance: "Airport drop",
         stay: "Departure",
         meals: "Breakfast",
-        desc: "Drop at Kathgodam railway station.",
-        activities: ["Drop"]
+        desc: "Breakfast at the hotel (7:00–10:00 AM). Free until flight time. Airport drop 1–2 hrs before your flight as you carry back cherished spiritual memories. Keep a spare day before fixed commitments at home — border or weather delays are possible. Har Har Mahadev!",
+        activities: ["Airport drop", "Yatra concludes"]
       }
     ],
     whatToWear: [
       {
-        category: "Extreme High-Altitude Expedition Clothing (18,000 ft)",
+        category: "Warm Layers",
         iconName: "Shirt",
-        description: "Extreme cold and wind at Lipulekh (-10°C to -5°C). Waterproof down suit or heavy down jacket is required.",
+        description: "Mornings can be freezing and afternoons harsh with sun. Wear layers you can add or remove. Down jacket is already included in your GoTrek kit.",
         items: [
-          { name: "Heavy Down Jacket (-15°C rated)", importance: "Mandatory", notes: "GoTrek provides rental down suits if needed." },
-          { name: "Double Base Thermal Layer", importance: "Mandatory", notes: "Heavy merino wool thermals." },
-          { name: "Windproof Mountain Pants", importance: "Mandatory", notes: "Fleece lined." },
-          { name: "Heavy High-Altitude Gloves + Inner Liners", importance: "Mandatory", notes: "Essential for 18,300 ft." }
+          { name: "Thermal inner wear (2 sets)", importance: "Mandatory", notes: "Wool or heavy moisture-wicking base layer." },
+          { name: "High-neck woollen sweater (1) & pullovers (2)", importance: "Mandatory", notes: "Mid-layer insulation above 3,700 m." },
+          { name: "Balaclava / monkey cap (1) & muffler (1)", importance: "Mandatory", notes: "Protects ears and throat from icy winds." },
+          { name: "Woollen socks (3 pairs)", importance: "Mandatory", notes: "Keep feet warm overnight at Dirapuk & Mansarovar." },
+          { name: "Warm waterproof gloves (1 pair)", importance: "Mandatory", notes: "Essential for Dolma La Pass crossing." }
+        ]
+      },
+      {
+        category: "Everyday Wear, Footwear & Rain Protection",
+        iconName: "Footprints",
+        description: "Comfortable, broken-in gear for dusty roads, steep descents, and sudden mountain showers.",
+        items: [
+          { name: "Full-sleeve T-shirts (2) & half-sleeve (2–3)", importance: "Mandatory", notes: "Layering under pullovers & down jacket." },
+          { name: "Trek / cotton pants (2) & track suit (1)", importance: "Mandatory", notes: "Salwar suits/trousers for women (sarees are difficult on the trek)." },
+          { name: "Cotton socks (4 pairs), undergarments (7), quick-dry towels (2)", importance: "Mandatory", notes: "Carry light fast-drying fabrics." },
+          { name: "Trekking shoes with good grip (already broken in)", importance: "Mandatory", notes: "Never wear brand-new un-tested shoes on the Parikrama." },
+          { name: "Sandals with back strap & shoe covers (1 pair)", importance: "Recommended", notes: "Helpful at lakeshore, guest houses, and wet crossings." },
+          { name: "Raincoat with hood & windproof layer", importance: "Mandatory", notes: "High-altitude weather changes fast." },
+          { name: "Sanitary supplies (for women)", importance: "Recommended", notes: "Limited options after crossing into Tibet." }
+        ]
+      },
+      {
+        category: "Documents, Trek Items & Daily Essentials",
+        iconName: "Briefcase",
+        description: "Carry passport, permits, and essential items inside your hand bag. Gloves, torch, stick, and portable oxygen can also be purchased in Kathmandu.",
+        items: [
+          { name: "Original passport, insurance, emergency & guide contacts", importance: "Mandatory", notes: "Always in your hand/sling bag." },
+          { name: "Sunglasses, wide hat, trekking stick & water bottle", importance: "Mandatory", notes: "Strong UV glare on the Tibetan plateau." },
+          { name: "Torch with spare batteries & belt pouch", importance: "Mandatory", notes: "Needed for 4 AM Dolma La start & basic washrooms." },
+          { name: "Small umbrella & can for holy water", importance: "Recommended", notes: "To bring sacred Mansarovar water home." },
+          { name: "Phone, charger, universal plug & power bank (cabin bag)", importance: "Mandatory", notes: "Power banks must go in cabin luggage on flights." },
+          { name: "Dry fruits, sweet/salty biscuits, chocolates & toffees", importance: "Recommended", notes: "Quick trail energy on Parikrama days." },
+          { name: "Sunscreen, lip balm, moisturiser, paper soap, wet wipes, toilet rolls", importance: "Mandatory", notes: "Cold dry air causes chapped skin quickly." },
+          { name: "Neck pillow, notebook & pen, light bed sheet / sleeping bag, dust masks", importance: "Optional", notes: "Adds comfort on long plateau drives & guest houses." }
         ]
       }
     ],
+    healthGuidance: [
+      { title: "See your doctor first", detail: "Get a full check-up and the medical fitness certificate. Tell the doctor you are going above 5,600 m. This matters even more with BP, diabetes, heart, lung or thyroid conditions." },
+      { title: "Start walking early", detail: "Begin regular brisk walks, with stairs or slopes, well before departure. Add breathing exercises if you already practise them." },
+      { title: "Do not fast on the yatra", detail: "Eat light, eat regularly and drink water through the day. Avoid alcohol and smoking." },
+      { title: "Know the warning signs", detail: "Headache, nausea, dizziness, unusual tiredness and poor sleep can be altitude sickness. Do not hide them. Tell the guide and do not climb higher with symptoms." },
+      { title: "Treat these as an emergency", detail: "Breathlessness at rest, confusion, unsteady walking or a continuous wet cough need immediate descent and medical help." }
+    ],
+    medicalKit: [
+      "Your regular medicines, with extra days and the prescription",
+      "Paracetamol",
+      "ORS sachets",
+      "Cold, cough and throat medicine",
+      "Medicines for nausea and loose motion",
+      "Band-aids, cotton, gauze and blister care",
+      "Thermometer",
+      "Diamox or antibiotics, only if your doctor prescribes them"
+    ],
+    registrationDocs: [
+      "Registration form, signed on all pages",
+      "Passport copy (first and last page), self-attested",
+      "PAN card, self-attested",
+      "Voter ID, self-attested",
+      "Recent photo, white background",
+      "Registration amount"
+    ],
+    preDepartureDocs: [
+      "Original passport (valid 6+ months beyond travel)",
+      "Visa form (we share the format)",
+      "Medical fitness certificate from an MBBS doctor",
+      "TCS declaration (we share the format)",
+      "Remaining payment"
+    ],
+    visaProcess: [
+      { step: 1, title: "Your Documents", desc: "Passport, photo and forms reach us on time (at least 1 month before)." },
+      { step: 2, title: "Invitation Letter", desc: "The Tibet authorities issue an invitation letter (PU) for the group." },
+      { step: 3, title: "Group Visa", desc: "A group visa is issued with the full list of yatris. The whole group enters and exits together." },
+      { step: 4, title: "Tibet Travel Permit", desc: "Permits for Mansarovar and Kailash are arranged by the Tibetan agency for the group." }
+    ],
+    visaPhotoSpecs: [
+      { label: "Digital size", value: "354 × 472 pixels, JPEG, 40 to 120 KB" },
+      { label: "Paper size", value: "35 × 45 mm" },
+      { label: "Background", value: "White, without border" },
+      { label: "Face & look", value: "Front view, neutral face, eyes open, no cap or dark glasses, no shadow or glare, taken within 6 months" }
+    ],
     permitDetails: {
-      requiredDocs: ["Aadhar Card", "Medical Fitness Certificate from District Medical Board", "Police Clearance Certificate", "6 Photos"],
-      processingDays: "10-14 Days Advance Application via GoTrek",
-      checkposts: ["SDM Dharchula", "ITBP Lipulekh Command"],
-      medicalRequirements: "Strict medical checkup including ECG, Blood Pressure, and Chest X-ray at Dharchula.",
-      guidelines: ["For Indian Passport / Aadhar holders only."]
+      requiredDocs: [
+        "Original Passport (valid at least 6 months beyond travel)",
+        "Self-attested Passport copy (first & last page), PAN Card & Voter ID",
+        "Signed registration form & Tibet/Chinese Visa form",
+        "Medical fitness certificate from an MBBS doctor",
+        "TCS declaration (format shared by GoTrek)",
+        "Recent photo: 35 × 45 mm printed + 354 × 472 px JPEG (40–120 KB), white background"
+      ],
+      processingDays: "Group Visa & Tibet Permit arranged through GoTrek — submit remaining documents 1 month before departure.",
+      checkposts: ["Kathmandu Immigration", "Kodari / Kyirong Border", "Tibet Travel Permit Control"],
+      medicalRequirements: "Medical fitness certificate from an MBBS doctor required for altitude above 5,600 m.",
+      guidelines: [
+        "Entry to Tibet is on a group visa and Tibet travel permit arranged through the operator — you cannot apply on your own.",
+        "Indian passport holders are generally accepted between 18 and 70 years. Please confirm the current age rule before paying.",
+        "The whole group enters and exits together. Leaving early requires a visa split at extra cost.",
+        "Permits are decided by the authorities and can be delayed, changed or refused."
+      ]
     },
     inclusions: [
-      "Specialized High-Altitude 4x4 Vehicle",
-      "Medical Oxygen Cylinders + Hyperbaric Bag Backup",
-      "High Altitude Expedition Leader",
-      "All Permits & Homestay / Lodge Accommodations"
+      "4 nights hotel stay in Kathmandu (3–4 star) on twin / triple-sharing basis",
+      "1 night hotel stay in Dhulikhel / Timmuray on twin / triple-sharing basis",
+      "9 nights accommodation in Tibet in hotels / guest houses",
+      "All pure vegetarian meals: breakfast, lunch and dinner",
+      "Airport pick-up and drop (arrival / departure) as per itinerary",
+      "Half-day Kathmandu sightseeing with transfer",
+      "Kathmandu – Kodari / Timmuray – Kathmandu transfer by bus",
+      "All ground transfers in Tibet by tourist coach / bus; truck for luggage",
+      "Tibet visa fee, Tibet permits and all entrance & conservation fees in Tibet",
+      "Tour escort by company staff, Nepali team leader & Sherpa team (with staff medical insurance)",
+      "English-speaking Tibetan guide; Chinese visa fee of staff",
+      "Yak for Kailash Parikrama (luggage only) & all camping/cooking equipment",
+      "Oxygen cylinder and oximeter for safety",
+      "Yatra kit: backpack, water-resistant duffel bag, down jacket, sling bag, luggage tag, toiletry pouch, “I Am Kailashi” T-shirt, Gotrek cap & keychain",
+      "Devotional kit: Shri Shiv Chalisa, Rudraksha band, Shivling & puja kit",
+      "Certificate of completion of the yatra"
     ],
-    exclusions: ["Personal medical tests, GST"],
+    exclusions: [
+      "International / domestic air fare",
+      "Pony / porter during the Kailash Parikrama",
+      "Personal expenses (phone calls, laundry, drinks, shopping, tips etc.)",
+      "Travel insurance",
+      "Single room supplement at any hotel",
+      "Any cost from unforeseen events (landslides, flight cancellations, strikes, extra hotel nights)",
+      "Return transport if you leave the yatra midway",
+      "Extra stay at Darchen (approx. 500 yuan)",
+      "Ashtapad visit and transport",
+      "Visa splitting and early-exit transport",
+      "Evacuation, rescue and other unforeseen costs",
+      "Extra baggage charges",
+      "Medical and ambulance charges",
+      "GST (5%) and TCS as applicable (TCS can be claimed in your ITR)",
+      "Anything not mentioned under Inclusions"
+    ],
+    bankDetails: {
+      accountName: "Gotrek Travels",
+      accountNumber: "32010210001066",
+      ifsc: "UCBA0003201",
+      bank: "UCO Bank, Pithoragarh",
+      upiId: "mailgotrek@okaxis",
+      razorpayLink: "razorpay.me/@gotrektravels · Card / UPI / Net Banking",
+      safetyNote: "Pay safely. Before paying, check that the name shown is Gotrek Travels or its proprietor, Pawan Singh Bisht. If anything looks different, call +91 7248285767 first."
+    },
+    bookingSteps: [
+      { step: 1, title: "Contact Us", desc: "Call or WhatsApp for batch dates, price and terms." },
+      { step: 2, title: "Fill the Form", desc: "Read and sign all pages of the registration form." },
+      { step: 3, title: "Send Documents", desc: "Email form, passport scan, PAN and photo to booking@gotrektravels.com." },
+      { step: 4, title: "Pay Registration", desc: "Pay the registration amount by bank, UPI or Razorpay." },
+      { step: 5, title: "Complete Balance", desc: "Send original passport, medical certificate and balance one month before." }
+    ],
     faqs: [
       {
-        question: "Do I need a Chinese Visa or Passport for Lipulekh Mt. Kailash View?",
-        answer: "NO! The viewing point is situated entirely within Indian territory at Old Lipulekh Pass. No Chinese visa, passport stamps, or Tibet permits are required."
+        question: "What is the package price for Kailash Mansarovar Yatra 2027?",
+        answer: "₹2,55,000 + 5% GST per person for the 15 Days / 14 Nights group yatra ex-Kathmandu. TCS applies as per government rules and can be claimed in your ITR."
+      },
+      {
+        question: "What is the age limit and passport requirement?",
+        answer: "Your passport must be valid for at least 6 months beyond travel. Indian passport holders are generally accepted between 18 and 70 years — please confirm the current age rule with us before paying."
+      },
+      {
+        question: "Do I need a Chinese Visa? How does the Group Visa work?",
+        answer: "Yes. Entry into Tibet runs on a Group Visa and Tibet Travel Permit arranged by our team (included in the package). The whole group enters and exits together; early exit requires a visa split at extra cost."
+      },
+      {
+        question: "Is pony/porter included during the Kailash Parikrama?",
+        answer: "No. Yaks for group luggage are included, while personal pony or porter charges during the 3-day Parikrama are borne directly by the yatri. Our guide assists with booking on Day 7."
+      },
+      {
+        question: "What if someone cannot do the 3-day Kailash Parikrama?",
+        answer: "Pilgrims not doing the Parikrama stay comfortably at Mansarovar or Darchen and rejoin the group on Day 11 before driving back to Saga together."
+      },
+      {
+        question: "Are the photos in the brochure from a GoTrek group?",
+        answer: "Photographs show places along the sacred route (source credits included in the full PDF brochure). Always keep 1 spare day after Day 15 before fixed commitments in case of border or weather delays."
       }
     ]
   },
@@ -833,18 +1165,21 @@ export const DESTINATIONS_DATA: Record<string, DestinationDetail> = {
 
   "chardham-yatra": {
     slug: "chardham-yatra",
-    title: "Garhwal Char Dham Grand Pilgrimage Yatra 2027",
-    subtitle: "Yamunotri · Gangotri · Kedarnath Dham · Badrinath Dham",
-    tagline: "The Supreme Four Shrines Circuit in the Holy Garhwal Himalayas",
-    location: "Uttarkashi, Rudraprayag & Chamoli Districts, Uttarakhand",
+    title: "Char Dham Yatra 2027",
+    subtitle: "Ten days, four dhams and one sacred journey through the Garhwal Himalayas",
+    tagline: "Starting from May 2027 · Yamunotri · Gangotri · Kedarnath · Badrinath",
+    location: "Haridwar to Haridwar · Garhwal Himalayas, Uttarakhand",
     duration: "10 Days / 9 Nights",
-    altitude: "11,755 ft (Kedarnath Dham) / 10,830 ft (Badrinath Dham)",
-    difficulty: "High Altitude Expedition",
-    bestMonths: "May to June & September to November",
-    startingPoint: "Haridwar / Rishikesh / Dehradun",
-    endingPoint: "Haridwar / Rishikesh / Dehradun",
-    priceStandard: 32000,
-    pricePremium: 48000,
+    altitude: "approx. 3,580 m (Kedarnath Dham)",
+    difficulty: "Moderate",
+    bestMonths: "8 May · 20 May · 10 June · 20 June 2027",
+    startingPoint: "Haridwar",
+    endingPoint: "Haridwar",
+    priceStandard: 19999,
+    pricePremium: 32499,
+    priceNote: "+ 5% GST (onwards)",
+    permitBadgeLabel: "Free Govt QR Pass",
+    brochureUrl: "/assets/aistudio/Char-Dham-2027_c5baccbf.pdf",
     bannerImage: "/images/destinations/char-dham.webp",
     galleryImages: [
       "/images/temples/badrinath.webp",
@@ -852,154 +1187,219 @@ export const DESTINATIONS_DATA: Record<string, DestinationDetail> = {
       "/images/temples/yamunotri.webp",
       "/images/temples/gangotri.webp"
     ],
-    overview: "The Char Dham Yatra of Uttarakhand is India's most revered spiritual circuit, visiting Yamunotri (origin of River Yamuna), Gangotri (origin of River Ganga at Gaumukh), Kedarnath Dham (one of the 12 sacred Jyotirlingas of Lord Shiva), and Badrinath Dham (abode of Lord Vishnu). Spanning the glorious heights of Garhwal Himalayas, this 10-day pilgrimage promises spiritual rebirth, divine blessings, and awe-inspiring Himalayan landscapes.",
-    spiritualSignificance: "Completing the Char Dham Yatra in the sequence of West to East (Yamunotri → Gangotri → Kedarnath → Badrinath) is believed to cleanse a soul of all karmic sins and grant Moksha (liberation from the cycle of rebirth).",
+    overview: "Ten days, four dhams and one sacred journey through the Garhwal Himalayas — visiting Yamunotri (source of the Yamuna, dedicated to Goddess Yamuna), Gangotri (seat of Goddess Ganga, on the banks of the Bhagirathi), Kedarnath (one of the twelve Jyotirlingas of Lord Shiva), and Badrinath (abode of Lord Vishnu, on the banks of the Alaknanda). Group Tour ex-Haridwar with 9 night stays, 9 pure vegetarian breakfasts and dinners, tour captain support, and Char Dham Yatra registration assistance.",
+    spiritualSignificance: "This is a trekking itinerary covering Yamunotri (approx. 6 km one way from Janki Chatti) and Kedarnath (approx. 16 to 18 km one way from Gaurikund) on foot, plus Gangotri and Badrinath by road, Mana Village near the Indo-Tibetan border, and the five sacred Panch Prayag confluences along the Alaknanda.",
     highlights: [
-      "Darshan of all 4 sacred Shrines: Yamunotri, Gangotri, Kedarnath & Badrinath",
-      "16 km trek to Kedarnath Jyotirlinga or optional Helicopter transfer",
-      "Surya Kund thermal bath & Divya Shila worship at Yamunotri",
-      "Gangotri Temple Darshan & holy Ganga Snan at Bhagirathi river",
-      "VIP Pass assistance & guaranteed e-Registration Yatra Pass handling",
-      "Luxury SUV / Innova options with seasoned high-altitude drivers"
+      "Yamunotri · Day 2 — approx. 3,290 m, Goddess Yamuna (6 km trek from Janki Chatti)",
+      "Gangotri · Day 4 — approx. 3,100 m, Goddess Ganga (by road up to Gangotri)",
+      "Kedarnath · Day 6 — approx. 3,580 m, Lord Shiva Jyotirlinga (16–18 km trek from Gaurikund)",
+      "Badrinath · Day 9 — approx. 3,100 m, Lord Vishnu & Mana Village (by road)",
+      "Panch Prayag confluences: Vishnuprayag, Nandprayag, Karnaprayag, Rudraprayag & Devprayag",
+      "Night stays: Barkot (2), Uttarkashi (2), Phata (2), Kedarnath (1), Pipalkoti (2)",
+      "9 Breakfasts and 9 Dinners, pure vegetarian throughout",
+      "4 fixed 2027 batches: 8 May · 20 May · 10 June · 20 June 2027"
+    ],
+    batches: [
+      { month: "May 2027", code: "CD-27-01", startDate: "8 May 2027", endDate: "17 May 2027" },
+      { month: "May 2027", code: "CD-27-02", startDate: "20 May 2027", endDate: "29 May 2027" },
+      { month: "June 2027", code: "CD-27-03", startDate: "10 June 2027", endDate: "19 June 2027" },
+      { month: "June 2027", code: "CD-27-04", startDate: "20 June 2027", endDate: "29 June 2027" }
     ],
     itinerary: [
       {
+        day: 0,
+        title: "Haridwar Arrival (Self visiting)",
+        altitude: "approx. 314 m",
+        distance: "Self arrival in Haridwar",
+        stay: "On your own (not included)",
+        meals: "On your own",
+        desc: "Arrive in Haridwar and explore the holy city at your own pace before the group yatra begins the next morning. The evening Ganga Aarti at Har Ki Pauri is the highlight of the day. Note: Arrival and sightseeing on this day are on your own.",
+        activities: ["Har Ki Pauri", "Evening Ganga Aarti", "Bharat Mata Mandir", "Shantikunj Ashram", "Mansa Devi Temple", "Chandi Devi Temple"]
+      },
+      {
         day: 1,
-        title: "Haridwar / Rishikesh to Barkot via Mussoorie & Kempty Falls",
-        altitude: "4,200 ft",
-        distance: "210 km (7-8 hrs drive)",
-        stay: "Deluxe Hotel / Resort in Barkot",
-        meals: "Lunch & Dinner",
-        desc: "Morning reception at Haridwar / Rishikesh. Scenic drive via Mussoorie and Kempty Falls to Barkot. Biometric verification check and rest before Yamunotri trek.",
-        activities: ["Mussoorie Views", "Barkot Evening Yatra Briefing"]
+        title: "Haridwar to Barkot (Via Mussoorie and Kempty Falls)",
+        altitude: "approx. 1,220 m",
+        distance: "Group drive via Mussoorie",
+        stay: "Barkot",
+        meals: "Dinner",
+        desc: "The group departs from Haridwar for Barkot, the base for Yamunotri. On the way, enjoy views of the Mussoorie hills and stop at Kempty Falls. On arrival, check in and rest for the next day's trek.",
+        activities: ["Mussoorie Hills view", "Kempty Falls"]
       },
       {
         day: 2,
-        title: "Barkot to Yamunotri Dham Darshan & Return to Barkot",
-        altitude: "10,800 ft",
-        distance: "36 km drive + 6 km trek each way",
-        stay: "Hotel in Barkot",
-        meals: "Breakfast, Packed Snacks, Dinner",
-        desc: "Drive to Janki Chatti. Begin 6 km trek along Yamuna river to Yamunotri. Dip Prasad in boiling Surya Kund thermal springs, perform Yamuna Devi Puja at temple, worship Divya Shila, and return to Barkot.",
-        activities: ["Yamunotri Temple Darshan", "Surya Kund Thermal Spring Rice Prasadam"]
+        title: "Barkot – Yamunotri – Barkot (First Dham)",
+        altitude: "approx. 3,290 m",
+        distance: "approx. 6 km trek one way from Janki Chatti",
+        stay: "Barkot",
+        meals: "Breakfast & Dinner",
+        desc: "Drive to Janki Chatti, the starting point of the trek to Yamunotri. Take a holy dip, offer prayers at Divya Shila and have darshan of Maa Yamuna. Return to Barkot by evening.",
+        activities: ["Janki Chatti", "Yamunotri Temple", "Surya Kund (hot spring prasad)", "Divya Shila"]
       },
       {
         day: 3,
-        title: "Barkot to Uttarkashi via Kashi Vishwanath Temple",
-        altitude: "3,800 ft",
-        distance: "100 km (4 hrs drive)",
-        stay: "Hotel on Ganges bank in Uttarkashi",
-        meals: "Breakfast, Lunch, Dinner",
-        desc: "Drive along Yamuna to Bhagirathi valley. Visit ancient Kashi Vishwanath Temple and Shakti Trishul in Uttarkashi.",
-        activities: ["Uttarkashi Kashi Vishwanath Temple", "Ganga Aarti"]
+        title: "Barkot to Uttarkashi (Darshan at Kashi Vishwanath Temple)",
+        altitude: "approx. 1,158 m",
+        distance: "Drive along Bhagirathi valley",
+        stay: "Uttarkashi",
+        meals: "Breakfast & Dinner",
+        desc: "After breakfast, drive to Uttarkashi on the banks of the Bhagirathi. Visit the ancient Kashi Vishwanath Temple, dedicated to Lord Shiva, and check in at the hotel.",
+        activities: ["Kashi Vishwanath Temple, Uttarkashi"]
       },
       {
         day: 4,
-        title: "Uttarkashi to Gangotri Dham Darshan & Return to Uttarkashi",
-        altitude: "10,200 ft",
-        distance: "100 km drive each way",
-        stay: "Hotel in Uttarkashi",
-        meals: "Breakfast, Lunch at Harsil, Dinner",
-        desc: "Drive through majestic Harsil Valley along Bhagirathi river. Holy dip at Gangotri Ghat and Darshan of Goddess Ganga temple. Return to Uttarkashi.",
-        activities: ["Gangotri Temple Darshan", "Harsil Valley Apple Orchards Stop"]
+        title: "Uttarkashi – Gangotri – Uttarkashi (Second Dham)",
+        altitude: "approx. 3,100 m",
+        distance: "By road up to Gangotri",
+        stay: "Uttarkashi",
+        meals: "Breakfast & Dinner",
+        desc: "An early start for Gangotri, driving through the scenic Bhagirathi valley. Have darshan of Maa Ganga, spend time by the sacred Bhagirathi and see Surya Kund before returning to Uttarkashi.",
+        activities: ["Gangotri Temple", "Bhagirathi River", "Surya Kund"]
       },
       {
         day: 5,
-        title: "Uttarkashi to Guptkashi / Phata via Tehri Dam View",
-        altitude: "4,300 ft",
-        distance: "220 km (8 hrs drive)",
-        stay: "Deluxe Hotel / Camp in Guptkashi / Phata",
-        meals: "Breakfast, Lunch, Dinner",
-        desc: "Drive via Tehri Dam reservoir and Mandakini valley to Guptkashi. Medical fitness check for Kedarnath trek.",
-        activities: ["Tehri Lake View", "Guptkashi Vishwanath Temple"]
+        title: "Uttarkashi to Phata (Via Rudraprayag Sangam)",
+        altitude: "approx. 1,520 m",
+        distance: "Full day drive to Mandakini valley",
+        stay: "Phata",
+        meals: "Breakfast & Dinner",
+        desc: "A full day's drive from the Bhagirathi valley to the Mandakini valley. Stop at Rudraprayag Sangam, then continue to Phata and rest before the Kedarnath yatra.",
+        activities: ["Rudraprayag Sangam (Alaknanda + Mandakini)"]
       },
       {
         day: 6,
-        title: "Guptkashi to Gaurikund & Trek to Kedarnath Dham",
-        altitude: "11,755 ft",
-        distance: "30 km drive + 16 km trek / Heli Option",
-        stay: "Hotel / KMVN Guest House near Kedarnath Temple",
-        meals: "Breakfast & Hot Dinner at Kedarnath",
-        desc: "Early morning transfer to Sonprayag/Gaurikund. Trek 16 km along rushing Mandakini River to Kedarnath Dham. Evening grand Aarti at Kedarnath Temple under majestic snow-capped peaks.",
-        activities: ["Kedarnath Temple Evening Aarti", "Holy Bhairav Nath Darshan"]
+        title: "Phata to Kedarnath (Third Dham · One of the Twelve Jyotirlingas)",
+        altitude: "approx. 3,580 m",
+        distance: "approx. 16 to 18 km trek one way from Gaurikund",
+        stay: "Kedarnath",
+        meals: "Breakfast & Dinner",
+        desc: "An early morning drive from Phata to Gaurikund, the starting point of the trek. Walk up through the Mandakini valley to Kedarnath, one of the twelve Jyotirlingas. After darshan of Baba Kedar, visit the samadhi of Adi Shankaracharya behind the temple and the Bhairavnath Temple on the hill above.",
+        activities: ["Kedarnath Temple", "Adi Shankaracharya Samadhi", "Bhairavnath Temple", "Trek via Jungle Chatti, Bheembali & Lincholi"]
       },
       {
         day: 7,
-        title: "Kedarnath Temple Morning Puja & Trek Down to Guptkashi",
-        altitude: "4,300 ft",
-        distance: "16 km downhill trek + 30 km drive",
-        stay: "Hotel in Guptkashi",
+        title: "Kedarnath to Phata (Return trek to Gaurikund)",
+        altitude: "approx. 1,520 m",
+        distance: "Return trek + drive to Phata",
+        stay: "Phata",
         meals: "Breakfast & Dinner",
-        desc: "Pre-dawn Abhishek Puja at Kedarnath Jyotirlinga. Descend down to Gaurikund and drive back to Guptkashi for well-deserved rest.",
-        activities: ["Kedarnath Sunrise Abhishek", "Return Trek to Gaurikund"]
+        desc: "After breakfast, trek down from Kedarnath to Gaurikund and drive back to Phata. Check in at the hotel and rest for the remainder of the day.",
+        activities: ["Return trek to Gaurikund", "Drive to Phata and rest"]
       },
       {
         day: 8,
-        title: "Guptkashi to Badrinath Dham via Chopta & Joshimath",
-        altitude: "10,830 ft",
-        distance: "190 km (7-8 hrs drive)",
-        stay: "Deluxe Hotel near Badrinath Temple",
-        meals: "Breakfast, Lunch, Dinner",
-        desc: "Drive through Chopta (Mini Switzerland of India) and Joshimath. Arrive at Badrinath Dham. Dip in Tapt Kund hot springs and attend evening Swarna Aarti.",
-        activities: ["Tapt Kund Hot Dip", "Badrinath Temple Swarna Aarti"]
+        title: "Phata to Pipalkoti (Via Guptkashi and Chopta)",
+        altitude: "approx. 1,260 m",
+        distance: "Drive via Guptkashi & Chopta Valley",
+        stay: "Pipalkoti",
+        meals: "Breakfast & Dinner",
+        desc: "Visit the ancient temples of Guptkashi, then drive through the forests and meadows of Chopta Valley. Those interested may take the optional trek to Tungnath, the highest of the Panch Kedar temples (subject to time, weather and fitness). Continue to Pipalkoti.",
+        activities: ["Vishwanath Temple, Guptkashi", "Ardhnarishwar Temple, Guptkashi", "Chopta Valley", "Tungnath Temple (optional trek)"]
       },
       {
         day: 9,
-        title: "Badrinath Morning Darshan, Mana Village Visit & Drive to Rudraprayag",
-        altitude: "2,900 ft",
-        distance: "160 km drive",
-        stay: "Riverside Resort in Rudraprayag / Srinagar",
-        meals: "Breakfast, Lunch, Dinner",
-        desc: "Morning Darshan of Lord Badri Vishal. Visit Mana Village, Saraswati river origin, and Vyas Gufa. Drive down to Rudraprayag.",
-        activities: ["Badri Vishal Darshan", "Mana Village & Vyas Gufa", "Rudraprayag Sangam View"]
+        title: "Pipalkoti – Badrinath – Mana Village – Pipalkoti (Fourth Dham)",
+        altitude: "approx. 3,100 m",
+        distance: "By road up to Badrinath & Mana Village",
+        stay: "Pipalkoti",
+        meals: "Breakfast & Dinner",
+        desc: "Drive to Badrinath, the abode of Lord Vishnu. Take a holy dip at Tapt Kund and have darshan of Badri Vishal. Later, visit Mana Village near the Indo-Tibetan border, linked with the Mahabharata, and return to Pipalkoti.",
+        activities: ["Badrinath Temple", "Tapt Kund", "Brahma Kapal", "Narad Kund", "Vyas Gufa", "Ganesh Gufa", "Bhim Pul", "Saraswati River"]
       },
       {
         day: 10,
-        title: "Rudraprayag to Rishikesh / Haridwar Drop via Devprayag",
-        altitude: "1,100 ft",
-        distance: "165 km drive",
-        stay: "Departure",
-        meals: "Breakfast & En-route Lunch",
-        desc: "Drive via Rishikesh (Laxman Jhula / Ram Jhula) and drop at Haridwar / Rishikesh Railway Station or Dehradun Airport.",
-        activities: ["Rishikesh Ganga Aarti", "Railway Station / Airport Drop"]
+        title: "Pipalkoti – Rishikesh – Haridwar (Panch Prayag, Dhari Devi & Drop)",
+        altitude: "approx. 314 m",
+        distance: "Evening drop at Haridwar (5:00 to 7:00 PM)",
+        stay: "Evening Drop at Haridwar",
+        meals: "Breakfast",
+        desc: "The final day follows the Alaknanda down to the plains, covering the Panch Prayag, the five sacred river confluences, along with Dhari Devi Temple. After Rishikesh, the yatra concludes with an evening drop at Haridwar.",
+        activities: ["Vishnuprayag (Alaknanda + Dhauliganga)", "Nandprayag (Alaknanda + Nandakini)", "Karnaprayag (Alaknanda + Pindar)", "Rudraprayag (Alaknanda + Mandakini)", "Devprayag (Alaknanda + Bhagirathi)", "Dhari Devi Temple", "Rishikesh River Rafting (optional)"]
       }
     ],
     whatToWear: [
       {
-        category: "10-Day Layering & Footwear",
+        category: "Char Dham Trekking & Layering Essentials",
         iconName: "Shirt",
-        description: "Temperatures fluctuate from 25°C in valleys to sub-zero (-2°C) at Kedarnath.",
+        description: "Recommended clothing and gear for Yamunotri (6 km trek) and Kedarnath (16–18 km trek, approx. 3,580 m).",
         items: [
-          { name: "Heavy Down Jacket / Puffer Coat (-5°C rated)", importance: "Mandatory", notes: "Crucial for Kedarnath night & morning." },
-          { name: "Sturdy Trekking Boots with Thick Socks", importance: "Mandatory", notes: "For 16 km Kedarnath & 6 km Yamunotri treks." },
-          { name: "Thermals (2-3 Sets) & Woolen Caps / Gloves", importance: "Mandatory", notes: "High altitude warmth." },
-          { name: "Rain Poncho & Small Daypack", importance: "Mandatory", notes: "Unpredictable mountain weather." }
+          { name: "Warm Clothes & Insulated Layers", importance: "Mandatory", notes: "Carry warm layers for high-altitude mornings and nights at Kedarnath & Badrinath." },
+          { name: "Trekking Shoes with Good Grip", importance: "Mandatory", notes: "Comfortable, well-broken-in shoes for Yamunotri and Kedarnath treks." },
+          { name: "Raincoat or Poncho", importance: "Mandatory", notes: "Keep rainwear handy for sudden mountain showers." },
+          { name: "Small Day Bag", importance: "Mandatory", notes: "Carry water, dry snacks, a torch, and your personal medicines on trek days." },
+          { name: "Personal Medicines & Photo ID", importance: "Mandatory", notes: "Original Aadhaar/Voter ID/Passport plus printed QR Yatra Registration Letter." }
         ]
       }
     ],
     permitDetails: {
-      requiredDocs: ["Aadhar Card original", "Mandatory Uttarakhand Char Dham Yatra e-Registration Pass"],
-      processingDays: "E-Registration Pass managed 100% in advance by GoTrek team",
-      checkposts: ["Sonprayag Checkpoint", "Janki Chatti Checkpoint", "Uttarkashi Verification Gate"],
-      medicalRequirements: "Mandatory health self-declaration and medical check for Kedarnath high altitude trek.",
-      guidelines: ["VIP darshan slips and token numbers coordinated by GoTrek yatra leads at all four temples."]
+      requiredDocs: [
+        "Aadhaar card, Voter ID or Passport (original + copy)",
+        "Passport-size photograph",
+        "Medical history documents (if any)",
+        "Yatra Registration Letter with QR code (100% free via Govt portal/WhatsApp/app)",
+        "Medical fitness certificate issued within 15 days of departure (mandatory for treks above 3,500 m)"
+      ],
+      processingDays: "Registration is 100% free and compulsory for every yatri. Gotrek Travels assists with Char Dham Yatra registration; send a copy of every yatri's QR letter on WhatsApp.",
+      checkposts: ["Govt QR checkpoints along the route and at all four Dhams"],
+      medicalRequirements: "Disclose any medical conditions, surgeries, allergies or chronic issues. For treks above 3,500 m (Kedarnath approx. 3,580 m), a medical fitness certificate issued within 15 days of departure is mandatory.",
+      guidelines: [
+        "Use only the official Uttarakhand government WhatsApp (+91 83948 33833, send 'YATRA'), Tourist Care Uttarakhand app, or registrationandtouristcare.uk.gov.in.",
+        "Registration is 100% free — never pay anyone for a 'registration pass'.",
+        "Carry a printed copy of the QR code letter in addition to saving it on your phone, plus the same original photo ID."
+      ]
     },
     inclusions: [
-      "Haridwar / Rishikesh roundtrip transfers in AC Tempo Traveler / SUV",
-      "All 9 nights hotel & resort accommodations with attached bathrooms",
-      "Uttarakhand Char Dham Yatra e-Pass & Biometric registration",
-      "Pure vegetarian meals (Breakfast & Dinner) throughout yatra",
-      "Dedicated Yatra Manager & emergency medical oxygen assistance"
+      "Accommodation for 9 nights as per itinerary, on sharing basis",
+      "Breakfast and dinner as per itinerary (pure vegetarian)",
+      "Group transport from Haridwar to Haridwar as per itinerary",
+      "Sightseeing as listed in the day-wise itinerary",
+      "Assistance with Char Dham Yatra registration",
+      "Tour captain and team support throughout the yatra"
     ],
-    exclusions: ["GST 5%", "Kedarnath Helicopter Tickets", "Pony / Palki charges"],
+    exclusions: [
+      "Travel to Haridwar, and stay, meals and local sightseeing on Day 0",
+      "Lunch, snacks, bottled water and personal expenses",
+      "Pony, palki, doli and porter charges on the trek routes",
+      "Optional activities: river rafting and Tungnath trek expenses",
+      "Special puja, VIP darshan and temple donations",
+      "Travel insurance and medical expenses",
+      "Extra costs due to weather, landslides, roadblocks or extended stays",
+      "Anything not mentioned under Included"
+    ],
+    bankDetails: {
+      accountName: "Gotrek Travels",
+      accountNumber: "32010210001066",
+      ifsc: "UCBA0003201",
+      bank: "UCO Bank, Pithoragarh",
+      upiId: "mailgotrek@okaxis",
+      razorpayLink: "https://razorpay.me/@gotrektravels",
+      safetyNote: "Non-refundable booking amount is ₹3,000 per person. Balance due 7 days before departure; within 15 days, full payment is required immediately."
+    },
+    bookingSteps: [
+      { step: 1, title: "Contact Us", desc: "Share your travel date and number of travellers by call, WhatsApp or email." },
+      { step: 2, title: "Make Payment", desc: "Pay ₹3,000 per person by bank transfer, UPI or Razorpay to book your seat." },
+      { step: 3, title: "Send Documents", desc: "Share Aadhaar card, passport-size photo and medical details (if any)." }
+    ],
     faqs: [
       {
-        question: "Can I book helicopter tickets for Kedarnath through GoTrek?",
-        answer: "Yes! We assist pilgrims with official IRCTC HeliYatra slot booking from Phata / Sirsi / Sersi helipads to Kedarnath Dham."
+        question: "What are the 2027 batch dates for Char Dham Yatra?",
+        answer: "We have 4 fixed group departures in 2027: 8 May, 20 May, 10 June, and 20 June 2027. Pickup is at 6:00 AM on Day 1 from Haridwar Railway Station or Dehradun Airport, and drop is around 5:00 to 7:00 PM on Day 10 (book onward travel after 9:00 PM)."
       },
       {
-        question: "Is Char Dham Yatra suitable for senior citizens?",
-        answer: "Yes! Over 60% of our pilgrims are senior citizens. We offer customized luxury SUV options, ground-floor hotel rooms, horse/palki arrangements, and medical oxygen support throughout the trip."
+        question: "What is the package price and booking amount?",
+        answer: "2027 rates start at ₹19,999 + 5% GST per person (26-seater Tempo Traveller, 22 pax, Comfort) up to ₹64,499 + 5% GST (Innova/Crysta, 2 pax, Luxury), depending on vehicle size, traveller count, and stay category (Comfort / Elite / Luxury). A non-refundable booking amount of ₹3,000 per person confirms your seat; balance is due 7 days before departure."
+      },
+      {
+        question: "Is Char Dham Yatra registration mandatory and paid?",
+        answer: "Yes, Char Dham Yatra registration is mandatory for every yatri, and it is 100% free via the official Uttarakhand government WhatsApp (+91 83948 33833 — send 'YATRA'), the Tourist Care Uttarakhand app, or registrationandtouristcare.uk.gov.in. Never pay anyone for a registration pass. Govt toll-free help: 0135-1364."
+      },
+      {
+        question: "Are Yamunotri and Kedarnath covered on foot?",
+        answer: "Yes. This is a trekking itinerary: Yamunotri (approx. 6 km one way from Janki Chatti) and Kedarnath (approx. 16 to 18 km one way from Gaurikund) are both covered on foot. Ponies and palkis are usually available locally at extra cost."
+      },
+      {
+        question: "What is the cancellation and medical fitness policy?",
+        answer: "Cancellations must be emailed: 30+ days before departure loses the ₹3,000 booking amount; 20–30 days: 50% refund; 7–20 days: 25% refund; less than 7 days: no refund. For treks above 3,500 m, a medical fitness certificate issued within 15 days of departure is mandatory."
       }
     ]
   },
@@ -1606,8 +2006,9 @@ export const DESTINATIONS_DATA: Record<string, DestinationDetail> = {
     bestMonths: "May to June & September to November",
     startingPoint: "Dharchula / Kathgodam / Delhi",
     endingPoint: "Dharchula / Kathgodam / Delhi",
-    priceStandard: 28000,
-    pricePremium: 38000,
+   priceStandard: 23000,
+    pricePremium: 26000,
+    priceNote: "Ex Kathgodam (from ₹19,000 Ex Pithoragarh · ₹25,000 Ex Delhi)",
     bannerImage: "/images/destinations/om-parvat1.webp",
     galleryImages: [
       "/images/destinations/om-parvat.webp",
@@ -1829,7 +2230,8 @@ export const DESTINATIONS_DATA: Record<string, DestinationDetail> = {
     startingPoint: "Kathgodam / Haldwani Railway Station",
     endingPoint: "Kathgodam / Haldwani Railway Station",
     priceStandard: 25000,
-    pricePremium: 35000,
+    pricePremium: 28000,
+    priceNote: "Ex Kathgodam (Comfort / Elite · per person)",
     bannerImage: "/images/destinations/group-memory-01.webp",
     galleryImages: [
       "/images/destinations/group-memory-03.webp",
@@ -1955,8 +2357,9 @@ export const DESTINATIONS_DATA: Record<string, DestinationDetail> = {
     bestMonths: "May to June & September to November",
     startingPoint: "New Delhi (Akshardham / Majnu Ka Tilla / Aerocity)",
     endingPoint: "New Delhi (Akshardham / Majnu Ka Tilla / Aerocity)",
-    priceStandard: 35000,
-    pricePremium: 48000,
+    priceStandard: 27000,
+    pricePremium: 30000,
+    priceNote: "6D/5N Ex Delhi/Dehradun (with Darma ₹30,000–₹35,000)",
     bannerImage: "/images/destinations/adi-kailash4.webp",
     galleryImages: [
       "/images/destinations/adi-kailash5.webp",

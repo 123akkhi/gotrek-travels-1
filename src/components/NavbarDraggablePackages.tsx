@@ -303,7 +303,7 @@ export const NAV_SACRED_PACKAGES: NavPackageItem[] = [
     title: "Kailash Mansarovar Overland via Nepal",
     subtitle: "Kathmandu → Kyirong → Darchen → Parikrama",
     duration: "14D / 13N",
-    price: "₹2,50,000",
+    price: "₹2,55,000",
     originalPrice: "₹2,80,000",
     location: "Kathmandu → Tibet Border → Mt. Kailash",
     altitude: "19,500 ft",
