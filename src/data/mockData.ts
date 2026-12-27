@@ -126,7 +126,7 @@ export const EXPEDITIONS: Expedition[] = [
     duration: "5D - 4N",
     price: "₹35,000",
     slug: "om-parvat",
-    image: "/images/destinations/Om-parvat1.webp",
+    image: "/images/destinations/adi-kailash4.webp",
     badge: "Sacred OM Darshan",
     altitude: "14,000 ft",
     difficulty: "Easy to Moderate",
