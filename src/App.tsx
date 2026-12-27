@@ -5,6 +5,7 @@ import { Navbar } from "./components/Navbar";
 import { LiveTicker } from "./components/LiveTicker";
 import { HeroSlider } from "./components/HeroSlider";
 import { ContentTrustBar } from "./components/ContentTrustBar";
+import { HomeSeasonShowcase } from "./components/HomeSeasonShowcase";
 import { ScrollProgressBar } from "./components/ScrollProgressBar";
 import { BottomNavBar } from "./components/BottomNavBar";
 import { PageLoadingFallback } from "./components/PageLoadingFallback";
@@ -1745,6 +1746,13 @@ export default function App() {
 
               {/* 3.5. Direct Content & Trust Pillars Bar */}
               <ContentTrustBar />
+
+              
+              {/* 3.6. 2027 Flagship Journeys Editorial Spotlight */}
+              <HomeSeasonShowcase
+                onSelectDestination={handleSelectDestination}
+                onOpenInquiry={handleOpenInquiry}
+              />
 
               {/* 4. Yatra Packages & Destinations Section */}
               <DeferredSection minHeight="560px" rootMargin="350px 0px" fallback={<SectionSkeleton type="packages" />}>

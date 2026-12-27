@@ -2,12 +2,33 @@ import { ReelItem } from '../types';
 
 export const REELS_DATA: ReelItem[] = [
   {
+    id: 'reel-7',
+    title: 'My Journey to Adi Kailash', // Change to your reel title
+    destination: 'Adi Kailash (14,500 ft)', // Change to your destination
+    location: 'Jolingkong, Vyas Valley', // Change to your location
+    posterImage: '/images/destinations/adi-kailash2.webp', // Your local thumbnail path
+    videoUrl: '/images/destinations/reel2.mp4', // Your local video path
+    likesCount: 120,
+    viewsCount: '1.5k',
+    sharesCount: 45,
+    duration: '0:30', // Update with your video's duration
+    category: 'adi-kailash', // Match one of your existing categories
+    categoryLabel: 'Adi Kailash ॐ',
+    creatorName: 'Your Name', // Change to your name
+    creatorAvatar: '/images/destinations/reel2.mp4', // Local or URL avatar
+    audioTrack: 'Original Audio',
+    caption: 'Sharing my unforgettable Himalayan experience! 🙏✨',
+    packageSlug: 'adi-kailash-yatra-standard',
+    isVerified: true,
+    createdAt: 'Just now'
+  },
+  {
     id: 'reel-1',
-    title: 'Divine Sunrise at Adi Kailash & Parvati Sarovar Lake',
+    title: 'Sunrise at Adi Kailash & Parvati Sarovar Lake',
     destination: 'Adi Kailash (14,500 ft)',
     location: 'Jolingkong, Vyas Valley',
-    posterImage: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+    posterImage: '/images/destinations/adi-kailash.webp',
+    videoUrl: '/images/destinations/reel1.mp4',
     likesCount: 3840,
     viewsCount: '48.2k',
     sharesCount: 1250,
@@ -15,7 +36,6 @@ export const REELS_DATA: ReelItem[] = [
     category: 'adi-kailash',
     categoryLabel: 'Adi Kailash ॐ',
     creatorName: 'Deepak Singh Mehta',
-    creatorAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
     audioTrack: 'Har Har Mahadev - Live Ground Shiv Dhun',
     caption: 'First rays of golden sun touching the sacred peak of Chhota Kailash! Parvati Sarovar waters glowing in golden light. Jai Bholenath! 🙏✨',
     packageSlug: 'adi-kailash-yatra-standard',
@@ -27,8 +47,8 @@ export const REELS_DATA: ReelItem[] = [
     title: 'Natural ॐ Miracle on Om Parvat Rock Face',
     destination: 'Om Parvat (14,000 ft)',
     location: 'Nabhidhang Viewpoint',
-    posterImage: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+    posterImage: '/api/images/destinations/om-parvat.webp',
+    videoUrl: '/images/destinations/reel3.mp4',
     likesCount: 5120,
     viewsCount: '62.9k',
     sharesCount: 2180,
@@ -36,7 +56,6 @@ export const REELS_DATA: ReelItem[] = [
     category: 'om-parvat',
     categoryLabel: 'Om Parvat',
     creatorName: 'Vinay Gururani',
-    creatorAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
     audioTrack: 'Om Namah Shivaya - Himalayan Flute Resonance',
     caption: 'Behold nature’s divine carving! Fresh snow perfectly outlining Devanagari ॐ on black granite at Nabhidhang. Pure bliss! 🏔️🕉️',
     packageSlug: 'adi-kailash-om-parvat-luxury-suv',
@@ -48,8 +67,8 @@ export const REELS_DATA: ReelItem[] = [
     title: '4x4 Offroad Expedition through Gunji & Kuti Valley',
     destination: 'Gunji - Kuti Road',
     location: 'Indo-Tibet Border Highway',
-    posterImage: 'https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?auto=format&fit=crop&w=800&q=80',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+    posterImage: '/images/destinations/adi-kailash5.webp',
+    videoUrl: '/images/destinations/reel4.mp4',
     likesCount: 2940,
     viewsCount: '34.1k',
     sharesCount: 890,
@@ -57,7 +76,6 @@ export const REELS_DATA: ReelItem[] = [
     category: 'offroad',
     categoryLabel: '4x4 Offroad',
     creatorName: 'Pawan Singh Bisht',
-    creatorAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80',
     audioTrack: 'Kumaoni Pahadi Beats - Offroad Anthem',
     caption: 'Cruising through rugged Himalayan passes in modified 4x4 Bolero Neo. High mountain thrill with 100% safety escort! 🚙💨',
     packageSlug: 'adi-kailash-yatra-standard',
@@ -69,8 +87,8 @@ export const REELS_DATA: ReelItem[] = [
     title: 'Holy Dip & Aarti at Parvati Sarovar',
     destination: 'Parvati Sarovar Lake',
     location: '14,900 ft Glacial Lake',
-    posterImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
+    posterImage: '/images/destinations/parvati-sarovar.webp',
+    videoUrl: '/images/destinations/reel5.mp4',
     likesCount: 4180,
     viewsCount: '53.7k',
     sharesCount: 1640,
@@ -78,53 +96,11 @@ export const REELS_DATA: ReelItem[] = [
     category: 'parvati-sarovar',
     categoryLabel: 'Parvati Sarovar',
     creatorName: 'Aarti Yatri Crew',
-    creatorAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80',
     audioTrack: 'Shiv Tandav Stotram - Temple Bells',
     caption: 'Chanting Shiv Tandav on the banks of Parvati Sarovar! Ice-cold holy water, crisp Himalayan air, and devotion in every breath. 🚩🔱',
     packageSlug: 'adi-kailash-yatra-standard',
     isVerified: true,
     createdAt: '4 days ago'
   },
-  {
-    id: 'reel-5',
-    title: 'Pithoragarh Helicopter Yatra - Aerial View',
-    destination: 'Gunji Airfield Corridor',
-    location: 'Kumaon Sky Route',
-    posterImage: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
-    likesCount: 6890,
-    viewsCount: '89.4k',
-    sharesCount: 3410,
-    duration: '0:25',
-    category: 'helicopter',
-    categoryLabel: 'Helicopter Yatra',
-    creatorName: 'Kumaon Sky Patrol',
-    creatorAvatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=150&q=80',
-    audioTrack: 'Alpine Soar - Cinematic Strings',
-    caption: 'Flying past snow-clad Panchachuli peaks in under 25 minutes! The fastest VIP way to reach Gunji & Adi Kailash. 🚁❄️',
-    packageSlug: 'pithoragarh-gunji-helicopter-yatra',
-    isVerified: true,
-    createdAt: '5 days ago'
-  },
-  {
-    id: 'reel-6',
-    title: 'Senior Citizen Yatri Experience - 72 Years Young!',
-    destination: 'Gauri Kund & Jolingkong',
-    location: 'Vyas Valley',
-    posterImage: 'https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=80',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
-    likesCount: 3120,
-    viewsCount: '39.8k',
-    sharesCount: 980,
-    duration: '0:45',
-    category: 'yatri-experience',
-    categoryLabel: 'Yatri Experience',
-    creatorName: 'Sharma Family (Delhi)',
-    creatorAvatar: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=150&q=80',
-    audioTrack: 'Jai Ho Bholenath - Heartfelt Chants',
-    caption: '72-year-old Smt. Rameshwariji completed her dream Adi Kailash Yatra with zero fatigue thanks to GoTrek homestays & oxygen escorts! 👵❤️🚩',
-    packageSlug: 'adi-kailash-yatra-standard',
-    isVerified: true,
-    createdAt: '1 week ago'
-  }
+  
 ];

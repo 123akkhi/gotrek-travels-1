@@ -264,8 +264,8 @@ const BANNER_SLIDES: BannerSlide[] = [
       mr: "यात्रा तपशील",
       bn: "ভ্রমণসূচি দেখুন"
     },
-    image: "/images/destinations/adi-kaialsh6.webp",
-    fallbackImage: "/images/destinations/kailash-mansarovar-1.webp",
+    image: "/images/destinations/Darma-Valley.webp",
+    fallbackImage: "/images/destinations/darma-valley1.webp",
     objectPosition: "center 44%",
     blurDataURL: getDestinationBlurPlaceholder("darma-valley"),
     destinationSlug: "darma-valley",

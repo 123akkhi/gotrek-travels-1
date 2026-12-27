@@ -1451,7 +1451,7 @@ export const DESTINATIONS_DATA: Record<string, DestinationDetail> = {
         category: "Spiritual",
         significance: "Supreme abode of Lord Vishnu on the banks of holy Alaknanda River.",
         description: "Supreme abode of Lord Vishnu situated between Nar and Narayana mountain ranges under Neelkanth peak.",
-        image: "/images/temples/badrinath.webp",
+        image: "/images/chardham/badrinath.webp",
         mythologicalLore: "Lord Vishnu performed penance here while Goddess Lakshmi sheltered him as a Badri (jujube) tree.",
         keyHighlights: ["Badri Vishal Darshan", "45°C Sulfur Tapt Kund Snan", "Swarna Maha Aarti"]
       },
@@ -2118,101 +2118,157 @@ export const DESTINATIONS_DATA: Record<string, DestinationDetail> = {
 
   "aerial-kailash-mansarovar": {
     slug: "aerial-kailash-mansarovar",
-    title: "Aerial Kailash Mansarovar Chartered Flight Darshan 2027",
-    subtitle: "Lucknow / Nepalgunj Chartered Jet · Close Mountain Flyby · Mansarovar Lake",
-    tagline: "Exclusive Mountain View Flight Pilgrimage — Zero Physical Trekking Required",
-    location: "Tibet Autonomous Region / Indo-Nepal Aerial Corridor",
+    title: "Kailash Mansarovar Aerial Darshan",
+    subtitle: "Lucknow to Lucknow via Nepalgunj · Mt. Kailash · Lake Mansarovar · Bageshwari Temple",
+    tagline: "3D/2N Group Tour · 25+ Yatris · ~1 hr Darshan Flight · Zero Trekking",
+    location: "Lucknow to Nepalgunj, Nepal (Aerial Darshan over Mt. Kailash)",
     duration: "3 Days / 2 Nights",
-    altitude: "Cruising at 25,000 ft (Pressurized Aircraft Cabin)",
+    altitude: "No High-Altitude Stay (~1 hr Darshan Flight from Nepalgunj)",
     difficulty: "Easy",
-    bestMonths: "January to December (Year-Round Operations)",
-    startingPoint: "Lucknow International Airport / Nepalgunj",
-    endingPoint: "Lucknow International Airport / Nepalgunj",
-    priceStandard: 70001,
-    pricePremium: 95000,
+    bestMonths: "Weather & Air-Traffic Dependent (Contact Team for Dates)",
+    startingPoint: "Lucknow",
+    endingPoint: "Lucknow",
+    priceStandard: 0,
+    pricePremium: 0,
+    priceNote: "Price on Request · Booking ₹8,001 / person",
+    permitBadgeLabel: "Aadhaar + Voter ID · Nepal Border",
+    brochureUrl: "/brochures/Kailash-Mansarovar-Aerial-Darshan.pdf",
     bannerImage: "/images/destinations/aerial-kailash-mansarovar.webp",
     galleryImages: [
       "/images/destinations/aerial-kailash-mansarovar-2.webp",
       "/images/destinations/aerial-kailash-mansarovar-3.webp",
       "/images/destinations/aerial-kailash-mansarovar-4.webp"
     ],
-    overview: "The Aerial Kailash Mansarovar Darshan is an exclusive chartered flight pilgrimage designed especially for elderly devotees, busy professionals, and families who wish to receive the divine blessings of Mount Kailash and Holy Mansarovar Lake without enduring high-altitude trekking, Chinese visa restrictions, or harsh physical conditions. Flying at 25,000 ft in a pressurized ATR aircraft, yatris get guaranteed window seats for close-up darshan of Mt. Kailash's four faces, Lake Mansarovar, and Rakshas Tal.",
-    spiritualSignificance: "Mount Kailash is revered in Hinduism, Buddhism, Jainism, and Bon as the cosmic axis of the universe and eternal abode of Lord Shiva and Goddess Parvati. Even catching a glimpse (Darshan) of Kailash from the heavens is regarded as one of the highest spiritual blessings.",
+    overview: "GoTrek Travels presents the 3 Days / 2 Nights Kailash Mansarovar Aerial Darshan group tour (25+ yatris) from Lucknow to Lucknow via Nepalgunj, Nepal. With no trek and no high-altitude stay, pilgrims fly for about one hour from Nepalgunj Airport to witness the southern face of Mount Kailash, holy Lake Mansarovar, and peaks such as Mt. Api and Mt. Saipal — accompanied by Shiv Chalisa and devotional bhajans led by a Panditji on board — plus a group hawan pooja at the ancient Bageshwari Temple (Shakti Peeth) in Nepalgunj.",
+    spiritualSignificance: "Mount Kailash is revered as the eternal abode of Lord Shiva and Goddess Parvati. Paired with a group hawan pooja at Nepalgunj's ancient Bageshwari Temple — one of the Shakti Peeths — this aerial pilgrimage brings sacred darshan of Mt. Kailash and Lake Mansarovar within reach without trekking or high-altitude stays.",
     highlights: [
-      "Exclusive 75-minute scenic chartered flight facing Mount Kailash",
-      "Guaranteed window seat for every single pilgrim on the flight",
-      "Crystal-clear aerial view of turquoise Lake Mansarovar & Rakshas Tal",
-      "Zero Chinese visa required & zero high-altitude altitude sickness risk",
-      "Luxury 4-star hotel stays in Lucknow / Nepalgunj with all meals",
-      "Special Rudrabhishek Puja & Hawan kit included for all Yatris"
+      "~1 hour aerial darshan flight from Nepalgunj Airport over Mt. Kailash & Lake Mansarovar",
+      "Southern face of Mt. Kailash plus Mt. Api and Mt. Saipal views from the aircraft",
+      "Learned Panditji on board leading Shiv Chalisa & devotional bhajans",
+      "Group hawan pooja at Bageshwari Temple (Shakti Peeth), Nepalgunj",
+      "2 nights at a deluxe hotel in Nepalgunj with all meals (B · L · D)",
+      "Dedicated tour leader travelling with the group from Lucknow and back",
+      "Group photos and reels captured throughout your yatra"
     ],
     itinerary: [
       {
         day: 1,
-        title: "Arrival in Lucknow & Luxury Hotel Check-in",
-        altitude: "400 ft",
-        distance: "Local transfer",
-        stay: "4-Star Deluxe Hotel in Lucknow",
-        meals: "Dinner",
-        desc: "Arrive at Lucknow Airport. Private VIP transfer to 4-star luxury hotel. Evening orientation session, boarding pass collection, and special group Shiva Aarti.",
-        activities: ["VIP Airport Welcome", "Yatra Briefing & Boarding Pass Collection", "Group Shiva Aarti"]
+        title: "Lucknow to Nepalgunj · Hawan at Bageshwari Temple",
+        altitude: "Plains (~500 ft)",
+        distance: "~4–5 hrs drive",
+        stay: "Deluxe Hotel, Nepalgunj",
+        meals: "Lunch & Dinner",
+        desc: "Early-morning pickup from your hotel in Lucknow and scenic 4–5 hour drive to Nepalgunj, arriving by lunchtime. After lunch, attend a group hawan pooja at the Bageshwari Temple — one of the most ancient and famous temples of Nepalgunj and one of the Shakti Peeths. Evening briefing at the hotel on the next day's aerial darshan, followed by dinner and overnight stay in Nepalgunj.",
+        activities: ["Early-morning pickup in Lucknow", "Hawan pooja at Bageshwari Temple", "Evening briefing & overnight stay in Nepalgunj"]
       },
       {
         day: 2,
-        title: "Charter Flight Mt. Kailash & Mansarovar Aerial Darshan",
-        altitude: "25,000 ft (Pressurized Aircraft Cabin)",
-        distance: "75-Minute Scenic Flight",
-        stay: "4-Star Deluxe Hotel in Lucknow",
-        meals: "Breakfast, Lunch, Dinner",
-        desc: "Early morning transfer to airport for chartered flight. Fly over the mighty Himalayan peaks into the holy Kailash airspace. Behold Mt. Kailash rising majestic and Lake Mansarovar gleaming turquoise below. Perform Aarti inside aircraft.",
-        activities: ["Chartered Flight Darshan", "Window-Seat Aerial Photography", "Mansarovar Water Blessing Ceremony"]
+        title: "Kailash Aerial Darshan by Flight · Local Temple Tour",
+        altitude: "Aerial Darshan Flight (~1 hr)",
+        distance: "~1 hr round-trip flight",
+        stay: "Deluxe Hotel, Nepalgunj",
+        meals: "Breakfast, Lunch & Dinner",
+        desc: "After a hearty breakfast, fly from Nepalgunj Airport for the aerial darshan of holy Mount Kailash — a flight of almost one hour. A learned Panditji leads the Shiv Chalisa and devotional bhajans on board. Witness the southern face of Mt. Kailash and holy Lake Mansarovar, along with peaks such as Mt. Api and Mt. Saipal, from your seat. Return to Nepalgunj for an afternoon local temple tour and free time. Dinner and overnight stay in Nepalgunj.",
+        activities: ["Darshan flight from Nepalgunj Airport", "Bhajans & Shiv Chalisa with Panditji on board", "Local temple tour in Nepalgunj"]
       },
       {
         day: 3,
-        title: "Morning Rudrabhishek & Onward Departure",
-        altitude: "400 ft",
-        distance: "Local transfer",
-        stay: "Departure",
+        title: "Nepalgunj to Lucknow · Tour Ends",
+        altitude: "Plains (~500 ft)",
+        distance: "~4–5 hrs drive",
+        stay: "Tour ends in Lucknow",
         meals: "Breakfast",
-        desc: "Morning Shiva Rudrabhishek Hawan. Distribution of Yatra Completion Certificates and sacred Mansarovar Holy Jal. Transfer to Lucknow Airport.",
-        activities: ["Rudrabhishek Hawan", "Certificate Distribution", "Airport Drop"]
+        desc: "Start the day with a hearty breakfast at the hotel, then drive from Nepalgunj back to Lucknow (about 4–5 hours). On reaching Lucknow, you are dropped at a set point as the tour concludes with lasting memories of your darshan of Mt. Kailash and Lake Mansarovar.",
+        activities: ["Breakfast at the hotel", "Drive back to Lucknow (~4–5 hrs)", "Drop at set point in Lucknow"]
       }
     ],
     whatToWear: [
       {
-        category: "Comfortable Travel Clothing",
+        category: "Things to Carry",
         iconName: "Shirt",
-        description: "Climate-controlled aircraft cabin (no extreme winter gear required).",
+        description: "No trek or extreme winter mountaineering gear required — pack light and comfortable.",
         items: [
-          { name: "Comfortable Cotton / Smart Casuals", importance: "Recommended", notes: "For flight and hotel." },
-          { name: "Light Cardigan / Shawl", importance: "Recommended", notes: "For air-conditioned cabin." },
-          { name: "Camera or Smartphone with Good Zoom", importance: "Mandatory", notes: "For crystal-clear aerial photography." }
+          { name: "Original Aadhaar Card, Voter ID & Passport-size Photos", importance: "Mandatory", notes: "Required for the Nepal border and airport/flight formalities." },
+          { name: "Light Jacket or Shawl", importance: "Recommended", notes: "For the air-conditioned darshan flight." },
+          { name: "Personal Medicines with Prescription", importance: "Mandatory", notes: "Inform the tour leader about any medical condition." },
+          { name: "Pooja Items for Hawan", importance: "Optional", notes: "Anything personal you wish to offer at Bageshwari Temple." },
+          { name: "Comfortable Clothes & Walking Shoes", importance: "Recommended", notes: "For the drive and local temple tour." },
+          { name: "Phone Charger & Power Bank", importance: "Recommended", notes: "Also carry cash — Indian mobile networks may not work in Nepal." }
         ]
       }
     ],
     permitDetails: {
-      requiredDocs: ["Valid Government Photo ID (Aadhaar Card / Passport)"],
-      processingDays: "Instant flight ticketing confirmation",
-      checkposts: ["Lucknow Airport Security Check"],
-      medicalRequirements: "No high-altitude medical fitness certificates required.",
-      guidelines: ["Suitable for all age groups from 5 to 90+ years."]
+      requiredDocs: [
+        "Original Aadhaar Card (for Nepal border & flight)",
+        "Original Voter ID Card",
+        "Passport-size photographs"
+      ],
+      processingDays: "Share document copies with the ₹8,001 booking token to confirm seat",
+      checkposts: ["India–Nepal Border (Rupaidiha / Nepalgunj)", "Nepalgunj Airport Security"],
+      medicalRequirements: "No trek or high-altitude stay involved. Carry regular medicines and disclose any medical condition at booking.",
+      guidelines: [
+        "Yatris must follow Indian and Nepal border and airport rules; entry refused for missing documents is non-refundable.",
+        "Window seats give the best view of Mt. Kailash and are limited — request when booking.",
+        "The darshan flight depends on weather, visibility, and air-traffic clearance; timings may change."
+      ]
     },
     inclusions: [
-      "Scenic chartered flight ticket with guaranteed window seat",
-      "2 Nights stay in 4-Star luxury hotel in Lucknow",
-      "All meals (Breakfast, Lunch & Dinner)",
-      "VIP airport transfers in private AC vehicle",
-      "Mansarovar holy Jal & Yatra Completion Certificate"
+      "Return journey Lucknow – Nepalgunj – Lucknow",
+      "Two nights' stay at a deluxe hotel in Nepalgunj",
+      "All meals – breakfast, lunch and dinner",
+      "Aerial darshan flight to Mount Kailash",
+      "Group hawan pooja at Bageshwari Temple",
+      "Airport transfers in Nepalgunj",
+      "Tour leadership and assistance"
     ],
-    exclusions: ["GST 5%", "Airfare to/from Lucknow from home city"],
+    exclusions: [
+      "Personal expenses – souvenirs, snacks, etc.",
+      "Tips for guides and staff",
+      "Extra activities not listed in the package",
+      "Any additional meals or drinks apart from the package",
+      "Travel insurance",
+      "Visa fees, if any",
+      "Emergency medical expenses",
+      "Optional tour / excursion / upgrade charges"
+    ],
+    bankDetails: {
+      accountName: "Gotrek Pvt Ltd",
+      accountNumber: "32010210001271",
+      ifsc: "UCBA0003201",
+      bank: "UCO Bank, Pithoragarh",
+      upiId: "mailgotrek@okaxis",
+      razorpayLink: "https://razorpay.me/@gotrektravels",
+      safetyNote: "UPI payments show the name Pawan Bisht (Gotrek founder). Always send the payment screenshot to the Gotrek team."
+    },
+    bookingSteps: [
+      { step: 1, title: "Contact Us", desc: "Share your travel date and number of yatris by call, WhatsApp or email." },
+      { step: 2, title: "Pay ₹8,001", desc: "Pay ₹8,001 per person by bank transfer or UPI QR to book your seat." },
+      { step: 3, title: "Send Documents", desc: "Share Aadhaar card, Voter ID and a passport-size photo with the payment screenshot." }
+    ],
     faqs: [
       {
-        question: "Do I need a passport or China visa for Aerial Kailash Darshan?",
-        answer: "No passport or China visa is required for Indian citizens taking the chartered flight from Lucknow. An Aadhaar card or driving license is sufficient."
+        question: "What is the price of the Kailash Mansarovar Aerial Darshan tour?",
+        answer: "Pricing is on request with both window and non-window seat options. A non-refundable booking amount of ₹8,001 per person confirms your seat; the balance is due at least 7 days before departure (immediate full payment if booking within 15 days)."
       },
       {
-        question: "Is every passenger guaranteed a window seat?",
-        answer: "Yes! The aircraft seating is configured so that 100% of yatris have direct, unobstructed window seats to view and photograph Mt. Kailash and Lake Mansarovar."
+        question: "Which documents are required for the Nepal border and flight?",
+        answer: "Carry your original Aadhaar card, original Voter ID, and passport-size photographs throughout the tour. Entry refused due to missing documents is non-refundable."
+      },
+      {
+        question: "Are window seats guaranteed?",
+        answer: "Window seats offer the best view of Mt. Kailash and are limited. Both window and non-window seat options are allotted at the time of booking, subject to availability — please ask our team when booking."
+      },
+      {
+        question: "Is there any trekking or high-altitude stay?",
+        answer: "No. There is no trek and no high-altitude stay — both nights are spent at a deluxe hotel in Nepalgunj, and you view Mt. Kailash and Lake Mansarovar from the aircraft on an ~1 hour flight."
+      },
+      {
+        question: "What if the flight is delayed or Mt. Kailash visibility is cloudy?",
+        answer: "The aerial darshan flight depends on weather, visibility, and air-traffic clearance on the day. Timings may change and visibility of Mt. Kailash cannot be guaranteed. Delays or cancellations due to weather, the airline, or authorities fall under Force Majeure."
+      },
+      {
+        question: "What is the cancellation policy?",
+        answer: "All cancellations must be emailed: 30+ days before departure forfeits the ₹8,001 booking amount; 20–30 days gets a 50% refund; 7–20 days gets a 25% refund; less than 7 days, no-shows, or voluntary withdrawal get no refund. If GoTrek cancels for low bookings, safety, or operational reasons, you receive a full refund of payments made to GoTrek."
       }
     ]
   },

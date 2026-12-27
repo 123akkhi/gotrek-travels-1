@@ -34,7 +34,7 @@ const DESTINATION_TILES: DestinationTile[] = [
       mr: "कैलास मानसरोवर",
       bn: "কৈলাশ মানস সরোবর"
     },
-    image: "/images/destinations/Kailash-Mansarovar.webp",
+    image: "/images/kailash/day-08-mansarovar-puja.webp",
     badge: {
       en: "Indian Vantage 18,300 FT",
       hi: "भारतीय सीमा 18,300 फीट",

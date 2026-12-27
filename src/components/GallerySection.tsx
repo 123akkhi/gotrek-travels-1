@@ -81,7 +81,7 @@ export const DESTINATION_GALLERY: GalleryImage[] = [
     destination: "Badrinath Dham",
     category: "char-dham",
     categoryLabel: "Char Dham Shrines",
-    image: "/images/destinations/badrinath.webp",
+    image: "/images/chardham/badrinath.webp",
     altitude: "10,279 ft",
     location: "Chamoli District",
     caption: "Vibrant facade of Badrinath Temple dedicated to Lord Vishnu, set between Nar & Narayana mountain ranges.",

@@ -123,7 +123,7 @@ export const ReelsSection: React.FC<ReelsSectionProps> = ({ onOpenInquiry }) => 
       title: newTitle,
       destination: newLocation,
       location: newLocation,
-      posterImage: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80',
+      posterImage: '/images/destinations/adi-kailash4.webp',
       videoUrl: newVideoUrl || '/images/destinations/reel1.mp4',
       likesCount: 1,
       viewsCount: '1',
