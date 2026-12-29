@@ -55,6 +55,8 @@ interface FooterProps {
   onSelectReels?: () => void;
   onSelectMemories?: () => void;
   onSelectPithoragarhFlights?: () => void;
+  onOpenHotelsPage?: () => void;
+  onOpenPriceListPage?: () => void;
 }
 
 export const Footer = memo(({
@@ -74,6 +76,8 @@ export const Footer = memo(({
   onSelectReels,
   onSelectMemories,
   onSelectPithoragarhFlights,
+  onOpenHotelsPage,
+  onOpenPriceListPage,
 }: FooterProps) => {
   const { language, translate, t } = useLanguage();
 
@@ -123,7 +127,7 @@ export const Footer = memo(({
     language === 'hi' ? '© 2027 गोट्रेक ट्रैवल्स। सर्वाधिकार सुरक्षित।' :
     language === 'gu' ? '© 2027 ગોટ્રેક ટ્રાવેલ્સ. સર્વાધિકાર સુરક્ષિત.' :
     language === 'mr' ? '© 2027 गोट्रेक ट्रॅव्हल्स. सर्व हक्क राखीव.' :
-    language === 'bn' ? '© ২০২৭ গোত্রেক ট্রাভেলস। সর্বস্বত্ব সংরক্ষিত।' : '© 2027 GoTrek Travels. All Rights Reserved.';
+    language === 'bn' ? '© ২০২৭ গোত্রেক ট্রাভেলস। সর্বস্বত্ব সংরক্ষিত।' : '© 2027 Gotrek travels. All Rights Reserved.';
 
   const aboutUsText = t("nav.about", "About Us");
   const termsText = language === 'hi' ? 'नियम एवं शर्तें' : language === 'gu' ? 'નિયમો અને શરતો' : language === 'mr' ? 'नियम व अटी' : language === 'bn' ? 'শর্তাবলী' : 'Terms & Conditions';
@@ -150,7 +154,7 @@ export const Footer = memo(({
                   <span className="text-xl font-black text-white tracking-tight uppercase">
                     GOTREK
                   </span>
-                  <span className="text-[8px] uppercase tracking-wider font-extrabold bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 px-1.5 py-0.5 rounded shadow-sm">
+                  <span className="text-[8px] uppercase tracking-wider font-extrabold bg-gradient-to-r from-amber-400 to-orange-600 text-slate-950 px-1.5 py-0.5 rounded shadow-sm">
                     2027
                   </span>
                 </div>
@@ -164,7 +168,7 @@ export const Footer = memo(({
             </div>
 
             <p className="text-slate-300 text-xs leading-relaxed max-w-sm">
-              Govt.-authorized local operator for <strong className="text-white">Adi Kailash & Om Parvat</strong>, <strong className="text-white">Kailash Mansarovar (Lipulekh)</strong>, <strong className="text-white">Valley of Flowers</strong>, and <strong className="text-white">Char Dham</strong> with 100% direct SDM Dharchula permit clearance.
+              Govt.-authorized local operator for <strong className="text-white">Adi Kailash & Om Parvat</strong>, <strong className="text-white">Kailash Mansarovar Yatra 2027</strong>, <strong className="text-white">Valley of Flowers</strong>, and <strong className="text-white">Char Dham</strong> with 100% direct SDM Dharchula permit clearance.
             </p>
 
             <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700/80 text-slate-200 text-[11px]">
@@ -242,7 +246,7 @@ export const Footer = memo(({
                   href="https://www.instagram.com/gotrektravels"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Follow GoTrek Travels on Instagram"
+                  aria-label="Follow Gotrek travels on Instagram"
                   className="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-600 via-rose-600 to-purple-600 text-white flex items-center justify-center hover:scale-110 hover:shadow-lg hover:shadow-rose-500/25 transition-all cursor-pointer"
                   title="Instagram: Daily 4K Yatra Reels & Darshan"
                 >
@@ -253,7 +257,7 @@ export const Footer = memo(({
                   href="https://www.youtube.com/@GoTrekTravels"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Subscribe to GoTrek Travels YouTube Channel"
+                  aria-label="Subscribe to Gotrek travels YouTube Channel"
                   className="w-8 h-8 rounded-lg bg-[#FF0000] text-white flex items-center justify-center hover:scale-110 hover:shadow-lg hover:shadow-red-500/25 transition-all cursor-pointer"
                   title="YouTube: Official Yatra Documentaries & Aarti"
                 >
@@ -264,7 +268,7 @@ export const Footer = memo(({
                   href="https://www.facebook.com/gotrektravels"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Connect with GoTrek Travels on Facebook"
+                  aria-label="Connect with Gotrek travels on Facebook"
                   className="w-8 h-8 rounded-lg bg-[#1877F2] text-white flex items-center justify-center hover:scale-110 hover:shadow-lg hover:shadow-blue-500/25 transition-all cursor-pointer"
                   title="Facebook: Verified Pilgrim Community & Photos"
                 >
@@ -275,7 +279,7 @@ export const Footer = memo(({
                   href="https://chat.whatsapp.com/gotrektravels-community"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Join GoTrek Travels WhatsApp Community"
+                  aria-label="Join Gotrek travels WhatsApp Community"
                   className="w-8 h-8 rounded-lg bg-[#25D366] text-white flex items-center justify-center hover:scale-110 hover:shadow-lg hover:shadow-emerald-500/25 transition-all cursor-pointer"
                   title="WhatsApp Community: Daily Darshan & Permit Alerts"
                 >
@@ -286,7 +290,7 @@ export const Footer = memo(({
                   href="https://twitter.com/gotrektravels"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Follow GoTrek Travels on X (Twitter)"
+                  aria-label="Follow Gotrek travels on X (Twitter)"
                   className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-700 text-white flex items-center justify-center hover:bg-black hover:border-slate-500 hover:scale-110 transition-all cursor-pointer"
                   title="X (Twitter): Official Road & Border Bulletins"
                 >
@@ -297,7 +301,7 @@ export const Footer = memo(({
                   href="https://www.linkedin.com/company/gotrektravels"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Connect with GoTrek Travels on LinkedIn"
+                  aria-label="Connect with Gotrek travels on LinkedIn"
                   className="w-8 h-8 rounded-lg bg-[#0A66C2] text-white flex items-center justify-center hover:scale-110 hover:shadow-lg hover:shadow-blue-600/25 transition-all cursor-pointer"
                   title="LinkedIn: Corporate & B2B Partner Desk"
                 >
@@ -316,27 +320,37 @@ export const Footer = memo(({
             
             <ul className="space-y-2 text-xs">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onSelectDestination && onSelectDestination('adi-kailash')}
+                <a
+                  href="/destinations/adi-kailash"
+                  onClick={(e) => { e.preventDefault(); onSelectDestination && onSelectDestination('adi-kailash'); }}
                   className="w-full text-left text-white hover:text-amber-300 font-semibold flex items-center justify-between group cursor-pointer transition-colors py-0.5"
                 >
                   <span className="flex items-center gap-2">
                     <ChevronRight size={13} className="text-amber-400 group-hover:translate-x-0.5 transition-transform" />
-                    <span>{translate("Adi Kailash & Om Parvat")}</span>
+                    <span>{translate("Adi Kailash Yatra 2027")}</span>
                   </span>
                   <span className="text-[9px] font-bold text-amber-400 bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-800/40">{popularBadge}</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onSelectDestination && onSelectDestination('kailash-mansarovar')}
+                <a
+                  href="/destinations/om-parvat"
+                  onClick={(e) => { e.preventDefault(); onSelectDestination && onSelectDestination('om-parvat'); }}
+                  className="w-full text-left text-white hover:text-amber-300 font-semibold flex items-center gap-2 group cursor-pointer transition-colors py-0.5"
+                >
+                  <ChevronRight size={13} className="text-amber-400 group-hover:translate-x-0.5 transition-transform" />
+                  <span>{translate("Om Parvat Yatra 2027")}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/destinations/kailash-mansarovar"
+                  onClick={(e) => { e.preventDefault(); onSelectDestination && onSelectDestination('kailash-mansarovar'); }}
                   className="w-full text-left text-slate-200 hover:text-amber-300 font-medium flex items-center gap-2 group cursor-pointer transition-colors py-0.5"
                 >
                   <ChevronRight size={13} className="text-amber-400 group-hover:translate-x-0.5 transition-transform" />
-                  <span>{translate("Kailash Mansarovar (Lipulekh)")}</span>
-                </button>
+                  <span>{translate("Kailash Mansarovar Yatra 2027")}</span>
+                </a>
               </li>
               <li>
                 <button
@@ -369,14 +383,14 @@ export const Footer = memo(({
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onSelectDestination && onSelectDestination('chardham-yatra')}
+                <a
+                  href="/destinations/chardham-yatra"
+                  onClick={(e) => { e.preventDefault(); onSelectDestination && onSelectDestination('chardham-yatra'); }}
                   className="w-full text-left text-slate-300 hover:text-amber-300 font-medium flex items-center gap-2 group cursor-pointer transition-colors py-0.5"
                 >
                   <ChevronRight size={13} className="text-amber-400 group-hover:translate-x-0.5 transition-transform" />
-                  <span>{translate("Char Dham Grand Yatra (10 Days)")}</span>
-                </button>
+                  <span>{translate("Char Dham Yatra 2027")}</span>
+                </a>
               </li>
               <li>
                 <button
@@ -462,6 +476,16 @@ export const Footer = memo(({
               <li>
                 <button
                   type="button"
+                  onClick={() => onSelectPackage && onSelectPackage('adi-kailash-yatra-standard')}
+                  className="w-full text-left text-slate-200 hover:text-amber-300 font-medium flex items-center gap-2 group cursor-pointer transition-colors py-0.5"
+                >
+                  <ChevronRight size={13} className="text-amber-400 group-hover:translate-x-0.5 transition-transform" />
+                  <span>{translate("Adi Kailash 6D/5N")}</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => onSelectPackage && onSelectPackage('adi-kailash-luxury-vip')}
                   className="w-full text-left text-amber-300 hover:text-amber-200 font-semibold flex items-center gap-2 group cursor-pointer transition-colors py-0.5"
                 >
@@ -531,21 +555,22 @@ export const Footer = memo(({
 
             <ul className="space-y-2 text-xs">
               <li>
-                <button
-                  type="button"
-                  onClick={() => {
+                <a
+                  href="/pithoragarh-flights"
+                  onClick={(e) => {
+                    e.preventDefault();
                     if (onSelectPithoragarhFlights) onSelectPithoragarhFlights();
                   }}
                   className="w-full text-left text-amber-300 hover:text-amber-200 font-bold flex items-center justify-between group cursor-pointer transition-colors py-0.5"
                 >
                   <span className="flex items-center gap-2">
                     <ChevronRight size={13} className="text-amber-400 group-hover:translate-x-0.5 transition-transform" />
-                    <span>Delhi & Dehradun Flights (NGH)</span>
+                    <span>Pithoragarh Flights (NGH)</span>
                   </span>
                   <span className="text-[9px] font-black px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
                     FLIGHTS
                   </span>
-                </button>
+                </a>
               </li>
               <li>
                 <button
@@ -585,7 +610,7 @@ export const Footer = memo(({
                   className="w-full text-left text-amber-300 hover:text-amber-200 font-bold flex items-center gap-2 group cursor-pointer transition-colors py-0.5"
                 >
                   <ChevronRight size={13} className="text-amber-400 group-hover:translate-x-0.5 transition-transform" />
-                  <span>{t("nav.about", "About GoTrek Travels")}</span>
+                  <span>{t("nav.about", "About Gotrek travels")}</span>
                 </button>
               </li>
               <li>
@@ -623,24 +648,50 @@ export const Footer = memo(({
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onSelectSeoPage && onSelectSeoPage('inner-line-permit-dharchula')}
+                <a
+                  href="/inner-line-permit-dharchula"
+                  onClick={(e) => { e.preventDefault(); onSelectSeoPage && onSelectSeoPage('inner-line-permit-dharchula'); }}
                   className="w-full text-left text-slate-200 hover:text-amber-300 font-medium flex items-center gap-2 group cursor-pointer transition-colors py-0.5"
                 >
                   <ChevronRight size={13} className="text-amber-400 group-hover:translate-x-0.5 transition-transform" />
-                  <span>SDM Dharchula Permit Desk</span>
-                </button>
+                  <span>Inner Line Permit Dharchula</span>
+                </a>
               </li>
               <li>
                 <button
                   type="button"
-                  onClick={() => onSelectSeoPage && onSelectSeoPage('gunji-nabhi-jolingkong-homestays')}
-                  className="w-full text-left text-slate-300 hover:text-amber-300 font-medium flex items-center gap-2 group cursor-pointer transition-colors py-0.5"
+                  onClick={() => {
+                    if (onOpenHotelsPage) {
+                      onOpenHotelsPage();
+                    } else if (onSelectSeoPage) {
+                      onSelectSeoPage('gunji-nabhi-jolingkong-homestays');
+                    }
+                  }}
+                  className="w-full text-left text-amber-200 hover:text-amber-100 font-semibold flex items-center justify-between group cursor-pointer transition-colors py-0.5"
                 >
-                  <ChevronRight size={13} className="text-amber-400 group-hover:translate-x-0.5 transition-transform" />
-                  <span>Homestays & Accommodation</span>
+                  <span className="flex items-center gap-2">
+                    <ChevronRight size={13} className="text-amber-400 group-hover:translate-x-0.5 transition-transform" />
+                    <span>Hotels & Stays (13 Properties)</span>
+                  </span>
+                  <span className="text-[9px] font-black px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                    13 STAYS
+                  </span>
                 </button>
+              </li>
+              <li>
+                <a
+                  href="/price-list-2027"
+                  onClick={(e) => { e.preventDefault(); onOpenPriceListPage && onOpenPriceListPage(); }}
+                  className="w-full text-left text-amber-200 hover:text-amber-100 font-semibold flex items-center justify-between group cursor-pointer transition-colors py-0.5"
+                >
+                  <span className="flex items-center gap-2">
+                    <ChevronRight size={13} className="text-amber-400 group-hover:translate-x-0.5 transition-transform" />
+                    <span>2027 Yatra Price List</span>
+                  </span>
+                  <span className="text-[9px] font-black px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                    PDF RATES
+                  </span>
+                </a>
               </li>
               <li>
                 <button
