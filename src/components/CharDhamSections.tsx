@@ -219,7 +219,7 @@ export const CHAR_DHAM_TERMS = [
   },
   {
     num: 3,
-    title: 'Cancellation by Gotrek Travels',
+    title: 'Cancellation by Gotrek travels',
     points: [
       'If we cancel due to low bookings, safety or operational reasons, you will receive a full refund of payments made to us.',
     ],
@@ -1029,7 +1029,7 @@ export const CharDhamPaymentSection: React.FC<{
         <div className="grid grid-cols-1 md:grid-cols-[1.25fr_0.95fr] gap-6 items-start">
           <div className="rounded-2xl border border-[#E6E2D3] overflow-hidden divide-y divide-[#E6E2D3] text-xs sm:text-sm">
             {[
-              { label: 'Name', value: 'Gotrek Travels', copy: false },
+              { label: 'Name', value: 'Gotrek travels', copy: false },
               { label: 'Account No.', value: '32010210001066', copy: true },
               { label: 'IFSC Code', value: 'UCBA0003201', copy: true },
               { label: 'Bank', value: 'UCO Bank, Pithoragarh', copy: false },
@@ -1165,7 +1165,7 @@ export const CharDhamTermsSection: React.FC = () => (
     </div>
 
     <p className="text-[11px] text-[#64748B] italic pt-1">
-      This is a summary. The full Gotrek Travels Terms & Conditions apply to every booking.
+      This is a summary. The full Gotrek travels Terms & Conditions apply to every booking.
     </p>
   </div>
 );

@@ -71,11 +71,11 @@ const DESTINATION_ITEMS: DropdownItem[] = [
     badge: "Exclusive",
   },
   {
-    title: "Hotels & Stays (15 Properties)",
+    title: "Hotels & Stays (11 Properties)",
     desc: "Standard & premium accommodations in Dharchula, Nabi & Gunji",
     slug: "hotels",
     type: "hotels",
-    badge: "15 Stays",
+    badge: "11 Stays",
   },
   {
     title: "Adi Kailash & Om Parvat",
@@ -251,16 +251,131 @@ const PACKAGES_SHOWCASE: PackageShowcaseCard[] = [
     type: "women-batch",
   },
   {
-    title: "Hotels & Stays (15 Verified Properties)",
-    duration: "Standard & Deluxe",
-    price: "From ₹1,800",
-    badge: "15 Accommodations",
-    destSlug: "hotels",
+    title: "Adi Kailash Standard (4x4 Bolero)",
+    duration: "5D / 4N",
+    price: "₹28,000",
+    badge: "Most Popular",
+    destSlug: "adi-kailash",
+    packageSlug: "adi-kailash-yatra-standard",
+    category: "adi-kailash",
+    image: "/images/destinations/adi-kailash2.webp",
+    highlights: ["4x4 Bolero Fleet", "SDM Permits in 48h", "Homestay & Sattvik Meals"],
+    type: "package",
+  },
+  {
+    title: "tual Expedition",
+    duration: "7D / 6N",
+    price: "₹40,000",
+    badge: "VIP Comfort",
+    destSlug: "adi-kailash",
+    packageSlug: "adi-kailash-spiritual-expedition-premium",
     category: "adi-kailash",
     image: "/images/destinations/adi-kailash3.webp",
-    highlights: ["Dharchula Base Hotels", "Nabi Wooden Cottages", "Gunji Alpine Homestays"],
-    type: "hotels",
+    highlights: ["Luxury Scorpio 4x4", "Private Cottages Nabi", "Medical Oxygen Backup"],
+    type: "package",
   },
+  {
+    title: "VIP Helicopter Darshan",
+    duration: "3D / 2N",
+    price: "₹1,20,000",
+    badge: "Aerial Flight",
+    destSlug: "adi-kailash",
+    packageSlug: "adi-kailash-vip-luxury-helicopter",
+    category: "adi-kailash",
+    image: "/images/destinations/adi-kailash5.webp",
+    highlights: ["Pithoragarh Helipad", "Gunji Direct Fly", "Senior Devotee Friendly"],
+    type: "package",
+  },
+  {
+    title: "Adi Kailash from Delhi Direct",
+    duration: "7D / 6N",
+    price: "₹34,000",
+    badge: "Delhi Pickup",
+    destSlug: "adi-kailash-from-delhi",
+    category: "adi-kailash",
+    image: "/images/destinations/adi-kailash.webp",
+    highlights: ["AC Pushback Transit", "Kathgodam Escort", "All Meals & Permits"],
+    type: "destination",
+  },
+  {
+    title: "Adi Kailash from Haldwani",
+    duration: "6D / 5N",
+    price: "₹29,500",
+    badge: "Train Connect",
+    destSlug: "adi-kailash-yatra-from-haldwani",
+    category: "adi-kailash",
+    image: "/images/destinatrions/adi-kailash5.webp",
+    highlights: ["Kathgodam Railway Join", "Direct 4x4 Transfer", "Local Kumaoni Host"],
+    type: "destination",
+  },
+  
+  {
+    title: "Kailash Mansarovar Yatra 2027",
+    duration: "15D / 14N",
+    price: "₹2,55,000 + GST",
+    badge: "9 Fixed Batches",
+    destSlug: "kailash-mansarovar",
+    category: "mansarovar",
+    image: "/images/kailash/hero-kailash-cover.webp",
+    highlights: ["Lake Mansarovar Stay", "Dolma La (5,630 m)", "Tibet Group Visa & Kit"],
+    type: "destination",
+  },
+  {
+    title: "Char Dham Grand Circuit 2027",
+    duration: "10D / 9N",
+    price: "₹32,000",
+    badge: "All 4 Dhams",
+    destSlug: "chardham-yatra",
+    category: "chardham",
+    image: "/images/destinations/char-dham.webp",
+    highlights: ["Yamunotri & Gangotri Darshan", "Kedarnath Jyotirlinga Trek", "Badrinath Temple Swarna Aarti"],
+    type: "destination",
+  },
+  {
+    title: "Char Dham VIP Helicopter (All 4 Shrines)",
+    duration: "5D / 4N",
+    price: "₹1,95,000",
+    badge: "5-Star Heli Tour",
+    destSlug: "chardham-yatra",
+    category: "chardham",
+    image: "/images/destinations/char-dham.webp",
+    highlights: ["Sahastradhara Helipad Direct", "VIP Darshan Passes", "Luxury 5-Star Accommodations"],
+    type: "destination",
+  },
+  {
+    title: "Do Dham: Kedarnath & Badrinath Yatra",
+    duration: "6D / 5N",
+    price: "₹22,500",
+    badge: "Popular Do Dham",
+    destSlug: "do-dham-kedarnath-badrinath",
+    category: "dodham",
+    image: "/images/temples/kedarnath.webp",
+    highlights: ["Kedarnath Night Stay", "Badrinath Swarna Aarti", "Mana Village & Saraswati River"],
+    type: "destination",
+  },
+  {
+    title: "Kedarnath & Badrinath VIP Helicopter Do Dham",
+    duration: "4D / 3N",
+    price: "₹95,000",
+    badge: "VIP Heli Shuttle",
+    destSlug: "do-dham-kedarnath-badrinath",
+    category: "dodham",
+    image: "/images/temples/badrinath.webp",
+    highlights: ["Direct Helipad Priority Darshan", "VIP Temple Fast-Track Pass", "4-Star Mountain Stays"],
+    type: "destination",
+  },
+  {
+    title: "Yamunotri & Gangotri Sacred River Do Dham",
+    duration: "5D / 4N",
+    price: "₹16,500",
+    badge: "Holy River Sources",
+    destSlug: "yamunotri-dham",
+    category: "dodham",
+    image: "/images/temples/yamunotri.webp",
+    highlights: ["Surya Kund Thermal Spring Dip", "Gangotri Aarti", "Harsil Valley Apple Stays"],
+    type: "destination",
+  },
+
   {
     title: "Spiti Valley & Chandratal Lake Grand Circuit",
     duration: "7D / 6N",
@@ -338,108 +453,9 @@ const PACKAGES_SHOWCASE: PackageShowcaseCard[] = [
     highlights: ["Khajjiar Alpine Cedar Meadows", "Bir Billing World #2 Paragliding", "Dainkund Peak 360° View & Baijnath"],
     type: "destination",
   },
-  {
-    title: "Do Dham: Kedarnath & Badrinath Yatra",
-    duration: "6D / 5N",
-    price: "₹22,500",
-    badge: "Popular Do Dham",
-    destSlug: "do-dham-kedarnath-badrinath",
-    category: "dodham",
-    image: "/images/temples/kedarnath.webp",
-    highlights: ["Kedarnath Night Stay", "Badrinath Swarna Aarti", "Mana Village & Saraswati River"],
-    type: "destination",
-  },
-  {
-    title: "Kedarnath & Badrinath VIP Helicopter Do Dham",
-    duration: "4D / 3N",
-    price: "₹95,000",
-    badge: "VIP Heli Shuttle",
-    destSlug: "do-dham-kedarnath-badrinath",
-    category: "dodham",
-    image: "/images/temples/badrinath.webp",
-    highlights: ["Direct Helipad Priority Darshan", "VIP Temple Fast-Track Pass", "4-Star Mountain Stays"],
-    type: "destination",
-  },
-  {
-    title: "Yamunotri & Gangotri Sacred River Do Dham",
-    duration: "5D / 4N",
-    price: "₹16,500",
-    badge: "Holy River Sources",
-    destSlug: "yamunotri-dham",
-    category: "dodham",
-    image: "/images/temples/yamunotri.webp",
-    highlights: ["Surya Kund Thermal Spring Dip", "Gangotri Aarti", "Harsil Valley Apple Stays"],
-    type: "destination",
-  },
-  {
-    title: "Char Dham Grand Circuit 2027",
-    duration: "10D / 9N",
-    price: "₹32,000",
-    badge: "All 4 Dhams",
-    destSlug: "chardham-yatra",
-    category: "chardham",
-    image: "/images/destinations/char-dham.webp",
-    highlights: ["Yamunotri & Gangotri Darshan", "Kedarnath Jyotirlinga Trek", "Badrinath Temple Swarna Aarti"],
-    type: "destination",
-  },
-  {
-    title: "Char Dham VIP Helicopter (All 4 Shrines)",
-    duration: "5D / 4N",
-    price: "₹1,95,000",
-    badge: "5-Star Heli Tour",
-    destSlug: "chardham-yatra",
-    category: "chardham",
-    image: "/images/destinations/char-dham.webp",
-    highlights: ["Sahastradhara Helipad Direct", "VIP Darshan Passes", "Luxury 5-Star Accommodations"],
-    type: "destination",
-  },
-  {
-    title: "Adi Kailash Standard (4x4 Bolero)",
-    duration: "5D / 4N",
-    price: "₹28,000",
-    badge: "Most Popular",
-    destSlug: "adi-kailash",
-    packageSlug: "adi-kailash-yatra-standard",
-    category: "adi-kailash",
-    image: "/images/destinations/adi-kailash2.webp",
-    highlights: ["4x4 Bolero Fleet", "SDM Permits in 48h", "Homestay & Sattvik Meals"],
-    type: "package",
-  },
-  {
-    title: "Premium Spiritual Expedition",
-    duration: "7D / 6N",
-    price: "₹45,000",
-    badge: "VIP Comfort",
-    destSlug: "adi-kailash",
-    packageSlug: "adi-kailash-spiritual-expedition-premium",
-    category: "adi-kailash",
-    image: "/images/destinations/adi-kailash3.webp",
-    highlights: ["Luxury Isuzu 4x4", "Private Cottages Nabi", "Medical Oxygen Backup"],
-    type: "package",
-  },
-  {
-    title: "VIP Helicopter Darshan",
-    duration: "3D / 2N",
-    price: "₹1,20,000",
-    badge: "Aerial Flight",
-    destSlug: "adi-kailash",
-    packageSlug: "adi-kailash-vip-luxury-helicopter",
-    category: "adi-kailash",
-    image: "/images/destinations/adi-kailash5.webp",
-    highlights: ["Pithoragarh Helipad", "Gunji Direct Fly", "Senior Devotee Friendly"],
-    type: "package",
-  },
-  {
-    title: "Kailash Mansarovar Yatra 2027",
-    duration: "15D / 14N",
-    price: "₹2,55,000 + GST",
-    badge: "9 Fixed Batches",
-    destSlug: "kailash-mansarovar",
-    category: "mansarovar",
-    image: "/images/kailash/hero-kailash-cover.webp",
-    highlights: ["Lake Mansarovar Stay", "Dolma La (5,630 m)", "Tibet Group Visa & Kit"],
-    type: "destination",
-  },
+  
+  
+  
   {
     title: "Valley of Flowers & Hemkund Trek",
     duration: "6D / 5N",
@@ -451,28 +467,7 @@ const PACKAGES_SHOWCASE: PackageShowcaseCard[] = [
     highlights: ["500+ Alpine Flowers", "Holy Hemkund Sahib", "Govindghat Logistics"],
     type: "destination",
   },
-  {
-    title: "Adi Kailash from Delhi Direct",
-    duration: "7D / 6N",
-    price: "₹34,000",
-    badge: "Delhi Pickup",
-    destSlug: "adi-kailash-from-delhi",
-    category: "adi-kailash",
-    image: "/images/destinations/adi-kailash.webp",
-    highlights: ["AC Pushback Transit", "Kathgodam Escort", "All Meals & Permits"],
-    type: "destination",
-  },
-  {
-    title: "Adi Kailash from Haldwani",
-    duration: "6D / 5N",
-    price: "₹29,500",
-    badge: "Train Connect",
-    destSlug: "adi-kailash-yatra-from-haldwani",
-    category: "adi-kailash",
-    image: "/images/destinatrions/adi-kailash5.webp",
-    highlights: ["Kathgodam Railway Join", "Direct 4x4 Transfer", "Local Kumaoni Host"],
-    type: "destination",
-  }
+  
 ];
 
 const GUIDE_ITEMS: DropdownItem[] = [
@@ -505,11 +500,11 @@ const GUIDE_ITEMS: DropdownItem[] = [
     badge: "Fitness Pass",
   },
   {
-    title: "Hotels & Stays (15 Verified)",
+    title: "Hotels & Stays (11 Verified)",
     desc: "Warm wooden cottages, deluxe stays & homestays in Nabi, Gunji & Dharchula",
     slug: "hotels",
     type: "hotels",
-    badge: "15 Stays",
+    badge: "11 Stays",
   },
   {
     title: "Women Special Batch 2027",
@@ -555,7 +550,7 @@ const GUIDE_ITEMS: DropdownItem[] = [
 
 const ABOUT_ITEMS: DropdownItem[] = [
   {
-    title: "About GoTrek Travels",
+    title: "About Gotrek travels",
     desc: "Native Kumaoni pilgrimage operators since 2010",
     slug: "about-us",
     type: "about",
@@ -1005,39 +1000,8 @@ export const Navbar = memo(function Navbar({
 
           {/* Responsive Grid: 1 col on mobile, 2 on tablet, 4 on desktop */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            
-            {/* Column 1: Himachal Pradesh Trips */}
-            <div className="space-y-1 sm:space-y-1.5">
-              <div className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#C91D24] px-2 pb-1 border-b border-slate-100 sm:border-transparent">
-                <Compass size={12} className="text-[#C91D24]" />
-                <span>Himachal Pradesh Trips</span>
-              </div>
-              {himachalCircuits.map((item) => (
-                <button
-                  key={item.slug}
-                  onClick={() => handleItemClick(item)}
-                  className="w-full text-left p-2 sm:p-2.5 rounded-xl hover:bg-amber-50/70 transition-all flex flex-col group cursor-pointer border border-transparent hover:border-amber-300/40"
-                >
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="text-xs font-bold text-slate-900 group-hover:text-[#C91D24] transition-colors truncate">
-                      {item.title}
-                    </span>
-                    {item.badge && (
-                      <span className="text-[8px] font-black px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-200 shrink-0">
-                        {item.badge}
-                      </span>
-                    )}
-                  </div>
-                  {item.desc && (
-                    <span className="text-[10px] text-slate-500 group-hover:text-slate-700 line-clamp-1 mt-0.5">
-                      {item.desc}
-                    </span>
-                  )}
-                </button>
-              ))}
-            </div>
 
-            {/* Column 2: Kailash & Border Circuits */}
+            {/* Column 1: Kailash & Border Circuits */}
             <div className="space-y-1 sm:space-y-1.5">
               <div className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#C91D24] px-2 pb-1 border-b border-slate-100 sm:border-transparent">
                 <span>ॐ</span>
@@ -1068,13 +1032,44 @@ export const Navbar = memo(function Navbar({
               ))}
             </div>
 
-            {/* Column 3: Char Dham & Alpine Treks */}
+            {/* Column 2: Char Dham & Alpine Treks */}
             <div className="space-y-1 sm:space-y-1.5">
               <div className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#C91D24] px-2 pb-1 border-b border-slate-100 sm:border-transparent">
                 <Flower2 size={12} className="text-[#C91D24]" />
                 <span>Char Dham & Treks</span>
               </div>
               {chardhamCircuits.map((item) => (
+                <button
+                  key={item.slug}
+                  onClick={() => handleItemClick(item)}
+                  className="w-full text-left p-2 sm:p-2.5 rounded-xl hover:bg-amber-50/70 transition-all flex flex-col group cursor-pointer border border-transparent hover:border-amber-300/40"
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-xs font-bold text-slate-900 group-hover:text-[#C91D24] transition-colors truncate">
+                      {item.title}
+                    </span>
+                    {item.badge && (
+                      <span className="text-[8px] font-black px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-200 shrink-0">
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+                  {item.desc && (
+                    <span className="text-[10px] text-slate-500 group-hover:text-slate-700 line-clamp-1 mt-0.5">
+                      {item.desc}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+
+            {/* Column 3: Himachal Pradesh Trips */}
+            <div className="space-y-1 sm:space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#C91D24] px-2 pb-1 border-b border-slate-100 sm:border-transparent">
+                <Compass size={12} className="text-[#C91D24]" />
+                <span>Himachal Pradesh Trips</span>
+              </div>
+              {himachalCircuits.map((item) => (
                 <button
                   key={item.slug}
                   onClick={() => handleItemClick(item)}
@@ -1243,7 +1238,7 @@ export const Navbar = memo(function Navbar({
           <div className="flex items-center justify-between px-1 pb-2.5 mb-1.5 border-b border-slate-100">
             <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#C91D24]">
               <Users size={14} />
-              <span>GoTrek Travels Heritage</span>
+              <span>Gotrek travels Heritage</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="text-[9px] font-bold text-emerald-700 font-mono">Since 2010</span>
@@ -1343,11 +1338,11 @@ export const Navbar = memo(function Navbar({
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-2">
             {[
               { id: 'all', label: 'All Packages' },
-              { id: 'himachal', label: 'Himachal Trips' },
-              { id: 'dodham', label: 'Do Dham Packages' },
-              { id: 'chardham', label: 'Char Dham Circuit' },
               { id: 'adi-kailash', label: 'Adi Kailash & Om' },
               { id: 'mansarovar', label: 'Mansarovar View' },
+              { id: 'chardham', label: 'Char Dham Circuit' },
+              { id: 'dodham', label: 'Do Dham Packages' },
+              { id: 'himachal', label: 'Himachal Trips' },
               { id: 'flowers', label: 'Valley of Flowers' },
             ].map((tab) => (
               <button
@@ -1915,20 +1910,20 @@ export const Navbar = memo(function Navbar({
           {/* Direct Quick Destination Links */}
           <button
             onClick={() => {
-              if (onSelectDestination) onSelectDestination("kailash-mansarovar");
-            }}
-            className="px-2.5 py-1.5 rounded-lg hover:bg-white/15 hover:text-amber-200 transition-colors cursor-pointer text-white shrink-0"
-          >
-            Kailash Mansarovar
-          </button>
-
-          <button
-            onClick={() => {
               if (onSelectDestination) onSelectDestination("adi-kailash");
             }}
             className="px-2.5 py-1.5 rounded-lg hover:bg-white/15 hover:text-amber-200 transition-colors cursor-pointer text-white shrink-0"
           >
             Adi Kailash
+          </button>
+
+          <button
+            onClick={() => {
+              if (onSelectDestination) onSelectDestination("kailash-mansarovar");
+            }}
+            className="px-2.5 py-1.5 rounded-lg hover:bg-white/15 hover:text-amber-200 transition-colors cursor-pointer text-white shrink-0"
+          >
+            Kailash Mansarovar
           </button>
 
           <button
@@ -1949,7 +1944,7 @@ export const Navbar = memo(function Navbar({
             Valley of Flowers
           </button>
 
-          {/* Hotels & Stays (15 Verified Properties) */}
+          {/* Hotels & Stays (11 Verified Properties) */}
           <button
             type="button"
             onMouseEnter={() => setActiveDropdown(null)}
@@ -2273,49 +2268,135 @@ export const Navbar = memo(function Navbar({
                 </div>
               </button>
 
-              {/* 2. Himachal Pradesh Trips Card Dropdown */}
+              {/* 2. Adi Kailash Packages Card Dropdown */}
               <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-[0_2px_6px_rgba(0,0,0,0.03)] hover:border-[#E8590C]/50 transition-all">
                 <button
-                  onClick={() => toggleMobileSection("himachal")}
+                  onClick={() => toggleMobileSection("adikailash")}
                   className="w-full p-4 flex items-center justify-between text-left cursor-pointer"
                 >
                   <div className="flex items-center gap-3.5">
-                    <Compass size={20} className="text-[#E03A3A] shrink-0" />
-                    <span className="text-[15px] font-bold text-slate-900">Himachal Pradesh Trips</span>
+                    <Mountain size={20} className="text-[#E03A3A] shrink-0" />
+                    <span className="text-[15px] font-bold text-slate-900">Adi Kailash Packages</span>
                   </div>
                   <ChevronDown 
                     size={20} 
-                    className={`text-slate-400 transition-transform duration-200 ${expandedMobileSection === "himachal" ? "rotate-180 text-[#E8590C]" : ""}`} 
+                    className={`text-slate-400 transition-transform duration-200 ${expandedMobileSection === "adikailash" ? "rotate-180 text-[#E8590C]" : ""}`} 
                   />
                 </button>
-                {expandedMobileSection === "himachal" && (
+                {expandedMobileSection === "adikailash" && (
                   <div className="px-3 pb-3 space-y-1.5 border-t border-slate-100 pt-2.5 bg-slate-50/80">
-                    {[
-                      { title: "Spiti Valley & Chandratal", subtitle: "Key Gompa, Hikkim & Moon Lake", duration: "7D / 6N", price: "₹22,500", slug: "spiti-valley" },
-                      { title: "Manali, Solang & Rohtang", subtitle: "Atal Tunnel & Hadimba Temple", duration: "5D / 4N", price: "₹14,500", slug: "manali-solang-lahaul" },
-                      { title: "Shimla, Kufri & Chail", subtitle: "Queen of Hills & Jakhoo Temple", duration: "4D / 3N", price: "₹12,500", slug: "shimla-kufri-chail" },
-                      { title: "Dharamshala & McLeodGanj", subtitle: "Dalai Lama Temple & Triund Trek", duration: "5D / 4N", price: "₹13,800", slug: "dharamshala-mcleodganj" },
-                      { title: "Kasol, Manikaran & Jibhi", subtitle: "Parvati Valley & Serolsar Lake", duration: "5D / 4N", price: "₹14,200", slug: "kasol-manikaran-jibhi" },
-                      { title: "Kinnaur, Kalpa & Chitkul", subtitle: "India's Last Village & Kinner Kailash", duration: "6D / 5N", price: "₹19,800", slug: "kinnaur-kalpa-sangla" },
-                      { title: "Dalhousie & Bir Billing", subtitle: "Mini Switzerland & Paragliding", duration: "5D / 4N", price: "₹16,500", slug: "dalhousie-khajjiar-bir" },
-                    ].map((hTrip) => (
-                      <button
-                        key={hTrip.slug}
-                        onClick={() => handleItemClick({ title: hTrip.title, slug: hTrip.slug, type: "destination" })}
-                        className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
-                      >
-                        <div className="min-w-0 flex-1 pr-2">
-                          <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C] truncate">{hTrip.title}</div>
-                          <div className="text-[10px] text-slate-500 truncate">{hTrip.subtitle} · {hTrip.duration}</div>
-                        </div>
-                        <span className="text-[11px] font-mono font-black text-[#E8590C] shrink-0">{hTrip.price}</span>
-                      </button>
-                    ))}
+                    <button
+                      onClick={() => handleItemClick({ title: "Adi Kailash Standard", slug: "adi-kailash-yatra-standard", type: "package" })}
+                      className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
+                    >
+                      <div>
+                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C]">Adi Kailash Standard (4x4 Bolero)</div>
+                        <div className="text-[10px] text-slate-500">5D / 4N · Homestay, Sattvik Meals & SDM Permits</div>
+                      </div>
+                      <span className="text-[11px] font-mono font-black text-[#E8590C] shrink-0">₹28,000</span>
+                    </button>
+
+                    <button
+                      onClick={() => handleItemClick({ title: "tual Expedition", slug: "adi-kailash-spiritual-expedition-premium", type: "package" })}
+                      className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
+                    >
+                      <div>
+                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C]">tual Expedition (Luxury 4x4)</div>
+                        <div className="text-[10px] text-slate-500">7D / 6N · Private Cottages & Oxygen Backup</div>
+                      </div>
+                      <span className="text-[11px] font-mono font-black text-[#E8590C] shrink-0">₹45,000</span>
+                    </button>
+
+                    <button
+                      onClick={() => handleItemClick({ title: "VIP Helicopter Darshan", slug: "adi-kailash-vip-luxury-helicopter", type: "package" })}
+                      className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
+                    >
+                      <div>
+                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C]">VIP Helicopter Darshan (3D / 2N)</div>
+                        <div className="text-[10px] text-slate-500">Pithoragarh Helipad direct to Gunji</div>
+                      </div>
+                      <span className="text-[11px] font-mono font-black text-[#E8590C] shrink-0">₹1,20,000</span>
+                    </button>
+
+                    <button
+                      onClick={() => handleItemClick({ title: "Adi Kailash from Haldwani", slug: "adi-kailash-yatra-from-haldwani", type: "destination" })}
+                      className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
+                    >
+                      <div>
+                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C]">Adi Kailash from Kathgodam / Haldwani</div>
+                        <div className="text-[10px] text-slate-500">6D / 5N · Train connection pickup</div>
+                      </div>
+                      <span className="text-[11px] font-mono font-black text-[#E8590C] shrink-0">₹29,500</span>
+                    </button>
+
+                    <button
+                      onClick={() => handleItemClick({ title: "Adi Kailash from Delhi", slug: "adi-kailash-from-delhi", type: "destination" })}
+                      className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
+                    >
+                      <div>
+                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C]">Adi Kailash Direct from Delhi (7D / 6N)</div>
+                        <div className="text-[10px] text-slate-500">AC Pushback transit & complete escort</div>
+                      </div>
+                      <span className="text-[11px] font-mono font-black text-[#E8590C] shrink-0">₹34,000</span>
+                    </button>
                   </div>
                 )}
               </div>
 
-              {/* 2.5 Chardham Yatra Card Dropdown */}
+              {/* 3. Kailash Mansarovar Card Dropdown */}
+              <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-[0_2px_6px_rgba(0,0,0,0.03)] hover:border-[#E8590C]/50 transition-all">
+                <button
+                  onClick={() => toggleMobileSection("mansarovar")}
+                  className="w-full p-4 flex items-center justify-between text-left cursor-pointer"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <Mountain size={20} className="text-[#E03A3A] shrink-0" />
+                    <span className="text-[15px] font-bold text-slate-900">Kailash Mansarovar</span>
+                  </div>
+                  <ChevronDown 
+                    size={20} 
+                    className={`text-slate-400 transition-transform duration-200 ${expandedMobileSection === "mansarovar" ? "rotate-180 text-[#E8590C]" : ""}`} 
+                  />
+                </button>
+                {expandedMobileSection === "mansarovar" && (
+                  <div className="px-3 pb-3 space-y-1.5 border-t border-slate-100 pt-2.5 bg-slate-50/80">
+                    <button
+                      onClick={() => handleItemClick({ title: "Kailash Mansarovar View", slug: "kailash-mansarovar", type: "destination" })}
+                      className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
+                    >
+                      <div>
+                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C]">Kailash Mansarovar (Old Lipulekh)</div>
+                        <div className="text-[10px] text-slate-500">Direct peak darshan · 100% Indian Territory</div>
+                      </div>
+                      <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 shrink-0">No China Visa</span>
+                    </button>
+
+                    <button
+                      onClick={() => handleItemClick({ title: "Pithoragarh Helicopter Services", slug: "pithoragarh-helicopter-services", type: "seo" })}
+                      className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
+                    >
+                      <div>
+                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C]">Aerial Kailash Mansarovar Darshan</div>
+                        <div className="text-[10px] text-slate-500">Charter flight from Pithoragarh Naini-Saini</div>
+                      </div>
+                      <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 shrink-0">Scenic Heli</span>
+                    </button>
+
+                    <button
+                      onClick={() => handleItemClick({ title: "Adi Kailash & Om Parvat", slug: "adi-kailash", type: "destination" })}
+                      className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
+                    >
+                      <div>
+                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C]">Mansarovar & Om Parvat Grand Darshan</div>
+                        <div className="text-[10px] text-slate-500">Eternal snow Om, Parvati Sarovar & Gauri Kund</div>
+                      </div>
+                      <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 shrink-0">Sacred ॐ</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* 4. Chardham Yatra Card Dropdown */}
               <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-[0_2px_6px_rgba(0,0,0,0.03)] hover:border-[#E8590C]/50 transition-all">
                 <button
                   onClick={() => toggleMobileSection("chardham")}
@@ -2376,130 +2457,44 @@ export const Navbar = memo(function Navbar({
                 )}
               </div>
 
-              {/* 3. Kailash Mansarovar Card Dropdown */}
+              {/* 4.5 Himachal Pradesh Trips Card Dropdown */}
               <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-[0_2px_6px_rgba(0,0,0,0.03)] hover:border-[#E8590C]/50 transition-all">
                 <button
-                  onClick={() => toggleMobileSection("mansarovar")}
+                  onClick={() => toggleMobileSection("himachal")}
                   className="w-full p-4 flex items-center justify-between text-left cursor-pointer"
                 >
                   <div className="flex items-center gap-3.5">
-                    <Mountain size={20} className="text-[#E03A3A] shrink-0" />
-                    <span className="text-[15px] font-bold text-slate-900">Kailash Mansarovar</span>
+                    <Compass size={20} className="text-[#E03A3A] shrink-0" />
+                    <span className="text-[15px] font-bold text-slate-900">Himachal Pradesh Trips</span>
                   </div>
                   <ChevronDown 
                     size={20} 
-                    className={`text-slate-400 transition-transform duration-200 ${expandedMobileSection === "mansarovar" ? "rotate-180 text-[#E8590C]" : ""}`} 
+                    className={`text-slate-400 transition-transform duration-200 ${expandedMobileSection === "himachal" ? "rotate-180 text-[#E8590C]" : ""}`} 
                   />
                 </button>
-                {expandedMobileSection === "mansarovar" && (
+                {expandedMobileSection === "himachal" && (
                   <div className="px-3 pb-3 space-y-1.5 border-t border-slate-100 pt-2.5 bg-slate-50/80">
-                    <button
-                      onClick={() => handleItemClick({ title: "Kailash Mansarovar View", slug: "kailash-mansarovar", type: "destination" })}
-                      className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
-                    >
-                      <div>
-                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C]">Kailash Mansarovar (Old Lipulekh)</div>
-                        <div className="text-[10px] text-slate-500">Direct peak darshan · 100% Indian Territory</div>
-                      </div>
-                      <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 shrink-0">No China Visa</span>
-                    </button>
-
-                    <button
-                      onClick={() => handleItemClick({ title: "Pithoragarh Helicopter Services", slug: "pithoragarh-helicopter-services", type: "seo" })}
-                      className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
-                    >
-                      <div>
-                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C]">Aerial Kailash Mansarovar Darshan</div>
-                        <div className="text-[10px] text-slate-500">Charter flight from Pithoragarh Naini-Saini</div>
-                      </div>
-                      <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 shrink-0">Scenic Heli</span>
-                    </button>
-
-                    <button
-                      onClick={() => handleItemClick({ title: "Adi Kailash & Om Parvat", slug: "adi-kailash", type: "destination" })}
-                      className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
-                    >
-                      <div>
-                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C]">Mansarovar & Om Parvat Grand Darshan</div>
-                        <div className="text-[10px] text-slate-500">Eternal snow Om, Parvati Sarovar & Gauri Kund</div>
-                      </div>
-                      <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 shrink-0">Sacred ॐ</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              {/* 4. Adi Kailash Packages Card Dropdown */}
-              <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-[0_2px_6px_rgba(0,0,0,0.03)] hover:border-[#E8590C]/50 transition-all">
-                <button
-                  onClick={() => toggleMobileSection("adikailash")}
-                  className="w-full p-4 flex items-center justify-between text-left cursor-pointer"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <Mountain size={20} className="text-[#E03A3A] shrink-0" />
-                    <span className="text-[15px] font-bold text-slate-900">Adi Kailash Packages</span>
-                  </div>
-                  <ChevronDown 
-                    size={20} 
-                    className={`text-slate-400 transition-transform duration-200 ${expandedMobileSection === "adikailash" ? "rotate-180 text-[#E8590C]" : ""}`} 
-                  />
-                </button>
-                {expandedMobileSection === "adikailash" && (
-                  <div className="px-3 pb-3 space-y-1.5 border-t border-slate-100 pt-2.5 bg-slate-50/80">
-                    <button
-                      onClick={() => handleItemClick({ title: "Adi Kailash Standard", slug: "adi-kailash-yatra-standard", type: "package" })}
-                      className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
-                    >
-                      <div>
-                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C]">Adi Kailash Standard (4x4 Bolero)</div>
-                        <div className="text-[10px] text-slate-500">5D / 4N · Homestay, Sattvik Meals & SDM Permits</div>
-                      </div>
-                      <span className="text-[11px] font-mono font-black text-[#E8590C] shrink-0">₹28,000</span>
-                    </button>
-
-                    <button
-                      onClick={() => handleItemClick({ title: "Premium Spiritual Expedition", slug: "adi-kailash-spiritual-expedition-premium", type: "package" })}
-                      className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
-                    >
-                      <div>
-                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C]">Premium Spiritual Expedition (Luxury 4x4)</div>
-                        <div className="text-[10px] text-slate-500">7D / 6N · Private Cottages & Oxygen Backup</div>
-                      </div>
-                      <span className="text-[11px] font-mono font-black text-[#E8590C] shrink-0">₹45,000</span>
-                    </button>
-
-                    <button
-                      onClick={() => handleItemClick({ title: "VIP Helicopter Darshan", slug: "adi-kailash-vip-luxury-helicopter", type: "package" })}
-                      className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
-                    >
-                      <div>
-                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C]">VIP Helicopter Darshan (3D / 2N)</div>
-                        <div className="text-[10px] text-slate-500">Pithoragarh Helipad direct to Gunji</div>
-                      </div>
-                      <span className="text-[11px] font-mono font-black text-[#E8590C] shrink-0">₹1,20,000</span>
-                    </button>
-
-                    <button
-                      onClick={() => handleItemClick({ title: "Adi Kailash from Haldwani", slug: "adi-kailash-yatra-from-haldwani", type: "destination" })}
-                      className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
-                    >
-                      <div>
-                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C]">Adi Kailash from Kathgodam / Haldwani</div>
-                        <div className="text-[10px] text-slate-500">6D / 5N · Train connection pickup</div>
-                      </div>
-                      <span className="text-[11px] font-mono font-black text-[#E8590C] shrink-0">₹29,500</span>
-                    </button>
-
-                    <button
-                      onClick={() => handleItemClick({ title: "Adi Kailash from Delhi", slug: "adi-kailash-from-delhi", type: "destination" })}
-                      className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
-                    >
-                      <div>
-                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C]">Adi Kailash Direct from Delhi (7D / 6N)</div>
-                        <div className="text-[10px] text-slate-500">AC Pushback transit & complete escort</div>
-                      </div>
-                      <span className="text-[11px] font-mono font-black text-[#E8590C] shrink-0">₹34,000</span>
-                    </button>
+                    {[
+                      { title: "Spiti Valley & Chandratal", subtitle: "Key Gompa, Hikkim & Moon Lake", duration: "7D / 6N", price: "₹22,500", slug: "spiti-valley" },
+                      { title: "Manali, Solang & Rohtang", subtitle: "Atal Tunnel & Hadimba Temple", duration: "5D / 4N", price: "₹14,500", slug: "manali-solang-lahaul" },
+                      { title: "Shimla, Kufri & Chail", subtitle: "Queen of Hills & Jakhoo Temple", duration: "4D / 3N", price: "₹12,500", slug: "shimla-kufri-chail" },
+                      { title: "Dharamshala & McLeodGanj", subtitle: "Dalai Lama Temple & Triund Trek", duration: "5D / 4N", price: "₹13,800", slug: "dharamshala-mcleodganj" },
+                      { title: "Kasol, Manikaran & Jibhi", subtitle: "Parvati Valley & Serolsar Lake", duration: "5D / 4N", price: "₹14,200", slug: "kasol-manikaran-jibhi" },
+                      { title: "Kinnaur, Kalpa & Chitkul", subtitle: "India's Last Village & Kinner Kailash", duration: "6D / 5N", price: "₹19,800", slug: "kinnaur-kalpa-sangla" },
+                      { title: "Dalhousie & Bir Billing", subtitle: "Mini Switzerland & Paragliding", duration: "5D / 4N", price: "₹16,500", slug: "dalhousie-khajjiar-bir" },
+                    ].map((hTrip) => (
+                      <button
+                        key={hTrip.slug}
+                        onClick={() => handleItemClick({ title: hTrip.title, slug: hTrip.slug, type: "destination" })}
+                        className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
+                      >
+                        <div className="min-w-0 flex-1 pr-2">
+                          <div className="text-xs font-bold text-slate-800 group-hover:text-[#E8590C] truncate">{hTrip.title}</div>
+                          <div className="text-[10px] text-slate-500 truncate">{hTrip.subtitle} · {hTrip.duration}</div>
+                        </div>
+                        <span className="text-[11px] font-mono font-black text-[#E8590C] shrink-0">{hTrip.price}</span>
+                      </button>
+                    ))}
                   </div>
                 )}
               </div>
@@ -2533,7 +2528,7 @@ export const Navbar = memo(function Navbar({
                     </button>
 
                     <button
-                      onClick={() => handleItemClick({ title: "Premium Spiritual Expedition", slug: "adi-kailash-spiritual-expedition-premium", type: "package" })}
+                      onClick={() => handleItemClick({ title: "tual Expedition", slug: "adi-kailash-spiritual-expedition-premium", type: "package" })}
                       className="w-full text-left p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-[#E8590C]/50 flex items-center justify-between transition-colors cursor-pointer group"
                     >
                       <div>

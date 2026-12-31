@@ -173,7 +173,7 @@ export const MemoriesPage: React.FC<MemoriesPageProps> = memo(({ onBackToHome })
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
-    document.title = "Sacred Memories & Photos | GoTrek Travels";
+    document.title = "Sacred Memories & Photos | Gotrek travels";
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 

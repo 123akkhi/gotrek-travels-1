@@ -1,4 +1,4 @@
-import { collection, getDocs } from "firebase/firestore";
+import { collection, getDocs } from "firebase/firestore/lite";
 import { getServerlessDb } from "./firebase.js";
 
 export { getServerlessDb };
@@ -20,7 +20,7 @@ export interface ServerlessHandlerAccount {
 export const DEFAULT_SERVERLESS_HANDLERS: ServerlessHandlerAccount[] = [
   {
     id: "HND-01",
-    name: "GoTrek Travels Admin",
+    name: "Gotrek travels Admin",
     email: "mailgotrek@gmail.com",
     phone: "7248285767",
     password: "admin",

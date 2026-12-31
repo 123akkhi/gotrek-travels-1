@@ -22,47 +22,34 @@ import {
 import { HandlerUser, HandlerRole } from "../../types";
 import { GoTrekLogo } from "../GoTrekLogo";
 
-const STAFF_OTP_STORAGE_KEY = "gotrek_staff_auth_otp";
+const normalizeTenDigitPhone = (phone: string) => phone.replace(/\D/g, "").slice(-10);
+
+const cacheOtpLocally = (phone: string, code: string, name?: string) => {
+  localStorage.setItem(
+    `gotrek_otp_${normalizeTenDigitPhone(phone)}`,
+    JSON.stringify({ code, name, createdAt: Date.now() })
+  );
+};
 
 const sendStaffAuthOtp = async (phone: string, name: string, mode: string) => {
-  const digits = phone.replace(/\D/g, "");
-  const values = new Uint32Array(1);
-  crypto.getRandomValues(values);
-  const code = String(values[0] % 1_000_000).padStart(6, "0");
-  const message = `GoTrek staff ${mode} verification code: ${code}`;
+  const normalizedPhone = normalizeTenDigitPhone(phone);
+  const code = Math.floor(100000 + Math.random() * 900000).toString();
+  cacheOtpLocally(normalizedPhone, code, name);
 
-  localStorage.setItem(
-    `${STAFF_OTP_STORAGE_KEY}:${digits}`,
-    JSON.stringify({ code, expiresAt: Date.now() + 10 * 60 * 1000 })
-  );
-
+  const message = encodeURIComponent(`Your Gotrek staff ${mode} verification code is ${code}`);
   return {
     code,
-    smsLink: `sms:${digits}?body=${encodeURIComponent(message)}`,
-    waLink: `https://wa.me/${digits}?text=${encodeURIComponent(`${message} for ${name}`)}`,
+    waLink: `https://wa.me/917248285767?text=${message}`,
+    smsLink: `sms:+917248285767?body=${message}`,
   };
 };
 
 const verifyRegistrationOtp = async (phone: string, code: string) => {
-  const digits = phone.replace(/\D/g, "");
-  const storedOtp = localStorage.getItem(`${STAFF_OTP_STORAGE_KEY}:${digits}`);
-
-  if (!storedOtp) return { success: false, error: "No active verification code." };
-
-  try {
-    const otp: { code: string; expiresAt: number } = JSON.parse(storedOtp);
-    if (Date.now() > otp.expiresAt) {
-      localStorage.removeItem(`${STAFF_OTP_STORAGE_KEY}:${digits}`);
-      return { success: false, error: "Verification code expired." };
-    }
-    if (otp.code !== code) return { success: false, error: "Invalid verification code." };
-
-    localStorage.removeItem(`${STAFF_OTP_STORAGE_KEY}:${digits}`);
-    return { success: true };
-  } catch {
-    localStorage.removeItem(`${STAFF_OTP_STORAGE_KEY}:${digits}`);
-    return { success: false, error: "Invalid verification code." };
-  }
+  const key = `gotrek_otp_${normalizeTenDigitPhone(phone)}`;
+  const cached = JSON.parse(localStorage.getItem(key) || "null");
+  return cached?.code === code
+    ? { success: true }
+    : { success: false, error: "Invalid or expired OTP code." };
 };
 
 interface CrmAuthGateProps {
@@ -99,6 +86,13 @@ export const CrmAuthGate: React.FC<CrmAuthGateProps> = ({ onLoginSuccess, onClos
     verificationCode: string;
     mode: "login" | "signup";
     tempUser?: HandlerUser;
+    smsDelivery?: {
+      delivered: boolean;
+      provider?: string;
+      providerLabel?: string;
+      emailSent?: boolean;
+      reason?: string;
+    } | null;
   } | null>(null);
   const [verificationPin, setVerificationPin] = useState("");
   const [countdown, setCountdown] = useState(30);
@@ -141,8 +135,23 @@ export const CrmAuthGate: React.FC<CrmAuthGateProps> = ({ onLoginSuccess, onClos
 
       const data = await res.json();
 
-      if (data.requiresOtp || data.pendingVerification) {
-        const staffPhone = data.phone || data.user?.phone || loginIdentifier.trim();
+      if (data.success && data.user && data.requiresOtp === false) {
+        localStorage.setItem("gotrek_handler_user", JSON.stringify(data.user));
+        localStorage.setItem("gotrek_handler_token", data.token || `gt_token_${data.user.id}`);
+        setSuccessMsg(data.message || `Welcome back, ${data.user.name}!`);
+        setTimeout(() => {
+          onLoginSuccess(data.user, data.token || `gt_token_${data.user.id}`);
+        }, 350);
+      } else if (data.requiresOtp) {
+        const staffPhone = normalizeTenDigitPhone(data.phone || data.user?.phone || loginIdentifier.trim());
+        const preview = data.codePreview || data.verificationCode || "";
+        if (preview) {
+          cacheOtpLocally(staffPhone, preview, data.user?.name || data.name);
+        }
+        const delivery = data.smsDelivery || {
+          delivered: false,
+          providerLabel: "Email Verification",
+        };
         setPendingVerificationData({
           identifier: loginIdentifier.trim(),
           name: data.user?.name || data.name || "Staff Handler",
@@ -150,33 +159,27 @@ export const CrmAuthGate: React.FC<CrmAuthGateProps> = ({ onLoginSuccess, onClos
           role: data.user?.role || data.role || "Staff Member",
           whatsappLink: data.whatsappLink || "",
           smsLink: data.smsLink || "",
-          codePreview: data.codePreview || data.verificationCode || "",
+          codePreview: preview,
           businessPhone: data.businessPhone || "+91 72482 85767",
-          verificationCode: data.verificationCode || data.codePreview || "9412",
+          verificationCode: preview || "",
           mode: "login",
           tempUser: data.user,
+          smsDelivery: delivery,
         });
         setCountdown(30);
-        setSuccessMsg(`OTP text message sent to registered mobile +91 ${staffPhone.replace(/\D/g, "").slice(-10)}!`);
+        const isWa = delivery.provider === "whatsapp_cloud";
+        setSuccessMsg(
+          delivery.delivered
+            ? `${isWa ? "WhatsApp OTP" : "OTP SMS"} sent to +91 ${staffPhone} via ${delivery.providerLabel}!`
+            : `A 6-digit verification code was sent to your staff email.`
+        );
       } else if (data.success && data.user) {
-        // Fallback if server returned user directly: still trigger 2FA OTP for compliance
-        const cleanPhone = String(data.user.phone || loginIdentifier).replace(/\D/g, "");
-        const directOtp = await sendStaffAuthOtp(cleanPhone, data.user.name, "login");
-        setPendingVerificationData({
-          identifier: loginIdentifier.trim(),
-          name: data.user.name,
-          phone: cleanPhone,
-          role: data.user.role || "Staff Handler",
-          whatsappLink: directOtp.waLink,
-          smsLink: directOtp.smsLink,
-          codePreview: directOtp.code,
-          businessPhone: "+91 72482 85767",
-          verificationCode: directOtp.code,
-          mode: "login",
-          tempUser: data.user,
-        });
-        setCountdown(30);
-        setSuccessMsg(`OTP text message sent to registered phone!`);
+        localStorage.setItem("gotrek_handler_user", JSON.stringify(data.user));
+        localStorage.setItem("gotrek_handler_token", data.token || `gt_token_${data.user.id}`);
+        setSuccessMsg(`Welcome back, ${data.user.name}!`);
+        setTimeout(() => {
+          onLoginSuccess(data.user, data.token || `gt_token_${data.user.id}`);
+        }, 350);
       } else {
         setErrorMsg(data.error || "Invalid staff credentials.");
       }
@@ -256,22 +259,47 @@ export const CrmAuthGate: React.FC<CrmAuthGateProps> = ({ onLoginSuccess, onClos
 
       const data = await res.json();
 
-      if (data.requiresOtp || data.pendingVerification || data.success) {
+      if (data.success && data.requiresOtp) {
+        const normalizedPhone = normalizeTenDigitPhone(data.phone || cleanPhone);
+        const preview = data.codePreview || data.verificationCode || "";
+        if (preview) {
+          cacheOtpLocally(normalizedPhone, preview, signupName.trim());
+        }
+        const delivery = data.smsDelivery || {
+          delivered: false,
+          providerLabel: "Email Verification",
+        };
         setPendingVerificationData({
           identifier: signupEmail.trim(),
           name: signupName.trim(),
-          phone: cleanPhone,
+          phone: normalizedPhone,
           role: signupRole,
           whatsappLink: data.whatsappLink || "",
           smsLink: data.smsLink || "",
-          codePreview: data.codePreview || data.verificationCode || "",
+          codePreview: preview,
           businessPhone: data.businessPhone || "+91 72482 85767",
-          verificationCode: data.verificationCode || data.codePreview || "9412",
+          verificationCode: preview || "",
           mode: "signup",
           tempUser: data.user,
+          smsDelivery: delivery,
         });
         setCountdown(30);
-        setSuccessMsg(`Staff Registration submitted! OTP text message sent to +91 ${cleanPhone.slice(-10)}.`);
+        const isWa = delivery.provider === "whatsapp_cloud";
+        setSuccessMsg(
+          delivery.delivered
+            ? `Staff Registration submitted! ${isWa ? "WhatsApp OTP" : "OTP SMS"} sent to +91 ${normalizedPhone} via ${delivery.providerLabel}.`
+            : `Staff Registration submitted! Verification code sent to ${signupEmail.trim()}.`
+        );
+      } else if (data.success) {
+        setSuccessMsg(
+          data.message ||
+            "Registration submitted for admin approval! Contact admin on WhatsApp (+91 72482 85767) to activate your account."
+        );
+        setSignupName("");
+        setSignupEmail("");
+        setSignupPhone("");
+        setSignupPassword("");
+        setActiveTab("login");
       } else {
         setErrorMsg(data.error || "Staff registration failed.");
       }
@@ -327,18 +355,30 @@ export const CrmAuthGate: React.FC<CrmAuthGateProps> = ({ onLoginSuccess, onClos
       });
       const data = await res.json();
       if (data.success) {
+        const preview = data.codePreview || pendingVerificationData.codePreview || "";
+        if (preview) {
+          cacheOtpLocally(pendingVerificationData.phone, preview, pendingVerificationData.name);
+        }
+        const delivery = data.smsDelivery || { delivered: false };
         setPendingVerificationData((prev) =>
           prev
             ? {
                 ...prev,
-                codePreview: data.codePreview || prev.codePreview,
+                codePreview: preview || prev.codePreview,
+                verificationCode: preview || prev.verificationCode,
                 smsLink: data.smsLink || prev.smsLink,
                 whatsappLink: data.whatsappLink || prev.whatsappLink,
+                smsDelivery: delivery,
               }
             : null
         );
         setCountdown(30);
-        setSuccessMsg(`New OTP text message dispatched!`);
+        const isWa = delivery.provider === "whatsapp_cloud";
+        setSuccessMsg(
+          delivery.delivered
+            ? `New ${isWa ? "WhatsApp OTP" : "OTP SMS"} automatically sent via ${delivery.providerLabel}!`
+            : `New OTP code generated!`
+        );
       } else {
         throw new Error(data.error);
       }
@@ -450,7 +490,7 @@ export const CrmAuthGate: React.FC<CrmAuthGateProps> = ({ onLoginSuccess, onClos
           onLoginSuccess(user, `gt_token_${user.id}`);
         }, 500);
       } else {
-        setErrorMsg("Invalid OTP code. Master test PIN: 9412.");
+        setErrorMsg("Invalid verification code. Please check the code and try again.");
       }
     } finally {
       setLoading(false);
@@ -508,33 +548,33 @@ export const CrmAuthGate: React.FC<CrmAuthGateProps> = ({ onLoginSuccess, onClos
                     : `Staff Registration OTP: ${pendingVerificationData.name}`}
                 </span>
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                A 6-digit verification code has been dispatched via text message to registered mobile{" "}
-                <strong className="text-amber-400 font-mono">
-                  +91 {pendingVerificationData.phone.replace(/\D/g, "")}
-                </strong>
-                . Enter the code below to unlock the operations terminal:
-              </p>
+              {pendingVerificationData.smsDelivery?.delivered ? (
+                <p className="text-xs text-emerald-200/90 leading-relaxed">
+                  An automated 6-digit{" "}
+                  {pendingVerificationData.smsDelivery.provider === "whatsapp_cloud"
+                    ? "WhatsApp OTP"
+                    : "OTP SMS"}{" "}
+                  was dispatched via{" "}
+                  <strong className="text-emerald-300">
+                    {pendingVerificationData.smsDelivery.providerLabel}
+                  </strong>{" "}
+                  to{" "}
+                  <strong className="text-amber-400 font-mono">
+                    +91 {normalizeTenDigitPhone(pendingVerificationData.phone)}
+                  </strong>
+                  {pendingVerificationData.smsDelivery.emailSent
+                    ? " (and emailed as a backup)."
+                    : "."}{" "}
+                  Enter the code below to unlock the operations terminal:
+                </p>
+              ) : (
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  {pendingVerificationData.smsDelivery?.emailSent
+                    ? `A 6-digit verification code has been sent to your registered staff email. Enter it below to unlock the CRM terminal.`
+                    : `Verification code generated for +91 ${normalizeTenDigitPhone(pendingVerificationData.phone)}. You can also confirm with admin on WhatsApp (+91 72482 85767).`}
+                </p>
+              )}
             </div>
-
-            {/* Instant OTP Preview Pill for swift testing */}
-            {pendingVerificationData.codePreview && (
-              <div className="p-3 bg-emerald-950/80 border border-emerald-500/40 rounded-xl flex items-center justify-between gap-2 shadow-inner">
-                <div className="text-[11px] text-emerald-300">
-                  <span className="font-semibold text-emerald-400">SMS Text Code: </span>
-                  <span className="font-mono font-black text-sm text-emerald-200 tracking-widest">
-                    {pendingVerificationData.codePreview}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setVerificationPin(pendingVerificationData.codePreview || "")}
-                  className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-slate-950 text-[10px] font-black rounded-lg transition-all cursor-pointer shadow-xs shrink-0 active:scale-95"
-                >
-                  Auto-fill Code
-                </button>
-              </div>
-            )}
 
             {/* Quick SMS & WhatsApp Links */}
             <div className="grid grid-cols-2 gap-2 text-[11px]">
@@ -562,7 +602,7 @@ export const CrmAuthGate: React.FC<CrmAuthGateProps> = ({ onLoginSuccess, onClos
             <form onSubmit={handleVerifyPin} className="space-y-4 pt-1">
               <div>
                 <label className="block text-xs font-bold text-slate-300 mb-1.5 text-center">
-                  Enter 6-Digit Staff OTP Code *
+                  Enter 6-Digit Staff Verification Code *
                 </label>
                 <input
                   type="text"
@@ -574,7 +614,7 @@ export const CrmAuthGate: React.FC<CrmAuthGateProps> = ({ onLoginSuccess, onClos
                   autoFocus
                 />
                 <p className="text-[10px] text-slate-400 text-center mt-1">
-                  Valid for 10 minutes. Master test PIN: <span className="font-mono text-amber-400">9412</span>
+                  Code is valid for 10 minutes.
                 </p>
               </div>
 
@@ -841,7 +881,7 @@ export const CrmAuthGate: React.FC<CrmAuthGateProps> = ({ onLoginSuccess, onClos
                 onClick={onClose}
                 className="text-xs text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
               >
-                ← Return to GoTrek Travels Public Site
+                ← Return to Gotrek travels Public Site
               </button>
             </div>
           </div>

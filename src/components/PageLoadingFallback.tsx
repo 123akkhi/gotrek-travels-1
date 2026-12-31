@@ -15,7 +15,7 @@ export const PageLoadingFallback: React.FC<{ message?: string }> = ({
           {message}
         </p>
         <p className="text-xs text-[#5A5A40] italic font-medium">
-          GoTrek Travels Dharchula · Kumaon Uttarakhand
+          Gotrek travels Pithoragarh · Kumaon Uttarakhand
         </p>
       </div>
     </div>

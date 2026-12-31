@@ -1,6 +1,6 @@
 # GoTrek Media & Images Directory
 
-Welcome to the media directory for **GoTrek Travels**! You can upload and drop your own photos, temple pictures, video reels, and memory gallery photos directly into the organized subfolders below:
+Welcome to the media directory for **Gotrek travels**! You can upload and drop your own photos, temple pictures, video reels, and memory gallery photos directly into the organized subfolders below:
 
 ---
 

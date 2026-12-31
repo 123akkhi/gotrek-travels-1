@@ -122,7 +122,7 @@ export const DESTINATIONS_DATA: Record<string, DestinationDetail> = {
         altitude: "14,000 ft (4,267 m)",
         location: "Upper Vyas Valley, 28 km from Gunji, near Lipulekh Pass",
         category: "Spiritual",
-        image: "/images/destinations/Om-parvat.webp",
+        image: "/images/destinations/om-parvat1.webp",
         significance: "Sacred viewpoint for witnessing the miraculous Om Parvat where snow naturally crystallizes into the holy 'ॐ' (AUM) glyph.",
         mythologicalLore: "Regarded as one of the ultimate cosmic wonders on Earth where nature pays eternal homage to Lord Shiva. Nabhidhang lies along the ancient Kailash-Mansarovar pilgrim route.",
         description: "Situated at 14,000 ft along the high Himalayan frontier of Vyas Valley, Nabhidhang offers an unobstructed, majestic view of Om Parvat. As the early morning sunrise rays illuminate the peak, the snow-etched Om shines with divine golden brilliance against dark granite.",

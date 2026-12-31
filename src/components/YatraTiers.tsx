@@ -289,7 +289,7 @@ export const YatraTiers = memo(({ onOpenInquiry, onSelectPackage, onSelectSeoPag
                     {t("Standard Yatra")} (₹28,000)
                   </th>
                   <th className="py-3.5 px-4 font-black bg-amber-400 text-slate-950 uppercase tracking-wider w-3/8 border-l border-amber-300">
-                    {t("Premium Expedition")} (₹38,000) ⭐
+                    {t("Premium Expedition")} (₹40,000) ⭐
                   </th>
                 </tr>
               </thead>
@@ -316,7 +316,7 @@ export const YatraTiers = memo(({ onOpenInquiry, onSelectPackage, onSelectSeoPag
                   <td className="py-3 px-4 font-bold text-slate-900">{t("Vehicle & Transportation")}</td>
                   <td className="py-3 px-4 border-l border-slate-200">{t("Shared Bolero 4x4 / Tempo Traveller")}</td>
                   <td className="py-3 px-4 border-l border-slate-200 font-medium text-slate-900 bg-amber-50/40">
-                    {t("Comfortable 4x4 SUV (Scorpio / Isuzu) — Max 4 Yatris per SUV")}
+                    {t("Comfortable 4x4 SUV (Scorpio ) — Max 4 Yatris per SUV")}
                   </td>
                 </tr>
 
@@ -406,7 +406,7 @@ export const YatraTiers = memo(({ onOpenInquiry, onSelectPackage, onSelectSeoPag
                 onClick={() => onSelectPackage && onSelectPackage("adi-kailash-spiritual-expedition-premium")}
                 className="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-xs font-black text-amber-400 transition-colors cursor-pointer"
               >
-                {t("Premium Details (₹38,000) ⭐")}
+                {t("Premium Details (₹40,000) ⭐")}
               </button>
             </div>
           </div>

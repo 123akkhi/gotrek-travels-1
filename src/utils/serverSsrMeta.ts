@@ -207,7 +207,18 @@ function buildCrawlerSemanticFallback(routeState: RouteState, seoConfig: SEOConf
     `;
   }
 
-  return "";
+  return `
+    <nav aria-label="Popular Yatra Packages" style="padding: 1rem; font-family: sans-serif;">
+      <a href="/destinations/adi-kailash">Adi Kailash Yatra 2027</a> |
+      <a href="/destinations/om-parvat">Om Parvat Yatra 2027</a> |
+      <a href="/destinations/kailash-mansarovar">Kailash Mansarovar Yatra 2027</a> |
+      <a href="/destinations/chardham-yatra">Char Dham Yatra 2027</a> |
+      <a href="/inner-line-permit-dharchula">Inner Line Permit Dharchula</a> |
+      <a href="/price-list-2027">2027 Yatra Price List</a> |
+      <a href="/destinations/adi-kailash-from-delhi">Adi Kailash From Delhi</a> |
+      <a href="/pithoragarh-flights">Pithoragarh Flights</a>
+    </nav>
+  `;
 }
 
 /**
@@ -227,7 +238,7 @@ export function injectSsrMetadata(htmlTemplate: string, requestUrl: string): str
   const ogDesc = escapeHtml(seoConfig.ogDescription || seoConfig.description);
   const ogImg = seoConfig.ogImage || DEFAULT_OG_IMAGE;
   const ogType = seoConfig.ogType || "website";
-  const author = escapeHtml(seoConfig.author || "Gotrek travels Pithoragarh");
+  const author = escapeHtml(seoConfig.author || "Gotrek travels Dharchula Pithoragarh");
   const robots = escapeHtml(seoConfig.robots || "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
 
   // Format dynamic Schema.org JSON-LD

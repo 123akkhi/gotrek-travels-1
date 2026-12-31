@@ -260,7 +260,7 @@ export const PaymentSuccessPage: React.FC<PaymentSuccessPageProps> = ({
       : cleanDevoteeDigits || '917248285767';
 
   // Construct official message text for her / his WhatsApp
-  const devoteeWhatsAppMessage = `🕉️ *GoTrek Travels — Official Yatra Booking & Payment Confirmed*
+  const devoteeWhatsAppMessage = `🕉️ *Gotrek travels — Official Yatra Booking & Payment Confirmed*
 
 Jai Baba Adi Kailash! 🙏
 
@@ -325,7 +325,7 @@ Our Dharchula Base Camp Operations team has queued your Inner Line Permit submis
 
   // 2. Share copy to GoTrek Operations Desk
   const shareToOperationsDesk = () => {
-    const text = `*🕉️ GoTrek Travels — Devotee Payment Confirmation Copy*%0A%0A*Booking ID:* ${booking.bookingId}%0A*Razorpay ID:* ${booking.paymentId}%0A*Devotee Name:* ${encodeURIComponent(booking.fullName)}%0A*Devotee Phone:* ${encodeURIComponent(booking.phone)}%0A*Circuit:* ${encodeURIComponent(booking.destination)}%0A*Departure Batch:* ${encodeURIComponent(booking.travelDate)}%0A*Pax:* ${booking.travellers}%0A*Paid:* ₹${(booking.amountPaid || 0).toLocaleString('en-IN')}%0A%0A_Please issue Inner Line Permit receipt and assign 4x4 Bolero seat._`;
+    const text = `*🕉️ Gotrek travels — Devotee Payment Confirmation Copy*%0A%0A*Booking ID:* ${booking.bookingId}%0A*Razorpay ID:* ${booking.paymentId}%0A*Devotee Name:* ${encodeURIComponent(booking.fullName)}%0A*Devotee Phone:* ${encodeURIComponent(booking.phone)}%0A*Circuit:* ${encodeURIComponent(booking.destination)}%0A*Departure Batch:* ${encodeURIComponent(booking.travelDate)}%0A*Pax:* ${booking.travellers}%0A*Paid:* ₹${(booking.amountPaid || 0).toLocaleString('en-IN')}%0A%0A_Please issue Inner Line Permit receipt and assign 4x4 Bolero seat._`;
     window.open(`https://wa.me/917248285767?text=${text}`, '_blank');
   };
 

@@ -4,321 +4,567 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
-  <!-- Core Main Hubs -->
+  <!-- Core Homepage & Static Hubs -->
   <url>
-    <loc>https://gotrek.in/</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.00</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&amp;fit=crop&amp;q=80&amp;w=1200</image:loc>
-      <image:title>Adi Kailash &amp; Om Parvat Yatra Official Portal</image:title>
+      <image:loc>https://gotrektravels.com/images/destinations/adi-kailash4.webp</image:loc>
+      <image:title>Adi Kailash &amp; Om Parvat Yatra 2027 - Gotrek travels</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://gotrektravels.com/images/destinations/mansarovar.jpg</image:loc>
+      <image:title>Kailash Mansarovar Yatra &amp; Aerial Darshan - Gotrek travels</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://gotrek.in/destinations</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/packages</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/blogs</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/blogs</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/about-us</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/price-list-2027</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/women-special</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/hotels</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/pithoragarh-flights</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/medical-fitness</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/what-to-wear</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/reels</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/memories</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/about-us</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/team</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/team</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/what-to-wear</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/reels</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/memories</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/careers</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/careers</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/terms</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/terms</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.40</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/privacy-policy</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/privacy-policy</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.40</priority>
   </url>
 
-  <!-- Destination Detail Canonical Pages -->
+  <!-- Primary Pilgrimage & Kailash Destination Pages -->
   <url>
-    <loc>https://gotrek.in/destinations/adi-kailash</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/destinations/adi-kailash</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.99</priority>
+    <image:image>
+      <image:loc>https://gotrektravels.com/images/destinations/adi-kailash4.webp</image:loc>
+      <image:title>Adi Kailash &amp; Om Parvat Yatra Package 2027</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/destinations/kailash-mansarovar</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.99</priority>
+    <image:image>
+      <image:loc>https://gotrektravels.com/images/destinations/mansarovar.jpg</image:loc>
+      <image:title>Kailash Mansarovar Yatra Package 2027</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/destinations/aerial-kailash-mansarovar</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.98</priority>
+    <image:image>
+      <image:loc>https://gotrektravels.com/images/destinations/mansarovar.jpg</image:loc>
+      <image:title>Kailash Mansarovar Aerial Darshan Flight from Nepalgunj Lucknow</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://gotrek.in/destinations/om-parvat</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/destinations/om-parvat</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.96</priority>
+    <image:image>
+      <image:loc>https://gotrektravels.com/images/destinations/adi-kailash3.webp</image:loc>
+      <image:title>Om Parvat Darshan Package 2027 via Nabhidhang</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/destinations/adi-kailash-from-delhi</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/destinations/chardham-yatra</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
+    <loc>https://gotrektravels.com/destinations/adi-kailash-yatra-from-haldwani</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.94</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/destinations/darma-valley</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/destinations/chaudas-valley</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/destinations/pithoragarh</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/destinations/panchachuli</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
+    <loc>https://gotrektravels.com/destinations/adi-kailash-vip-helicopter</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.94</priority>
   </url>
 
-  <!-- Package Detail Pages -->
+  <!-- Char Dham & Uttarakhand / Kumaon Destination Pages -->
   <url>
-    <loc>https://gotrek.in/packages/adi-kailash-yatra-standard</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
+    <loc>https://gotrektravels.com/destinations/chardham-yatra</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.93</priority>
+    <image:image>
+      <image:loc>https://gotrektravels.com/images/destinations/chardham.jpg</image:loc>
+      <image:title>Char Dham Yatra Package 2027 Uttarakhand</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://gotrek.in/packages/om-parvat-special-expedition</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/packages/adi-kailash-vip-premium-helicopter</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.92</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/packages/chardham-complete-circuit</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/destinations/do-dham-kedarnath-badrinath</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/packages/panchachuli-base-camp-darma</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-
-  <!-- High-Intent Dedicated SEO Landing Pages -->
-  <url>
-    <loc>https://gotrek.in/adi-kailash-yatra-2027</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/om-parvat-yatra-package</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/char-dham-yatra-2027</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/destinations/kedarnath-dham</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/darma-valley-tour-package</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/destinations/badrinath-dham</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.89</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/destinations/yamunotri-dham</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/destinations/gangotri-dham</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/destinations/darma-valley</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/destinations/munsyari</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/chaudas-valley-rung-culture</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/destinations/khaliya-top</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.84</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/adi-kailash-best-time-to-visit</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/adi-kailash-yatra-cost-package-price</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.92</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/adi-kailash-medical-fitness-certificate-rules</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/destinations/valley-of-flowers</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/inner-line-permit-dharchula</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.92</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/packing-list-what-to-wear</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/destinations/kumaon-darshan</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.84</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/kathgodam-to-dharchula-route-taxi-guide</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/destinations/kainchi-dham</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
+    <priority>0.86</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/adi-kailash-helicopter-service-pithoragarh</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/destinations/jageshwar-dham</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
+    <priority>0.84</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/nabi-village-homestay-booking-vyas-valley</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/gunji-village-vyas-valley-border-hub</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/parvati-sarovar-jolingkong-gauri-kund-trek</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/nabhi-dhang-om-parvat-viewpoint-guide</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/kalapani-temple-vyas-gufa-history</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/vyas-valley-history-mythology</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/panchachuli-base-camp-darma-valley</loc>
-    <lastmod>2027-05-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://gotrek.in/pithoragarh-tourism-places-to-visit-guide</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/destinations/chitai-golu-devta</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.82</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/chaukori-berinag-pithoragarh-tourist-places</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/destinations/patal-bhuvaneshwar</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+  </url>
+
+  <!-- Himachal Pradesh Destination Pages -->
+  <url>
+    <loc>https://gotrektravels.com/destinations/spiti-valley</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.83</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/destinations/manali-solang-lahaul</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/patal-bhuvaneshwar-cave-temple-guide</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/destinations/shimla-kufri-chail</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.82</priority>
+    <priority>0.78</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/kedarnath-yatra-2027-package-booking-guide</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/destinations/dharamshala-mcleodganj-triund</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.78</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/destinations/kasol-manikaran-jibhi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.78</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/destinations/kinnaur-kalpa-sangla</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/destinations/dalhousie-khajjiar-birbilling</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.78</priority>
+  </url>
+
+  <!-- Package Detail Pages -->
+  <url>
+    <loc>https://gotrektravels.com/packages/adi-kailash-yatra-standard</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/packages/adi-kailash-spiritual-expedition-premium</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.94</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/packages/adi-kailash-vip-luxury-helicopter</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.93</priority>
+  </url>
+
+  <!-- Verified SEO Landing Pages (Matches src/data/seoPagesData.ts) -->
+  <url>
+    <loc>https://gotrektravels.com/adi-kailash-yatra-2027</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/om-parvat-yatra-guide</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/inner-line-permit-dharchula</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.94</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/yatra-cost-calculator-2027</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/pithoragarh-helicopter-services</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/badrinath-yatra-2027-package-mana-village-guide</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/kathgodam-to-dharchula-transport</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/char-dham-yatra-2027</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/panchachuli-base-camp-darma-valley</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/yamunotri-gangotri-yatra-package-2027</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/darma-valley-tour-package</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.87</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/gunji-nabhi-jolingkong-homestays</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/b2b-travel-agent-partner-kumaon</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/senior-citizen-yatra-fitness</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/weather-best-time-to-visit</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/kmvn-vs-gotrek-private-packages</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/vyas-valley-history-mythology</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://gotrek.in/adi-kailash-vs-kailash-mansarovar</loc>
-    <lastmod>2027-05-01</lastmod>
+    <loc>https://gotrektravels.com/darma-valley-vs-vyas-valley</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/packing-list-what-to-wear</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/chaudas-valley-rung-culture</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/pithoragarh-sightseeing-guide</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.83</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/narayan-ashram-pangu-circuit</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.83</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/kalapani-border-itbp-checkpost</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/verified-pilgrim-reviews-faqs</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/gotrek-team-dharchula-contacts</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/b2b-travel-agent-partner-desk</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/b2b-hotelier-transport-network</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.76</priority>
+  </url>
+
+  <!-- Blog Guides & Articles (Matches src/data/blogsData.ts) -->
+  <url>
+    <loc>https://gotrektravels.com/blogs/adi-kailash-yatra-2027-opening-dates-closing-weather-permit-full-guide</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/blogs/adi-kailash-vs-mount-kailash-mansarovar-comparison</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.94</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/blogs/adi-kailash-om-parvat-guide-2027</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.93</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/blogs/inner-line-permit-rules</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.91</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/blogs/om-parvat-miracle-geology-mythology-nabhidhang</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/blogs/adi-kailash-parikrama-run-2-0-winners-guide</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.82</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/blogs/how-to-reach-pithoragarh-flights-delhi-dehradun-schedule-timing</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/blogs/how-to-reach-pithoragarh-by-bus-and-taxi-delhi-kathgodam-route</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/blogs/high-altitude-medical-oxygen-safety-guide</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/blogs/high-altitude-packing-list-clothing-guide-himalayas</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/blogs/char-dham-yatra-ultimate-guide-2027</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/blogs/valley-of-flowers-hemkund-sahib-blooms</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/blogs/darma-valley-panchachuli-expedition</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/blogs/kainchi-dham-jageshwar-spiritual-circuit-guide</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/blogs/panch-kedar-yatra-trekking-guide-uttarakhand</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+  </url>
+  <url>
+    <loc>https://gotrektravels.com/blogs/bhotia-rung-tribe-vyas-valley-heritage-cuisine</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
   </url>
 </urlset>

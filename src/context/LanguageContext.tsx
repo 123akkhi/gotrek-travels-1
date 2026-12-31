@@ -166,13 +166,7 @@ export const TRANSLATIONS: Record<string, Record<Language, string>> = {
     mr: 'पवित्र यात्रा 2027',
     bn: 'পবিত্র তীর্থযাত্রা ২০২৭',
   },
-  'nav.costCalculator': {
-    en: 'Cost Calculator',
-    hi: 'लागत गणक',
-    gu: 'ખર્ચ કેલ્ક્યુલેટર',
-    mr: 'खर्च गणक',
-    bn: 'খরচ ক্যালকুলেটর',
-  },
+  
   'nav.yatraReels': {
     en: 'Yatra Reels',
     hi: 'यात्रा रील्स',
@@ -464,7 +458,6 @@ const PHRASEBOOK: Record<string, Record<Language, string>> = {
   "Guides": { en: "Guides", hi: "मार्गदर्शिका", gu: "માર્ગદર્શિકા", mr: "मार्गदर्शक", bn: "নির্দেশিকা" },
   "Reels": { en: "Reels", hi: "रील्स", gu: "રીલ્સ", mr: "रील्स", bn: "রিলস" },
   "Memories": { en: "Memories", hi: "पावन स्मृतियां", gu: "પવિત્ર યાદો", mr: "पावन आठवणी", bn: "পবিত্র স্মৃতি" },
-  "Cost Calculator": { en: "Cost Calculator", hi: "लागत गणक", gu: "ખર્ચ કેલ્ક્યુલેટર", mr: "खर्च गणक", bn: "খরচ ক্যালকুলেটর" },
   "What to Wear": { en: "What to Wear", hi: "पहनावा निर्देश", gu: "પોશાક માર્ગદર્શિકા", mr: "पोशाख मार्गदर्शक", bn: "পোশাক নির্দেশিকা" },
   "About Us": { en: "About Us", hi: "हमारे बारे में", gu: "અમારા વિશે", mr: "आमच्याबद्दल", bn: "আমাদের সম্পর্কে" },
   "Our Team": { en: "Our Team", hi: "स्थानीय टीम", gu: "ગ્રાઉન્ડ ટીમ", mr: "स्थानिक टीम", bn: "আমাদের টিম" },
@@ -555,28 +548,6 @@ const PHRASEBOOK: Record<string, Record<Language, string>> = {
   "Moderate": { en: "Moderate", hi: "मध्यम", gu: "મધ્યમ", mr: "मध्यम", bn: "মাঝারি" },
   "Easy": { en: "Easy", hi: "सरल", gu: "સરળ", mr: "सोपे", bn: "সহজ" },
   "Challenging": { en: "Challenging", hi: "कठिन", gu: "પડકારજનક", mr: "आव्हान देणारे", bn: "কঠিন" },
-
-  // Cost Calculator
-  "Adi Kailash & Om Parvat Cost Calculator": {
-    en: "Adi Kailash & Om Parvat Cost Calculator",
-    hi: "आदि कैलाश व ॐ पर्वत यात्रा लागत गणक",
-    gu: "આદિ કૈલાશ અને ૐ પર્વત યાત્રા ખર્ચ કેલ્ક્યુલેટર",
-    mr: "आदि कैलास आणि ॐ पर्वत यात्रा खर्च गणक",
-    bn: "আদি কৈলাশ ও ওঁ পর্বত ভ্রমণ খরচ ক্যালকুলেটর",
-  },
-  "Calculate exact package costs, customized for your starting city, group size, and vehicle choice.": {
-    en: "Calculate exact package costs, customized for your starting city, group size, and vehicle choice.",
-    hi: "अपने प्रस्थान शहर, यात्री संख्या और वाहन विकल्प के अनुसार सटीक यात्रा खर्च की गणना करें।",
-    gu: "તમારા પ્રસ્થાન શહેર, યાત્રીઓની સંખ્યા અને વાહન વિકલ્પ અનુસાર ચોક્કસ ખર્ચ ગણો.",
-    mr: "आपल्या सुरुवातीचे शहर, प्रवासी संख्या आणि वाहन निवडीनुसार अचूक खर्चाची गणना करा.",
-    bn: "আপনার শুরুর শহর, যাত্রী সংখ্যা এবং গাড়ির ধরন অনুযায়ী সঠিক ভ্রমণ খরচ গণনা করুন।",
-  },
-  "Step 1: Starting City": { en: "Step 1: Starting City", hi: "चरण 1: प्रस्थान शहर", gu: "પગલું 1: પ્રસ્થાન શહેર", mr: "टप्पा 1: सुरुवातीचे शहर", bn: "ধাপ ১: শুরুর শহর" },
-  "Step 2: Group Size (Pilgrims)": { en: "Step 2: Group Size (Pilgrims)", hi: "चरण 2: यात्रियों की संख्या", gu: "પગલું 2: યાત્રીઓની સંખ્યા", mr: "टप्पा 2: भाविकांची संख्या", bn: "ধাপ ২: যাত্রী সংখ্যা" },
-  "Step 3: Comfort & Accommodation Tier": { en: "Step 3: Comfort & Accommodation Tier", hi: "चरण 3: आवास एवं सुविधा श्रेणी", gu: "પગલું 3: રહેઠાણ અને સુવિધા શ્રેણી", mr: "टप्पा 3: निवास व सुविधा श्रेणी", bn: "ধাপ ৩: বাসস্থান ও সুবিধার স্তর" },
-  "Estimated Total Yatra Cost": { en: "Estimated Total Yatra Cost", hi: "अनुमानित कुल यात्रा खर्च", gu: "અંદાજિત કુલ યાત્રા ખર્ચ", mr: "अंदाजे एकूण यात्रा खर्च", bn: "আনুমানিক মোট ভ্রমণ খরচ" },
-  "Per Person Cost:": { en: "Per Person Cost:", hi: "प्रति व्यक्ति लागत:", gu: "પ્રતિ વ્યક્તિ ખર્ચ:", mr: "प्रति व्यक्ती खर्च:", bn: "জনপ্রতি খরচ:" },
-  "Advance Booking Amount:": { en: "Advance Booking Amount:", hi: "अग्रिम बुकिंग राशि:", gu: "એડવાન્સ બુકિંગ રકમ:", mr: "आगाऊ बुकिंग रक्कम:", bn: "অগ্রিম বুকিং পরিমাণ:" },
 
   // Trust Indicators & Guarantees
   "100% Inner Line Permit Guarantee": { en: "100% Inner Line Permit Guarantee", hi: "100% इनर लाइन परमिट गारंटी", gu: "100% ઇનર લાઇન પરમિટ ગેરંટી", mr: "100% इनर लाइन परमिट हमी", bn: "১০০% ইনার লাইন পারমিট নিশ্চয়তা" },

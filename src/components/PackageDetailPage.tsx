@@ -54,6 +54,7 @@ interface PackageDetailPageProps {
 interface PackageData {
   slug: string;
   key: "standard" | "premium";
+  pickup?: string;
   title: string;
   subtitle: string;
   price: number;
@@ -217,24 +218,25 @@ const PACKAGES_DATA: Record<string, PackageData> = {
 
   "adi-kailash-spiritual-expedition-premium": {
     slug: "adi-kailash-spiritual-expedition-premium",
+    pickup: "Delhi/Dehradun/Kathgodam - pickup will be on Ertiga/Urbania as per group size",
     key: "premium",
     title: "Premium Spiritual Expedition",
     subtitle: "The Ultimate VIP Comfort & Extended Kumaon Temple Tour",
-    price: 38000,
-    priceFormatted: "₹38,000",
+    price: 40000,
+    priceFormatted: "₹40,000",
     priceNote: "Per Person · Kathgodam Pickup · All-Inclusive Luxury SUV",
     heroImage: "/images/destinations/adi-kailash5.webp",
-    vehicleType: "Luxury 4x4 SUV (Scorpio / Isuzu D-Max)",
+    vehicleType: "Luxury 4x4 SUV (Scorpio-4 Pax Only ! 5,6 - only if same family else limited to 54 max)",
     vehicleDesc: "Max 4 Yatris per SUV ensuring window seats, plush leather interiors, and veteran Himalayan rally drivers.",
-    stayType: "Premium Hotels + Authentic Wooden Cottages",
+    stayType: "Stay - Luxury Double Sharing ; Thoughout",
     stayDesc: "Deluxe hotel stays in Pithoragarh & handcrafted wooden cottages in Nabi with electric heated blankets & attached Western toilets.",
     foodType: "Extended Sattvik Gourmet & Mountain Snacks",
     circuitType: "Extended Circuit: Core Shrines + Kainchi Dham, Jageshwar Dham & Patal Bhuvaneshwar",
-    groupSize: "Small VIP Batches (Max 8 - 10 Yatris)",
+    groupSize: "Small VIP Batches (Max 5 - 6 Yatris - Only if same family else limited to 4 Pax)",
     medicalSupport: "Priority Medical Oxygen Cylinder, Oximeter & Ex-Army Medical Advisor Escort",
     highlights: [
       "Extended sacred circuit including Neem Karoli Baba Kainchi Dham, 124 Jyotirlinga Jageshwar & Patal Bhuvaneshwar cave temple",
-      "Luxury 4x4 SUV (Scorpio/Isuzu) guaranteed 4 passengers per vehicle",
+      "Luxury 4x4 SUV (Scorpio) guaranteed 4 passengers per vehicle",
       "Private wooden cottages in Nabi with electric heated fleece blankets",
       "Female Trek Leader + Dedicated Photography Assistant for high-altitude shots",
       "Express priority Inner Line Permit (ILP) clearance via GoTrek VIP desk",
@@ -243,7 +245,7 @@ const PACKAGES_DATA: Record<string, PackageData> = {
     inclusions: [
       "5 Nights / 6 Days premium hotel & wooden cottage accommodation",
       "Daily Sattvik Gourmet Breakfast, Dinner & Evening Hot Tea / Local Bhotia Snacks",
-      "Comfortable 4x4 SUV (Mahindra Scorpio / Isuzu) with only 4 Yatris per vehicle",
+      "Comfortable 4x4 SUV (Mahindra Scorpio ) with only 4 Yatris per vehicle",
       "Express Inner Line Permit (ILP) processing & ITBP clearance assistance",
       "Female Trek Leader & Ex-Army Medical Advisor on group standby",
       "Dedicated photography assistant for personal yatra memories",

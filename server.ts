@@ -309,7 +309,7 @@ interface HandlerAccount {
 let handlersStore: HandlerAccount[] = [
   {
     id: "HND-01",
-    name: "GoTrek Travels Admin",
+    name: "Gotrek travels Admin",
     email: "mailgotrek@gmail.com",
     phone: "7248285767",
     password: "admin",
@@ -571,7 +571,7 @@ async function startServer() {
 
   // Health check
   app.get("/api/health", (req, res) => {
-    res.json({ status: "ok", app: "GoTrek Travels - Yatra & CRM" });
+    res.json({ status: "ok", app: "Gotrek travels - Yatra & CRM" });
   });
 
   // Helper to authenticate staff requests for CRM data
@@ -842,7 +842,7 @@ async function startServer() {
         console.warn("Firestore staff OTP write warning:", e);
       }
 
-      const smsText = `Your GoTrek Travels CRM Staff Sign-in OTP code is ${otpCode}. Valid for 10 minutes. Keep credentials confidential.`;
+      const smsText = `Your Gotrek travels CRM Staff Sign-in OTP code is ${otpCode}. Valid for 10 minutes. Keep credentials confidential.`;
       const smsLink = `sms:${targetPhone}?body=${encodeURIComponent(smsText)}`;
       const whatsappLink = `https://wa.me/91${targetPhone}?text=${encodeURIComponent(smsText)}`;
 
@@ -943,10 +943,10 @@ async function startServer() {
         console.warn("Failed to write handler to Firestore:", fsErr);
       }
 
-      const smsText = `Your GoTrek Travels Staff CRM Registration OTP code is ${verificationCode}. Valid for 10 minutes.`;
+      const smsText = `Your Gotrek travels Staff CRM Registration OTP code is ${verificationCode}. Valid for 10 minutes.`;
       const smsLink = `sms:${cleanPhone}?body=${encodeURIComponent(smsText)}`;
       const whatsappText = encodeURIComponent(
-        `Hello GoTrek Travels Admin,\nI have registered as a new staff member for CRM access.\nFull Name: ${newHandler.name}\nRole: ${newHandler.role}\nMobile: ${newHandler.phone}\nEmail: ${newHandler.email}\nStation: ${newHandler.station}\nVerification OTP: ${verificationCode}\nPlease authenticate my staff access.`
+        `Hello Gotrek travels Admin,\nI have registered as a new staff member for CRM access.\nFull Name: ${newHandler.name}\nRole: ${newHandler.role}\nMobile: ${newHandler.phone}\nEmail: ${newHandler.email}\nStation: ${newHandler.station}\nVerification OTP: ${verificationCode}\nPlease authenticate my staff access.`
       );
       const whatsappLink = `https://wa.me/917248285767?text=${whatsappText}`;
 
@@ -1142,7 +1142,7 @@ async function startServer() {
         await setDoc(doc(db, HANDLERS_COLLECTION, handler.id), { verificationCode: newOtp }, { merge: true });
       } catch (e) {}
 
-      const smsText = `Your GoTrek Travels CRM Staff OTP code is ${newOtp}. Valid for 10 minutes.`;
+      const smsText = `Your Gotrek travels CRM Staff OTP code is ${newOtp}. Valid for 10 minutes.`;
       const smsLink = `sms:${targetPhone}?body=${encodeURIComponent(smsText)}`;
       const whatsappLink = `https://wa.me/91${targetPhone}?text=${encodeURIComponent(smsText)}`;
 
@@ -1346,7 +1346,7 @@ async function startServer() {
         console.warn("[FIRESTORE SMS OTP] Write warning:", fsErr);
       }
 
-      const smsText = `Your GoTrek Travels Yatri Registration verification code is ${code}. Valid for 10 minutes. Om Namah Shivaya!`;
+      const smsText = `Your Gotrek Travels Yatri Registration verification code is ${code}. Valid for 10 minutes. Om Namah Shivaya!`;
       const smsLink = `sms:${cleanPhone}?body=${encodeURIComponent(smsText)}`;
       const whatsappLink = `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(smsText)}`;
 
@@ -2026,7 +2026,7 @@ Keep answers structured with bullet points and friendly Shiv-bhakt tone. Max 250
     const digitalReceiptUrl = `${origin}/payment-success?bookingId=${encodeURIComponent(lead.id)}&paymentId=${encodeURIComponent(paymentId)}`;
     
     // 1. Phone Notification Payload (SMS & WhatsApp to Devotee's Number)
-    const phoneMessage = `🕉️ *GoTrek Travels — Yatra Booking & Payment Confirmed*
+    const phoneMessage = `🕉️ *Gotrek travels — Yatra Booking & Payment Confirmed*
 
 Jai Baba Adi Kailash! 🙏
 
@@ -2093,11 +2093,11 @@ Our Dharchula Base Camp Operations Desk (+91-72482-85767) will submit your permi
     }
 
     // 2. Gmail / Email Notification Payload
-    const emailSubject = `Official Yatra Booking & Payment Receipt: ${lead.destination} [${lead.id}] - GoTrek Travels`;
+    const emailSubject = `Official Yatra Booking & Payment Receipt: ${lead.destination} [${lead.id}] - Gotrek travels`;
     const emailBodyHtml = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #E6E2D3; border-radius: 12px; background: #FDFBF7;">
         <div style="text-align: center; border-bottom: 2px solid #5A5A40; padding-bottom: 15px; margin-bottom: 20px;">
-          <h2 style="color: #1E293B; margin: 0;">GoTrek Travels & Expeditions</h2>
+          <h2 style="color: #1E293B; margin: 0;">Gotrek travels & Expeditions</h2>
           <p style="color: #78716C; font-size: 12px; margin: 5px 0 0 0;">Official Vyas Valley & Char Dham Yatra Operators | Pithoragarh, Uttarakhand</p>
           <span style="display: inline-block; background: #10B981; color: white; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: bold; margin-top: 10px;">PAYMENT RECEIVED & VERIFIED</span>
         </div>
@@ -2285,7 +2285,7 @@ Our Dharchula Base Camp Operations Desk (+91-72482-85767) will submit your permi
       const origin = process.env.APP_URL || "https://gotrektravel.com";
       const digitalReceiptUrl = `${origin}/payment-success?bookingId=${encodeURIComponent(bookingId || 'GT-REF')}&paymentId=${encodeURIComponent(paymentId || 'ONLINE-PAY')}`;
       
-      const phoneMessage = `🕉️ *GoTrek Travels — Official Yatra Booking & Payment Confirmed*
+      const phoneMessage = `🕉️ *Gotrek travels — Official Yatra Booking & Payment Confirmed*
 
 Jai Baba Adi Kailash! 🙏
 
@@ -2447,11 +2447,11 @@ Our Dharchula Base Camp Operations team will process your SDM Dharchula Inner Li
         return res.status(404).send(`
           <!DOCTYPE html>
           <html>
-          <head><title>Receipt Not Found - GoTrek Travels</title></head>
+          <head><title>Receipt Not Found - Gotrek travels</title></head>
           <body style="font-family: sans-serif; text-align: center; padding: 40px;">
             <h2>Receipt Not Found</h2>
             <p>No booking record was found matching reference ID: <strong>${receiptId}</strong></p>
-            <a href="/" style="display: inline-block; margin-top: 15px; padding: 10px 20px; background: #b45309; color: white; text-decoration: none; border-radius: 6px;">Return to GoTrek Travels</a>
+            <a href="/" style="display: inline-block; margin-top: 15px; padding: 10px 20px; background: #b45309; color: white; text-decoration: none; border-radius: 6px;">Return to Gotrek travels</a>
           </body>
           </html>
         `);
@@ -2469,7 +2469,7 @@ Our Dharchula Base Camp Operations team will process your SDM Dharchula Inner Li
         <html lang="en">
         <head>
           <meta charset="UTF-8">
-          <title>Payment Receipt - ${matchedLead.id} - GoTrek Travels</title>
+          <title>Payment Receipt - ${matchedLead.id} - Gotrek travels</title>
           <style>
             body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 24px; background: #f8fafc; color: #1e293b; }
             .container { max-width: 700px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 32px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
@@ -2489,7 +2489,7 @@ Our Dharchula Base Camp Operations team will process your SDM Dharchula Inner Li
           <div class="container">
             <div class="header">
               <div style="font-size: 11px; font-weight: bold; color: #b45309;">OM NAMAH SHIVAYA &bull; JAI BABA ADI KAILASH</div>
-              <h2 style="margin: 6px 0 2px;">GoTrek Travels Pithoragarh</h2>
+              <h2 style="margin: 6px 0 2px;">Gotrek travels Pithoragarh</h2>
               <div style="font-size: 12px; color: #64748b;">Government Authorized Himalayan Yatra Operator &bull; UTDB Reg: UK/PITH/YATRA/2024/0981</div>
               <div style="margin-top: 12px;"><span class="badge">&check; PAYMENT VERIFIED &bull; YATRA SEAT RESERVED</span></div>
             </div>
@@ -2578,7 +2578,7 @@ Our Dharchula Base Camp Operations team will process your SDM Dharchula Inner Li
   });
 
   // Google Reviews API Endpoint: Supports live Google Places API (New) when API key is provided,
-  // with fallback to verified GoTrek Travels Google Maps reviews.
+  // with fallback to verified Gotrek travels Google Maps reviews.
   app.get("/api/google-reviews", async (req, res) => {
     res.setHeader("Cache-Control", "public, max-age=3600");
     const apiKey = process.env.GOOGLE_PLACES_API_KEY || process.env.GOOGLE_MAPS_API_KEY || "AIzaSyB0qiFypLqwHsqhNzY2XsqbJctvhHIT-XE";
@@ -2693,7 +2693,7 @@ Our Dharchula Base Camp Operations team will process your SDM Dharchula Inner Li
           author_photo_url: "https://lh3.googleusercontent.com/a/ACg8ocIjGZxg8fR-mwYeCcVwalNNAiQjvwAtFG8tyMQ0dwcnD7LiDg=s128-c0x00000000-cc-rp-mo",
           initial: "RA",
           rating: 5,
-          text: "Had a wonderful and memorable experience with GoTrek Travels during our Adi Kailash & Om Parvat Yatra. The arrangements, food, hotel stays, and transportation were well managed. The drivers are well experienced on mountain terrain. Truly recommended!",
+          text: "Had a wonderful and memorable experience with Gotrek travels during our Adi Kailash & Om Parvat Yatra. The arrangements, food, hotel stays, and transportation were well managed. The drivers are well experienced on mountain terrain. Truly recommended!",
           relativeTime: "Recently",
           relative_time_description: "Recently",
           date: "Verified Google Review",
@@ -2711,7 +2711,6 @@ Our Dharchula Base Camp Operations team will process your SDM Dharchula Inner Li
           author_photo_url: "https://lh3.googleusercontent.com/a-/ALV-UjXsZnisASWmObyEYLqh41X-WeeYPeNv_EDOhiH79TcO3jTqE08L=s128-c0x00000000-cc-rp-mo-ba2",
           initial: "AM",
           rating: 5,
-          text: "Adi Kailas and Om Parvat tour with Gotrek Travels was very satisfying. The base camp at Nabi was very scenic and we were lucky to have a great driver Harish who made sure that the trip becomes memorable one. Adi Kailas and Om Parvat darshan was the highlight of the tour. Gotrek arrangement was very good. Stay they arranged in Pithoragarh as well as Nabi was excellent. The staff was helpful and cooperative. Our point of contact Akshay was always available whenever we called him. Overall very good experience with GoTrek Travels.",
           relativeTime: "3 weeks ago",
           relative_time_description: "3 weeks ago",
           date: "3 weeks ago",
@@ -2897,7 +2896,7 @@ Our Dharchula Base Camp Operations team will process your SDM Dharchula Inner Li
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`GoTrek Travels Yatra Server running on http://0.0.0.0:${PORT}`);
+    console.log(`Gotrek travels Yatra Server running on http://0.0.0.0:${PORT}`);
   });
 }
 

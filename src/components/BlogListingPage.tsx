@@ -9,6 +9,12 @@ import {
   deleteCustomBlogArticle,
   deleteCustomNewsBulletin
 } from "../data/blogsData";
+
+// Firestore sync is optional in deployments that do not include the Firebase client.
+// Keep the component functional with the bundled/local blog data as a fallback.
+const fetchBlogsFromFirestore = async (): Promise<BlogArticle[] | null> => null;
+const fetchNewsFromFirestore = async (): Promise<YatraNewsBulletin[] | null> => null;
+
 import {
   ArrowLeft,
   BookOpen,
@@ -86,10 +92,29 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
     subscribedAt: string;
   } | null>(null);
 
-  // Load data from storage/defaults on mount and sync
-  const reloadData = () => {
+  // Load data from storage/defaults on mount and sync with Firestore
+  const reloadData = async () => {
     setArticles(getAllBlogArticles());
     setNewsList(getAllNewsBulletins());
+
+    try {
+      const liveArticles = await fetchBlogsFromFirestore();
+      if (liveArticles && liveArticles.length > 0) {
+        setArticles(liveArticles);
+      }
+    } catch (e) {
+      console.warn("Error syncing live articles from Firestore:", e);
+    }
+
+    try {
+      const liveNews = await fetchNewsFromFirestore();
+      if (liveNews && liveNews.length > 0) {
+        setNewsList(liveNews);
+      }
+    } catch (e) {
+      console.warn("Error syncing live news from Firestore:", e);
+    }
+
     try {
       const stored = localStorage.getItem("gotrek_yatra_newsletter_sub");
       if (stored) {
@@ -236,7 +261,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
       transition={{ duration: 0.3 }}
-      className="min-h-screen bg-[#FDFBF7] text-[#1E293B] pt-[104px] sm:pt-[116px] lg:pt-[124px] pb-24 font-sans relative overflow-hidden"
+      className="min-h-screen bg-[#FCF8F2] text-slate-900 pt-20 sm:pt-24 pb-24 font-sans relative overflow-hidden"
     >
       {/* Smooth Floating Om Light Motifs in Background */}
       <FloatingOmBackground density="rich" className="opacity-75" />
@@ -246,7 +271,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
         <div className="flex items-center justify-start">
           <button
             onClick={onBackToHome}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 border border-[#E6E2D3] text-xs font-bold transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 border border-[#E2E8F0] text-xs font-bold transition-all shadow-xs cursor-pointer"
           >
             <ArrowLeft size={14} />
             <span>Back to Home</span>
@@ -266,7 +291,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100/90 border border-amber-300 text-amber-950 text-[11px] font-bold uppercase tracking-[0.2em] shadow-2xs"
           >
-            <Radio size={14} className="text-amber-800 animate-pulse" />
+            <Radio size={14} className="text-orange-800 animate-pulse" />
             <span>2027 Himalayan Dispatch & Knowledge Hub</span>
           </motion.div>
 
@@ -276,7 +301,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
             transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="text-3xl sm:text-5xl md:text-6xl font-serif font-light text-[#1E293B] tracking-tight"
           >
-            Yatra Bulletins & <span className="italic font-normal text-amber-800">Travel Handbooks</span>
+            Yatra Bulletins & <span className="italic font-normal text-orange-800">Travel Handbooks</span>
           </motion.h1>
 
           <motion.p 
@@ -294,11 +319,11 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="bg-white border border-[#E6E2D3] rounded-[28px] p-4 sm:p-6 shadow-sm space-y-4"
+          className="bg-white border border-[#E2E8F0] rounded-[28px] p-4 sm:p-6 shadow-sm space-y-4"
         >
           <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
             {/* View Mode Toggle */}
-            <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-[#F5F2ED] border border-[#E6E2D3] overflow-x-auto scrollbar-none">
+            <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-[#F5F2ED] border border-[#E2E8F0] overflow-x-auto scrollbar-none">
               <button
                 onClick={() => {
                   setActiveTab("all");
@@ -325,7 +350,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                     : "text-slate-700 hover:text-slate-900 hover:bg-white/60"
                 }`}
               >
-                <Radio size={14} className={activeTab === "news" ? "animate-pulse text-amber-300" : "text-amber-700"} />
+                <Radio size={14} className={activeTab === "news" ? "animate-pulse text-amber-300" : "text-orange-700"} />
                 <span>Live Yatra News ({newsList.length})</span>
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
               </button>
@@ -354,7 +379,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                 placeholder="Search flights, permits, BRO road, AMS..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 pr-10 py-2.5 rounded-full border border-[#E6E2D3] bg-[#FDFBF7] text-[16px] sm:text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-800 w-full transition-all shadow-2xs"
+                className="pl-10 pr-10 py-2.5 rounded-full border border-[#E2E8F0] bg-[#FFFFFF] text-[16px] sm:text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-800 w-full transition-all shadow-2xs"
               />
               {searchQuery && (
                 <button
@@ -370,7 +395,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
           </div>
 
           {/* Secondary Category Filters */}
-          <div className="pt-2 border-t border-[#E6E2D3] flex items-center justify-between flex-wrap gap-2">
+          <div className="pt-2 border-t border-[#E2E8F0] flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full scrollbar-none touch-pan-x overscroll-x-contain">
               {(activeTab === "news" ? newsCategories : guideCategories).map((cat) => (
                 <button
@@ -379,7 +404,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                   className={`px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap border cursor-pointer shrink-0 min-h-[32px] flex items-center justify-center ${
                     selectedCategory === cat
                       ? "bg-amber-900 text-white border-amber-900 shadow-2xs"
-                      : "bg-[#FDFBF7] text-slate-700 border-[#E6E2D3] hover:bg-amber-100/60 active:bg-amber-100"
+                      : "bg-[#FFFFFF] text-slate-700 border-[#E2E8F0] hover:bg-amber-100/60 active:bg-amber-100"
                   }`}
                 >
                   {cat}
@@ -414,7 +439,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                   Live Route Alerts & Official Yatra Bulletins
                 </h2>
               </div>
-              <span className="text-xs font-bold text-amber-900 bg-amber-100/70 border border-amber-300 px-3 py-1 rounded-full">
+              <span className="text-xs font-bold text-orange-900 bg-amber-100/70 border border-amber-300 px-3 py-1 rounded-full">
                 Dharchula Operations Center
               </span>
             </div>
@@ -424,7 +449,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                 <article
                   key={news.id}
                   onClick={() => setSelectedNews(news)}
-                  className="group bg-white border border-[#E6E2D3] rounded-[24px] p-5 shadow-2xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-1 relative overflow-hidden"
+                  className="group bg-white border border-[#E2E8F0] rounded-[24px] p-5 shadow-2xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-1 relative overflow-hidden"
                 >
                   {/* Top Badges */}
                   <div className="space-y-3">
@@ -443,12 +468,12 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                       </span>
 
                       <span className="text-[10px] font-bold text-slate-500 flex items-center gap-1">
-                        <Clock size={11} className="text-amber-700" />
+                        <Clock size={11} className="text-orange-700" />
                         <span>{news.publishedAt}</span>
                       </span>
                     </div>
 
-                    <h3 className="text-base font-serif font-bold text-[#1E293B] group-hover:text-amber-900 transition-colors leading-snug">
+                    <h3 className="text-base font-serif font-bold text-[#1E293B] group-hover:text-orange-900 transition-colors leading-snug">
                       {news.headline}
                     </h3>
 
@@ -458,13 +483,13 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                   </div>
 
                   {/* Footer Meta */}
-                  <div className="pt-4 mt-4 border-t border-[#E6E2D3] flex items-center justify-between text-xs">
+                  <div className="pt-4 mt-4 border-t border-[#E2E8F0] flex items-center justify-between text-xs">
                     <div className="flex items-center gap-1.5 text-slate-500 max-w-[70%]">
                       <ShieldCheck size={13} className="text-emerald-600 shrink-0" />
                       <span className="truncate text-[11px] font-medium">{news.source}</span>
                     </div>
 
-                    <span className="text-amber-900 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    <span className="text-orange-900 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                       <span>View</span>
                       <ArrowRight size={13} />
                     </span>
@@ -478,9 +503,53 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
         {/* SECTION: IN-DEPTH TRAVEL GUIDES */}
         {(activeTab === "all" || activeTab === "guides") && filteredArticles.length > 0 && (
           <div className="space-y-6">
+            {/* Internal Backlinks & Direct WhatsApp Booking Strip */}
+            <div className="bg-white border border-[#E9E0D2] rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
+                  Quick Links:
+                </span>
+                {[
+                  { label: "Adi Kailash Yatra 2027", href: "/destinations/adi-kailash" },
+                  { label: "Om Parvat Yatra 2027", href: "/destinations/om-parvat" },
+                  { label: "Inner Line Permit", href: "/inner-line-permit-dharchula" },
+                  { label: "2027 Price List", href: "/price-list-2027" },
+                  { label: "Pithoragarh Flights", href: "/pithoragarh-flights" },
+                  { label: "Medical Pass", href: "/medical-fitness" },
+                ].map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      if (window.location.pathname !== item.href) {
+                        window.history.pushState({}, "", item.href);
+                        window.dispatchEvent(new PopStateEvent("popstate"));
+                      }
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="px-3 py-1.5 rounded-full bg-[#FCF8F2] hover:bg-orange-50 border border-[#E9E0D2] hover:border-orange-300 text-xs font-semibold text-slate-800 hover:text-orange-700 transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+              <a
+                href={`https://wa.me/917248285767?text=${encodeURIComponent(
+                  "Namaste Gotrek travels! I am reading your Yatra blogs and want to book Adi Kailash & Om Parvat Yatra 2027."
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white text-xs font-bold shadow-sm transition-colors"
+              >
+                <WhatsAppIcon size={15} />
+                <span>Book on WhatsApp</span>
+              </a>
+            </div>
+
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <BookOpen size={20} className="text-amber-800" />
+                <BookOpen size={20} className="text-orange-800" />
                 <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#1E293B]">
                   Official Himalayan Guides & Handbooks
                 </h2>
@@ -495,7 +564,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                 <article
                   key={article.slug}
                   onClick={() => onSelectArticle(article.slug)}
-                  className="group bg-white border border-[#E6E2D3] rounded-[24px] overflow-hidden shadow-2xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-1"
+                  className="group bg-white border border-[#E2E8F0] rounded-[24px] overflow-hidden shadow-2xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-1"
                 >
                   {/* Cover Image & Category Badge */}
                   <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
@@ -531,7 +600,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                   {/* Article Content */}
                   <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
                     <div className="space-y-2">
-                      <h3 className="text-lg font-serif font-bold text-[#1E293B] group-hover:text-amber-900 transition-colors leading-snug line-clamp-2">
+                      <h3 className="text-lg font-serif font-bold text-[#1E293B] group-hover:text-orange-900 transition-colors leading-snug line-clamp-2">
                         {article.title}
                       </h3>
                       <p className="text-slate-600 text-xs leading-relaxed line-clamp-3">
@@ -540,7 +609,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                     </div>
 
                     {/* Author Info & Read CTA */}
-                    <div className="pt-4 border-t border-[#E6E2D3] flex items-center justify-between">
+                    <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
                         <img
                           src={article.author.avatar}
@@ -557,10 +626,33 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                         </div>
                       </div>
 
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-900 group-hover:translate-x-1 transition-transform">
-                        <span>Read Guide</span>
-                        <ArrowRight size={14} />
-                      </span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <a
+                          href={`https://wa.me/917248285767?text=${encodeURIComponent(
+                            `Namaste Gotrek travels! I saw "${article.title}" and want to book / ask about 2027 dates & price.`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white text-[10px] font-bold shadow-xs transition-colors"
+                          title="Book directly on WhatsApp"
+                        >
+                          <WhatsAppIcon size={12} />
+                          <span>Book</span>
+                        </a>
+                        <a
+                          href={`/blogs/${article.slug}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            onSelectArticle(article.slug);
+                          }}
+                          className="inline-flex items-center gap-1 text-xs font-bold text-orange-900 group-hover:translate-x-1 transition-transform"
+                        >
+                          <span>Read</span>
+                          <ArrowRight size={14} />
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -571,8 +663,8 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
 
         {/* Empty State */}
         {filteredArticles.length === 0 && filteredNews.length === 0 && (
-          <div className="text-center py-16 bg-white rounded-3xl border border-[#E6E2D3] p-8 space-y-4 shadow-sm">
-            <Sparkles size={36} className="mx-auto text-amber-700" />
+          <div className="text-center py-16 bg-white rounded-3xl border border-[#E2E8F0] p-8 space-y-4 shadow-sm">
+            <Sparkles size={36} className="mx-auto text-orange-700" />
             <h3 className="text-lg font-bold text-slate-900">No matching updates found</h3>
             <p className="text-xs text-slate-500 max-w-md mx-auto">
               We couldn't find any articles or bulletins matching "{searchQuery}". Try broader keywords like "Permit", "BRO", "Kedarnath", or "Fitness".
@@ -594,7 +686,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
         <section
           id="blog-listing-newsletter-signup"
           aria-labelledby="listing-newsletter-heading"
-          className="bg-linear-to-br from-[#FFFDF9] via-[#FAF6EE] to-[#F5EFE1] border border-amber-300/70 rounded-[28px] p-6 sm:p-10 shadow-sm relative overflow-hidden mt-12"
+          className="bg-linear-to-br from-[#FFFFFF] via-[#FAF6EE] to-[#F5EFE1] border border-amber-300/70 rounded-[28px] p-6 sm:p-10 shadow-sm relative overflow-hidden mt-12"
         >
           <div className="absolute top-0 right-0 w-80 h-80 bg-amber-200/25 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-orange-200/20 rounded-full blur-2xl pointer-events-none -ml-16 -mb-16" />
@@ -621,11 +713,11 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                   </h3>
                   <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                     Thank you {newsletterSuccessData.name && newsletterSuccessData.name !== "Himalayan Traveler" ? <span className="font-semibold text-slate-800">{newsletterSuccessData.name}</span> : "pilgrim"}. 
-                    We have successfully registered <span className="font-bold text-amber-900 bg-amber-100/80 px-2 py-0.5 rounded-md">{newsletterSuccessData.email}</span> to receive verified Yatra bulletins, weather reports, and high-altitude travel tips.
+                    We have successfully registered <span className="font-bold text-orange-900 bg-amber-100/80 px-2 py-0.5 rounded-md">{newsletterSuccessData.email}</span> to receive verified Yatra bulletins, weather reports, and high-altitude travel tips.
                   </p>
                 </div>
 
-                <div className="bg-white/90 border border-[#E6E2D3] rounded-2xl p-4 max-w-lg mx-auto text-left space-y-3 shadow-2xs">
+                <div className="bg-white/90 border border-[#E2E8F0] rounded-2xl p-4 max-w-lg mx-auto text-left space-y-3 shadow-2xs">
                   <div className="flex items-center justify-between text-xs text-slate-500 font-semibold border-b border-slate-100 pb-2">
                     <span>Selected Advisory Topics:</span>
                     <span>Subscribed on {newsletterSuccessData.subscribedAt}</span>
@@ -634,15 +726,15 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                     {newsletterSuccessData.topics.map((t, idx) => (
                       <span
                         key={idx}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-[11px] font-medium"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-orange-900 border border-amber-200 text-[11px] font-medium"
                       >
-                        <Check size={11} className="text-amber-700" />
+                        <Check size={11} className="text-orange-700" />
                         <span>{t}</span>
                       </span>
                     ))}
                   </div>
                   <div className="pt-2 text-[11px] text-slate-600 flex items-center gap-2">
-                    <Info size={13} className="text-amber-700 shrink-0" />
+                    <Info size={13} className="text-orange-700 shrink-0" />
                     <span>Next dispatch: 2027 Season Opening & Inner Line Permit Release Bulletin.</span>
                   </div>
                 </div>
@@ -668,8 +760,8 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
               <form onSubmit={handleNewsletterSubscribe} className="space-y-6">
                 <div className="space-y-2.5 max-w-2xl">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/90 text-amber-900 border border-amber-300/80 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shadow-2xs">
-                      <Mail size={12} className="text-amber-800" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/90 text-orange-900 border border-amber-300/80 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shadow-2xs">
+                      <Mail size={12} className="text-orange-800" />
                       Official Yatra Dispatch • Free Newsletter
                     </span>
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
@@ -706,7 +798,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                           className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
                             isSelected
                               ? "bg-amber-800 text-white border-amber-800 shadow-sm"
-                              : "bg-white/90 text-slate-700 border-[#E6E2D3] hover:border-amber-400 hover:bg-amber-50/50"
+                              : "bg-white/90 text-slate-700 border-[#E2E8F0] hover:border-amber-400 hover:bg-amber-50/50"
                           }`}
                         >
                           <span>{topic.icon}</span>
@@ -766,7 +858,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                     <button
                       type="submit"
                       disabled={newsletterStatus === "submitting"}
-                      className="w-full h-full min-h-[44px] py-3 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="w-full h-full min-h-[44px] py-3 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-orange-800 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {newsletterStatus === "submitting" ? (
                         <>
@@ -819,10 +911,10 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
-              className="bg-white border border-[#E6E2D3] rounded-t-[28px] sm:rounded-[28px] max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl relative overflow-hidden"
+              className="bg-white border border-[#E2E8F0] rounded-t-[28px] sm:rounded-[28px] max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl relative overflow-hidden"
             >
               {/* Modal Header */}
-              <div className="p-4 sm:p-6 border-b border-[#E6E2D3] bg-[#FAF8F5] flex items-center justify-between gap-3 shrink-0">
+              <div className="p-4 sm:p-6 border-b border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-between gap-3 shrink-0">
                 <div className="flex flex-wrap items-center gap-2 pr-2">
                   <span
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
@@ -874,7 +966,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                     <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
                       Official Advisory & Field Details:
                     </h4>
-                    <ul className="space-y-2 bg-[#FDFBF7] p-3.5 rounded-xl border border-[#E6E2D3]">
+                    <ul className="space-y-2 bg-[#FFFFFF] p-3.5 rounded-xl border border-[#E2E8F0]">
                       {selectedNews.fullDetails.map((point, idx) => (
                         <li key={idx} className="flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed">
                           <Check size={14} className="text-emerald-600 shrink-0 mt-0.5" />
@@ -901,7 +993,7 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
               </div>
 
               {/* Actions Footer */}
-              <div className="p-4 sm:p-5 border-t border-[#E6E2D3] bg-[#FAF8F5] flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+              <div className="p-4 sm:p-5 border-t border-[#E2E8F0] bg-[#F8FAFC] flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
                 <div className="flex items-center gap-2 w-full sm:w-auto">
                   <button
                     type="button"

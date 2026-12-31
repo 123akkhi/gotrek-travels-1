@@ -76,7 +76,7 @@ const VERIFIED_CREDENTIALS = [
   },
   {
     title: 'GST Registered',
-    detail: 'Trade name Gotrek Travels (Regular) · 21-01-2026',
+    detail: 'Trade name Gotrek travels (Regular) · 21-01-2026',
     code: 'GSTIN 05CEQPB8319P1ZX'
   },
   {
@@ -181,7 +181,7 @@ const POLICIES: { id: number; title: string; points: string[] }[] = [
       '20–30 days before departure: 50% refund.',
       '7–20 days before departure: 25% refund.',
       'Less than 7 days before departure: no refund. No refunds for no-shows or voluntary withdrawal after the trip begins.',
-      'Cancellation by Gotrek Travels: If we cancel due to low bookings, safety or operational reasons, you receive a full refund of payments made to us. We are not responsible for personal expenses such as train or flight tickets to Lucknow.'
+      'Cancellation by Gotrek travels: If we cancel due to low bookings, safety or operational reasons, you receive a full refund of payments made to us. We are not responsible for personal expenses such as train or flight tickets to Lucknow.'
     ]
   },
   {
@@ -254,7 +254,7 @@ const POLICIES: { id: number; title: string; points: string[] }[] = [
     id: 11,
     title: '11. Amendments',
     points: [
-      'Gotrek Travels reserves the right to amend these terms at any time. Updated terms will be posted on our website.'
+      'Gotrek travels reserves the right to amend these terms at any time. Updated terms will be posted on our website.'
     ]
   }
 ];

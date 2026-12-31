@@ -21,35 +21,6 @@ export interface AccommodationStay {
 
 export const ADI_KAILASH_HOTELS: AccommodationStay[] = [
   {
-    id: "gunji-alpine-cottage",
-    name: "Gunji Alpine Deluxe Wooden Cottages",
-    hindiName: "गुंजी अल्पाइन डीलक्स वुडन कॉटेज",
-    tier: "premium",
-    tierBadge: "Premium Deluxe Stay",
-    location: "Gunji Valley",
-    altitude: "10,500 FT",
-    image: "/hotels/Homestay/wooden-homestay-1.webp",
-    rating: 4.9,
-    reviewsCount: 148,
-    packageInclusion: "Included in Premium 4x4 Package",
-    roomType: "Insulated Pine-Wood Private Cottage",
-    sharingType: "Double Sharing (Twin / King)",
-    amenities: [
-      "Electric Bed Warmers",
-      "Attached Western Washroom",
-      "24/7 Geyser Hot Water",
-      "Oxygen Cylinder on Site",
-      "24/7 Generator Power Backup",
-      "Pure Sattvik Buffet Dining"
-    ],
-    keyHighlights: [
-      "Heavy thermal insulation against sub-zero mountain night cold",
-      "Private ensuite western bathroom with hot water",
-      "Dedicated pulse-oximeter and high-altitude emergency oxygen station"
-    ],
-    description: "Handcrafted alpine pine-wood cottages nestled in the heart of Gunji valley, engineered with insulated double-walls, electric blankets, and attached western toilets for peak pilgrim comfort."
-  },
-  {
     id: "Gunji Dharchula",
     name: "Athithi Homestay",
     hindiName: "धारचूला रिवरसाइड ग्रैंड रिसॉर्ट",

@@ -277,7 +277,7 @@ export const HandlerAuthModal: React.FC<HandlerAuthModalProps> = ({
             <GoTrekLogo size="md" />
             <div>
               <div className="text-[10px] font-bold uppercase tracking-widest text-amber-300">
-                GoTrek Travels Operations Portal
+                Gotrek travels Operations Portal
               </div>
               <h3 className="text-lg sm:text-xl font-serif font-bold text-white">
                 Staff Authorization & Sign In

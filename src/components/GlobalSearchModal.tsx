@@ -341,15 +341,15 @@ const MASTER_SEARCH_INDEX: SearchResultItem[] = [
   },
   {
     id: 'pkg-premium',
-    title: 'Premium Spiritual Expedition (VIP Isuzu 4x4)',
+    title: 'Premium Spiritual Expedition (VIP Scorpio 4x4)',
     subtitle: '7D/6N luxury expedition with private wooden cottages, oxygen backup & senior guide',
     category: 'Yatra Package',
     type: 'package',
     slug: 'adi-kailash-spiritual-expedition-premium',
-    price: '₹45,000 / person',
+    price: '₹40,000 / person',
     duration: '7 Days / 6 Nights',
     badge: 'VIP Luxury',
-    keywords: ['premium package', 'vip expedition', 'isuzu 4x4', 'private cottage', 'oxygen cylinder', 'medical backup', 'luxury stay', 'kainchi stopover']
+    keywords: ['premium package', 'vip expedition', 'Scorpio 4x4', 'private cottage', 'oxygen cylinder', 'medical backup', 'luxury stay', 'kainchi stopover']
   },
   {
     id: 'pkg-helicopter',
@@ -545,7 +545,7 @@ const MASTER_SEARCH_INDEX: SearchResultItem[] = [
   // 5. Company & Trust Pages
   {
     id: 'page-about',
-    title: 'About GoTrek Travels (Native Kumaoni Operators)',
+    title: 'About Gotrek travels (Native Kumaoni Operators)',
     subtitle: 'Uttarakhand Tourism Registered (#UTTR/PITHORAGARH/04-2026/450066) • MSME Regd',
     category: 'Company & Trust',
     type: 'page',

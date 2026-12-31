@@ -31,8 +31,8 @@ export const SEO_PAGES: SeoPageData[] = [
   {
     slug: "adi-kailash-yatra-2027",
     title: "Adi Kailash Yatra 2027 Complete Guide",
-    metaTitle: "Adi Kailash Yatra 2027 Package | Jolingkong & Parvati Sarovar | GoTrek Travels",
-    metaDescription: "Official GoTrek Travels guide for Adi Kailash Yatra 2027. Includes 4x4 Bolero, Inner Line Permit (SDM Dharchula), Jolingkong stay, Parvati Sarovar trek & oxygen support.",
+    metaTitle: "Adi Kailash Yatra 2027 Package | Jolingkong & Parvati Sarovar | Gotrek travels",
+    metaDescription: "Official Gotrek travels guide for Adi Kailash Yatra 2027. Includes 4x4 Bolero, Inner Line Permit (SDM Dharchula), Jolingkong stay, Parvati Sarovar trek & oxygen support.",
     keywords: ["Adi Kailash Yatra 2027", "Chota Kailash Package", "Jolingkong Altitude", "Parvati Sarovar Lake", "Dharchula to Adi Kailash distance"],
     category: "Yatra Guide",
     heroBadge: "Official 2027 Pilgrimage Dossier",
@@ -49,7 +49,7 @@ export const SEO_PAGES: SeoPageData[] = [
     overview: [
       "Adi Kailash (19,587 ft mountain peak, with pilgrimage reaching Jolingkong at 14,500 ft) is revered as one of the five sacred Kailash abodes of Lord Shiva located within Indian territory.",
       "With the opening of the motorable road via Gunji and Nabi, pilgrims can now travel up to Jolingkong in 4x4 Bolero campers, reducing trekking to just 1.5 km to Parvati Sarovar and Gauri Kund.",
-      "GoTrek Travels Dharchula provides end-to-end ground management, filing SDM Inner Line Permits, arranging doctor-certified oxygen cylinders, and accommodating yatris in traditional Rung community homestays."
+      "Gotrek travels Dharchula provides end-to-end ground management, filing SDM Inner Line Permits, arranging doctor-certified oxygen cylinders, and accommodating yatris in traditional Rung community homestays."
     ],
     tableData: {
       title: "Adi Kailash Yatra 2027 Standard Itinerary Breakdown",
@@ -84,7 +84,7 @@ export const SEO_PAGES: SeoPageData[] = [
     slug: "om-parvat-yatra-guide",
     title: "Om Parvat Expedition & Nabhi Dhang Guide",
     metaTitle: "Om Parvat Yatra 2027 Package | Nabhi Dhang Viewpoint | GoTrek",
-    metaDescription: "Discover the miraculous natural 'OM' snow formation on Om Parvat. Route details, Nabhi Dhang viewpoint, ITBP permit rules & 2027 booking with GoTrek Travels.",
+    metaDescription: "Discover the miraculous natural 'OM' snow formation on Om Parvat. Route details, Nabhi Dhang viewpoint, ITBP permit rules & 2027 booking with Gotrek travels.",
     keywords: ["Om Parvat Yatra", "Nabhi Dhang Om Parvat", "Miracle Snow OM Peak", "Vyas Valley Pilgrimage", "Kalapani Om Parvat"],
     category: "Yatra Guide",
     heroBadge: "Sacred Snow Miracle",
@@ -101,7 +101,7 @@ export const SEO_PAGES: SeoPageData[] = [
     overview: [
       "Om Parvat is world-famous for the continuous natural accumulation of snow in the shape of the sacred Hindu syllable 'ॐ' (OM).",
       "Located in the sacred upper reaches of Vyas Valley in Pithoragarh, pilgrims view this majestic peak from Nabhi Dhang viewpoint (14,000 ft), accessible directly by 4x4 vehicles.",
-      "GoTrek Travels ensures early morning transfers to Nabhi Dhang when mountain skies are crystal clear for perfect photography and prayer."
+      "Gotrek travels ensures early morning transfers to Nabhi Dhang when mountain skies are crystal clear for perfect photography and prayer."
     ],
     highlights: [
       "Early morning crystal clear viewing of the snow 'ॐ' symbol.",
@@ -134,7 +134,7 @@ export const SEO_PAGES: SeoPageData[] = [
     ],
     overview: [
       "Because Vyas Valley and Darma Valley fall under sensitive international border zones of Tibet (China), every Indian citizen must possess an Inner Line Permit (ILP).",
-      "GoTrek Travels operates a dedicated administrative desk right next to the SDM Office in Dharchula to process pilgrim permits smoothly before batch arrivals.",
+      "Gotrek travels operates a dedicated administrative desk right next to the SDM Office in Dharchula to process pilgrim permits smoothly before batch arrivals.",
       "With GoTrek's advance filing system, yatris do not lose precious vacation time standing in government queues."
     ],
     stepByStepGuide: [
@@ -184,7 +184,7 @@ export const SEO_PAGES: SeoPageData[] = [
     slug: "char-dham-yatra-2027",
     title: "Char Dham Yatra 2027 Grand Uttarakhand Circuit",
     metaTitle: "Char Dham Yatra 2027 Package | Yamunotri Gangotri Kedarnath Badrinath",
-    metaDescription: "Complete Uttarakhand Char Dham Yatra 2027 with GoTrek Travels. VIP Darshan, Helicopter options, Hotel stays & option to add Adi Kailash.",
+    metaDescription: "Complete Uttarakhand Char Dham Yatra 2027 with Gotrek travels. VIP Darshan, Helicopter options, Hotel stays & option to add Adi Kailash.",
     keywords: ["Char Dham Yatra 2027", "Kedarnath Badrinath Package", "Yamunotri Gangotri Tour", "Uttarakhand Pilgrimage", "Char Dham Registration"],
     category: "Yatra Guide",
     heroBadge: "Sacred Quad Pilgrimage",
@@ -200,7 +200,7 @@ export const SEO_PAGES: SeoPageData[] = [
     ],
     overview: [
       "The Char Dham circuit in Uttarakhand is India's most revered holy pilgrimage, attracting millions of devotees every year.",
-      "GoTrek Travels provides seamless group departures, VIP temple pass coordination, helipad transfers for Kedarnath, and sanitized hotel stays.",
+      "Gotrek travels provides seamless group departures, VIP temple pass coordination, helipad transfers for Kedarnath, and sanitized hotel stays.",
       "Devotees can also opt for the extended 'Char Dham + Adi Kailash Maha Circuit' covering both Garhwal and Kumaon holy sites."
     ],
     highlights: [
@@ -214,10 +214,10 @@ export const SEO_PAGES: SeoPageData[] = [
   },
   {
     slug: "b2b-travel-agent-partner-desk",
-    title: "B2B Travel Agent & Partner Portal - GoTrek Travels",
+    title: "B2B Travel Agent & Partner Portal - Gotrek travels",
     metaTitle: "B2B Travel Partner Portal | Adi Kailash & Om Parvat Wholesale Rates | GoTrek",
-    metaDescription: "Partner with GoTrek Travels Dharchula — Official B2B Ground Operator for Adi Kailash, Om Parvat & Char Dham. Special agent tariffs, white-label service & instant permit support.",
-    keywords: ["B2B Travel Agent Adi Kailash", "GoTrek Travels B2B", "Wholesale Rates Dharchula", "Ground Operator Adi Kailash", "DMC Uttarakhand B2B"],
+    metaDescription: "Partner with Gotrek travels Dharchula — Official B2B Ground Operator for Adi Kailash, Om Parvat & Char Dham. Special agent tariffs, white-label service & instant permit support.",
+    keywords: ["B2B Travel Agent Adi Kailash", "Gotrek travels B2B", "Wholesale Rates Dharchula", "Ground Operator Adi Kailash", "DMC Uttarakhand B2B"],
     category: "B2B Partner",
     heroBadge: "Official Agency & DMC Desk",
     h1: "B2B Travel Partner Portal: Wholesale Rates for Adi Kailash & Kumaon Yatra",
@@ -231,7 +231,7 @@ export const SEO_PAGES: SeoPageData[] = [
       { label: "Support Officer", value: "Captain Devendra (B2B Desk Manager Dharchula)" }
     ],
     overview: [
-      "GoTrek Travels Pithoragarh (UK Tourism License #UTTR/PITHORAGARH/04-2026/450066, MSME #UDYAM-UK-09-0011014) is the primary ground operator and DMC based directly in Dharchula and Pithoragarh.",
+      "Gotrek travels Pithoragarh (UK Tourism License #UTTR/PITHORAGARH/04-2026/450066, MSME #UDYAM-UK-09-0011014) is the primary ground operator and DMC based directly in Dharchula and Pithoragarh.",
       "We handle ground execution for over 80+ travel agencies across Delhi, Mumbai, Gujarat, West Bengal, and South India who sell Adi Kailash and Om Parvat tours.",
       "Partnering with GoTrek gives your agency direct access to guaranteed 4x4 Bolero fleets, reserved Rung homestay beds in Nabi/Gunji, and priority SDM permit processing."
     ],
@@ -378,7 +378,7 @@ export const SEO_PAGES: SeoPageData[] = [
   {
     slug: "vyas-valley-history-mythology",
     title: "Vyas Valley History, Mythology & Ved Vyas Cave",
-    metaTitle: "Vyas Valley Mythology | Ved Vyas Cave & Pandava Trail | GoTrek Travels",
+    metaTitle: "Vyas Valley Mythology | Ved Vyas Cave & Pandava Trail | Gotrek travels",
     metaDescription: "Discover the ancient history of Vyas Valley, Maharsi Ved Vyas cave, Pandava footprints at Kuti village and spiritual legends of Chota Kailash.",
     keywords: ["Vyas Valley History", "Ved Vyas Cave Kalapani", "Pandava Trail Kuti Village", "Chota Kailash Legends", "Kumaon Mythology"],
     category: "Yatra Guide",
@@ -457,9 +457,9 @@ export const SEO_PAGES: SeoPageData[] = [
   {
     slug: "gotrek-team-dharchula-contacts",
     title: "GoTrek Dharchula Ground Team & Direct Contacts",
-    metaTitle: "GoTrek Travels Dharchula Office Contacts & Ground Officers",
+    metaTitle: "Gotrek travels Dharchula Office Contacts & Ground Officers",
     metaDescription: "Contact official GoTrek ground officers in Dharchula & Pithoragarh. Direct phone numbers, permit desk location, B2B agent desk & emergency helpline.",
-    keywords: ["GoTrek Travels Dharchula Phone Number", "GoTrek Office Address Pithoragarh", "Permit Officer Dharchula", "B2B Travel Agent Desk GoTrek"],
+    keywords: ["Gotrek travels Dharchula Phone Number", "GoTrek Office Address Pithoragarh", "Permit Officer Dharchula", "B2B Travel Agent Desk GoTrek"],
     category: "B2B Partner",
     heroBadge: "Ground Operations HQ",
     h1: "GoTrek Dharchula Ground Team: Direct Office Contacts & Duty Officers",
@@ -472,12 +472,12 @@ export const SEO_PAGES: SeoPageData[] = [
       { label: "Permits & Support Email", value: "mailgotrek@gmail.com" }
     ],
     overview: [
-      "Unlike online booking portals operating from metro cities, GoTrek Travels is born and rooted directly in Dharchula and Pithoragarh.",
+      "Unlike online booking portals operating from metro cities, Gotrek travels is born and rooted directly in Dharchula and Pithoragarh.",
       "Our team consists of native Rung community members, retired ITBP mountain guides, and experienced 4x4 hill drivers.",
       "Having our headquarters 2 minutes away from the SDM Permit Office ensures instant resolution of any administrative or travel requirements."
     ],
     faqs: [
-      { q: "Is GoTrek registered with Uttarakhand Tourism Board?", a: "Yes, GoTrek Travels is officially licensed and registered under Uttarakhand Tourism License #UTTR/PITHORAGARH/04-2026/450066, MSME UDYAM-UK-09-0011014, and Nidhi Portal #EUK000366." }
+      { q: "Is GoTrek registered with Uttarakhand Tourism Board?", a: "Yes, Gotrek travels is officially licensed and registered under Uttarakhand Tourism License #UTTR/PITHORAGARH/04-2026/450066, MSME UDYAM-UK-09-0011014, and Nidhi Portal #EUK000366." }
     ]
   },
   {
@@ -510,8 +510,8 @@ export const SEO_PAGES: SeoPageData[] = [
   {
     slug: "kmvn-vs-gotrek-private-packages",
     title: "KMVN Govt Tour vs GoTrek Private Packages Comparison",
-    metaTitle: "KMVN vs GoTrek Travels | Adi Kailash Tour Comparison 2027",
-    metaDescription: "Compare Kumaon Mandal Vikas Nigam (KMVN) government batches with GoTrek Travels private packages. Vehicle comfort, homestay quality & price.",
+    metaTitle: "KMVN vs Gotrek travels | Adi Kailash Tour Comparison 2027",
+    metaDescription: "Compare Kumaon Mandal Vikas Nigam (KMVN) government batches with Gotrek travels private packages. Vehicle comfort, homestay quality & price.",
     keywords: ["KMVN vs GoTrek", "KMVN Adi Kailash booking", "Private tour operator Dharchula", "Best company for Adi Kailash Yatra"],
     category: "Comparison & Tips",
     heroBadge: "Consumer Quality Matrix",
@@ -527,7 +527,7 @@ export const SEO_PAGES: SeoPageData[] = [
     ],
     overview: [
       "While KMVN (Kumaon Mandal Vikas Nigam) is a respected state tourism board, their fixed bus schedules leave little room for individual pacing, medical adjustments, or customized dates.",
-      "GoTrek Travels combines government-grade safety with boutique hospitality — smaller 4x4 groups, upgraded homestay rooms, and dedicated vehicle drivers.",
+      "Gotrek travels combines government-grade safety with boutique hospitality — smaller 4x4 groups, upgraded homestay rooms, and dedicated vehicle drivers.",
       "Compare features to make an informed choice for your family's comfort."
     ],
     faqs: [
@@ -591,7 +591,7 @@ export const SEO_PAGES: SeoPageData[] = [
   {
     slug: "kalapani-border-itbp-checkpost",
     title: "Kalapani Border Post & Kali River Origin",
-    metaTitle: "Kalapani Border Post & Kali Mata Temple Guide | GoTrek Travels",
+    metaTitle: "Kalapani Border Post & Kali Mata Temple Guide | Gotrek travels",
     metaDescription: "Learn about Kalapani ITBP border checkpost, Kali River origin, Kali Mata Mandir darshan & security protocol for Adi Kailash yatris.",
     keywords: ["Kalapani Border ITBP", "Kali River Origin", "Kalapani Temple Dharchula", "Border ITBP Security"],
     category: "Permits & Govt",
@@ -644,9 +644,9 @@ export const SEO_PAGES: SeoPageData[] = [
   {
     slug: "verified-pilgrim-reviews-faqs",
     title: "Verified Pilgrim Reviews, Testimonials & Google Ratings",
-    metaTitle: "1,248+ Pilgrim Reviews | GoTrek Travels Dharchula Google Ratings",
+    metaTitle: "1,248+ Pilgrim Reviews | Gotrek travels Dharchula Google Ratings",
     metaDescription: "Read 1,248+ real verified pilgrim reviews and watch video testimonials of families who completed Adi Kailash & Om Parvat Yatra with GoTrek.",
-    keywords: ["GoTrek Travels Reviews", "Adi Kailash Yatra Feedback", "Google Rating GoTrek Dharchula", "Pilgrim Testimonials Kumaon"],
+    keywords: ["Gotrek travels Reviews", "Adi Kailash Yatra Feedback", "Google Rating GoTrek Dharchula", "Pilgrim Testimonials Kumaon"],
     category: "Comparison & Tips",
     heroBadge: "4.9 ★★★★★ Verified Trust",
     h1: "Verified Pilgrim Reviews & Testimonials: 1,248+ Devotees Trust GoTrek",
@@ -685,7 +685,7 @@ export const SEO_PAGES: SeoPageData[] = [
       { label: "Payment Settlement", value: "Guaranteed Direct Bank Transfer within 24 Hours" }
     ],
     overview: [
-      "GoTrek Travels believes in inclusive community growth by partnering directly with local hill drivers and commercial transport operators.",
+      "Gotrek travels believes in inclusive community growth by partnering directly with local hill drivers and commercial transport operators.",
       "If you own a registered 4x4 commercial vehicle, tempo traveler, or mountain camper in Pithoragarh/Dharchula district, join our transport network today.",
       "We guarantee year-round tourist bookings and prompt 24-hour payment settlements."
     ],
@@ -714,7 +714,7 @@ export const SEO_PAGES: SeoPageData[] = [
     overview: [
       "Darma Valley is one of Uttarakhand's most breathtaking and culturally rich border valleys, carved by the roaring Dhauliganga River.",
       "Home to the ancient Bhotia tribe, villages like Duktu, Dantu, Tidang, and Go showcase traditional carved wooden houses, alpine barley farms, and unmatched views of the Panchachuli peaks.",
-      "GoTrek Travels operates 4x4 Bolero campers and local homestay bookings across Darma Valley, with options to combine with Adi Kailash and Vyas Valley."
+      "Gotrek travels operates 4x4 Bolero campers and local homestay bookings across Darma Valley, with options to combine with Adi Kailash and Vyas Valley."
     ],
     highlights: [
       "Glacier walk up to Meola Glacier snout right under Panchachuli.",

@@ -15,7 +15,7 @@ export default function handler(req: any, res: any) {
 
   return res.status(200).json({
     status: "ok",
-    app: "GoTrek Travels - Yatra & CRM (Vercel Serverless)",
+    app: "Gotrek travels - Yatra & CRM (Vercel Serverless)",
     envConfigured: {
       geminiApiKey: Boolean(rawGemini),
       geminiKeyFormat,

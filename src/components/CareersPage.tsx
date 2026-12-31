@@ -273,7 +273,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onBack, onOpenInquiry 
             </h1>
 
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Join GoTrek Travels — Kumaon's premier Adi Kailash & Om Parvat tour operator. We are recruiting passionate Video Editors, Business Development Associates, Marketing Leads, Content Creators, and SEO Specialists for our Rishikesh, Dharchula, Delhi, and Remote teams.
+              Join Gotrek travels — Kumaon's premier Adi Kailash & Om Parvat tour operator. We are recruiting passionate Video Editors, Business Development Associates, Marketing Leads, Content Creators, and SEO Specialists for our Rishikesh, Dharchula, Delhi, and Remote teams.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-semibold text-slate-300">
@@ -457,7 +457,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onBack, onOpenInquiry 
                   </div>
                   <h4 className="text-lg font-serif font-bold text-white">Application Submitted!</h4>
                   <p className="text-xs text-slate-200 leading-relaxed">
-                    Thank you for applying for the <strong>{formData.role}</strong> position at GoTrek Travels. Our recruitment lead will review your profile and contact you within 24–48 hours.
+                    Thank you for applying for the <strong>{formData.role}</strong> position at Gotrek travels. Our recruitment lead will review your profile and contact you within 24–48 hours.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
@@ -544,7 +544,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onBack, onOpenInquiry 
 
                   <div>
                     <label className="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">
-                      Why do you want to join GoTrek Travels?
+                      Why do you want to join Gotrek travels?
                     </label>
                     <textarea
                       rows={3}

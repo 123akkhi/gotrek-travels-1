@@ -1,4 +1,4 @@
-// GoTrek Travels - High Altitude Trek Offline Service Worker
+// Gotrek travels - High Altitude Trek Offline Service Worker
 const CACHE_NAME = 'gotrek-trek-cache-v5-real-reviews';
 
 const STATIC_ASSETS_TO_CACHE = [

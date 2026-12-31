@@ -137,7 +137,7 @@ export default async function handler(req: any, res: any) {
     const appOrigin = (process.env.APP_URL || "https://gotrektravel.com").trim().replace(/\/+$/, "");
     const receiptUrl = `${appOrigin}/payment-success?bookingId=${encodeURIComponent(newId)}&paymentId=${encodeURIComponent(paymentId)}`;
     const waText = encodeURIComponent(
-      `🙏 *GoTrek Travels — Yatra Booking Confirmed*\nBooking ID: ${newId}\nPayment ID: ${paymentId}\nCircuit: ${destination}\nDeposit Paid: ₹${paidAmountNum.toLocaleString("en-IN")}\nPass: ${receiptUrl}`
+      `🙏 *Gotrek travels — Yatra Booking Confirmed*\nBooking ID: ${newId}\nPayment ID: ${paymentId}\nCircuit: ${destination}\nDeposit Paid: ₹${paidAmountNum.toLocaleString("en-IN")}\nPass: ${receiptUrl}`
     );
 
     return res.status(200).json({

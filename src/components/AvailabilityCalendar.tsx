@@ -875,7 +875,7 @@ export const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = memo(({
               <button
                 type="button"
                 onClick={() => {
-                  const msg = `*Early 2027 Yatra Reservation Inquiry — GoTrek Travels*%0A%0A*Package:* ${encodeURIComponent(packageTitle)}%0A*Selected Batch:* ${encodeURIComponent(selectedBatch.dateRange)} (${selectedBatch.month})%0A%0A_Hello GoTrek, I want to reserve my seats for this 2027 peak window. Please share permit submission timeline and bank details._`;
+                  const msg = `*Early 2027 Yatra Reservation Inquiry — Gotrek travels*%0A%0A*Package:* ${encodeURIComponent(packageTitle)}%0A*Selected Batch:* ${encodeURIComponent(selectedBatch.dateRange)} (${selectedBatch.month})%0A%0A_Hello GoTrek, I want to reserve my seats for this 2027 peak window. Please share permit submission timeline and bank details._`;
                   window.open(`https://wa.me/917248285767?text=${msg}`, "_blank");
                 }}
                 className="w-full py-2.5 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"

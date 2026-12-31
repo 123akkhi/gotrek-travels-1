@@ -452,7 +452,7 @@ export const LeadDetailDossier: React.FC<LeadDetailDossierProps> = memo(({
               <input
                 type="text"
                 value={localLead.month}
-                placeholder="e.g. May 2027, 15 May Departure"
+                placeholder="e.g. May 2027, 20 May Departure"
                 onChange={(e) => handleFieldChange({ month: e.target.value })}
                 className="w-full mt-1 bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 font-medium text-slate-900 text-xs outline-none focus:border-amber-700"
               />

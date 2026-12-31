@@ -43,7 +43,7 @@ export const KAILASH_DAY_IMAGES: Record<number, KailashDayVisual> = {
   5: { image: '/images/kailash/day-05-nyalam.webp', caption: 'Village fields, Nyalam County', tip: 'Take a short slow walk, drink water and sleep early. Do not skip meals.' },
   6: { image: '/images/kailash/day-06-tibetan-plateau.webp', caption: 'Snow peaks on the Tibetan plateau', tip: 'Drink water often. Tell the guide early about headache or nausea.' },
   7: {
-    image: '/images/kailash/day-07-mansarovar.webp',
+    image: '/images/kailash/mount-kailash-south-face-gotrek-travels-desktop.webp',
     caption: 'Gurla Mandhata above Lake Mansarovar',
     note: 'Pilgrims who are fit for the Kailash Parikrama are decided on this day; they should speak to the guide about pony booking. Pilgrims not doing the Parikrama stay comfortably at Mansarovar or Darchen.',
     tip: 'Washrooms here are basic. Keep a torch, wet wipes and warm layers handy.',
@@ -63,7 +63,7 @@ const KAILASH_GALLERY_ITEMS = [
   { src: '/images/kailash/day-09-dirapuk-north.webp', title: 'North Face from Dirapuk', region: 'Parikrama' },
   { src: '/images/kailash/day-10-dolma-la.webp', title: 'Dolma La Pass (5,630 m)', region: 'Parikrama' },
   { src: '/images/kailash/day-11-kailash-west.webp', title: 'Mount Kailash from the west', region: 'Parikrama' },
-  { src: '/images/kailash/day-07-mansarovar.webp', title: 'Gurla Mandhata & Mansarovar', region: 'Mansarovar' },
+  { src: '/images/kailash/mount-kailash-south-face-gotrek-travels-desktop.webp', title: 'Gurla Mandhata & Mansarovar', region: 'Mansarovar' },
   { src: '/images/kailash/day-08-mansarovar-puja.webp', title: 'Pilgrims at the holy waters', region: 'Mansarovar' },
   { src: '/images/kailash/mansarovar-yaks.webp', title: 'Kailash across Mansarovar', region: 'Mansarovar' },
   { src: '/images/kailash/day-05-nyalam.webp', title: 'Village fields, Nyalam County', region: 'Tibet' },
@@ -143,7 +143,7 @@ export const WhyGotrekSection: React.FC = () => (
       <p className="text-[10px] font-bold uppercase tracking-widest text-amber-800">Travel With Confidence</p>
       <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#1E293B] flex items-center gap-2">
         <ShieldCheck size={21} className="text-emerald-700 shrink-0" />
-        <span>Why GoTrek Travels</span>
+        <span>Why Gotrek travels</span>
       </h3>
     </div>
 

@@ -915,7 +915,7 @@ export const MedicalFitnessPage: React.FC<MedicalFitnessPageProps> = memo(({
                     <div className="flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200 shrink-0">
                       <div className="bg-white p-1 rounded-lg border border-slate-200 shadow-xs">
                         <QRCodeSVG
-                          value={`GoTrek Travels | Verified Medical Clearance Pass\nRef: ${clearanceId}\nPilgrim: ${pilgrimName || "Registered Pilgrim"}\nAge: ${pilgrimAge}\nBlood Group: ${bloodGroup}\nCircuit: ${selectedCircuit.title}\nStatus: VERIFIED_READY_TO_GO\nBase: Dharchula SDM Liaison`}
+                          value={`Gotrek travels | Verified Medical Clearance Pass\nRef: ${clearanceId}\nPilgrim: ${pilgrimName || "Registered Pilgrim"}\nAge: ${pilgrimAge}\nBlood Group: ${bloodGroup}\nCircuit: ${selectedCircuit.title}\nStatus: VERIFIED_READY_TO_GO\nBase: Dharchula SDM Liaison`}
                           size={76}
                           level="M"
                         />

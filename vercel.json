@@ -33,8 +33,23 @@
       "destination": "/api/pilgrims?id=:id"
     },
     {
+      "source": "/api/admin/handlers/:id",
+      "destination": "/api/admin/handlers?id=:id"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/((?!google-reviews).*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, proxy-revalidate"
+        }
+      ]
     }
   ]
 }

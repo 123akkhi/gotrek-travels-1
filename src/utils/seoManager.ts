@@ -41,12 +41,13 @@ export interface RouteState {
   isClothingGuideOpen?: boolean;
   isPithoragarhFlightsOpen?: boolean;
   isMedicalFitnessOpen?: boolean;
+  isHotelsOpen?: boolean;
   currentPath?: string;
 }
 
-export const BASE_URL = "https://gotrek.in";
-export const DEFAULT_OG_IMAGE = "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&q=80&w=1200";
-export const SITE_NAME = "Gotrek travels Pithoragarh & Dharchula";
+export const BASE_URL = "https://gotrektravels.com";
+export const DEFAULT_OG_IMAGE = "https://gotrektravels.com/images/destinations/adi-kailash4.webp";
+export const SITE_NAME = "Gotrek travels";
 export const BRAND_NAME = "Gotrek travels";
 
 /**
@@ -123,7 +124,7 @@ export function updateSeoMetadata(config: SEOConfig) {
     "keywords",
     Array.isArray(config.keywords) ? config.keywords.join(", ") : config.keywords || ""
   );
-  setMetaTag("author", config.author || "Gotrek travels Pithoragarh");
+  setMetaTag("author", config.author || "Gotrek travels Dharchula Pithoragarh");
   setMetaTag("robots", config.robots || "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
 
   // 4. Open Graph Tags
@@ -138,6 +139,7 @@ export function updateSeoMetadata(config: SEOConfig) {
   setMetaTag("og:image", ogImg, true);
   setMetaTag("og:type", ogType, true);
   setMetaTag("og:site_name", SITE_NAME, true);
+  setMetaTag("application-name", SITE_NAME);
   setMetaTag("og:locale", "en_IN", true);
   if (config.ogImageAlt) {
     setMetaTag("og:image:alt", config.ogImageAlt, true);
@@ -149,7 +151,7 @@ export function updateSeoMetadata(config: SEOConfig) {
   setMetaTag("twitter:description", ogDesc);
   setMetaTag("twitter:image", ogImg);
   setMetaTag("twitter:url", config.canonicalUrl);
-  setMetaTag("twitter:site", "@GotrekTravels");
+  setMetaTag("twitter:site", "@GoTrekTravels");
 
   // 6. Article Specific Meta
   if (ogType === "article") {
@@ -201,7 +203,15 @@ export function getDestinationSeoConfig(slug: string): SEOConfig {
     Object.values(DESTINATIONS_DATA).find(d => d.slug === cleanSlug || d.slug.includes(cleanSlug)) || 
     DESTINATIONS_DATA["adi-kailash"];
 
-  const title = `${dest.title} Package 2027 | Permits, Itinerary & Cost | ${BRAND_NAME}`;
+  const conciseTitles: Record<string, string> = {
+    "adi-kailash": `Adi Kailash Yatra 2027 | ${BRAND_NAME}`,
+    "om-parvat": `Om Parvat Yatra 2027 | ${BRAND_NAME}`,
+    "kailash-mansarovar": `Kailash Mansarovar Yatra 2027 | ${BRAND_NAME}`,
+    "chardham-yatra": `Char Dham Yatra 2027 | ${BRAND_NAME}`,
+    "adi-kailash-from-delhi": `Adi Kailash From Delhi 2027 | ${BRAND_NAME}`,
+    "adi-kailash-vip-helicopter": `Adi Kailash Helicopter Yatra 2027 | ${BRAND_NAME}`,
+  };
+  const title = conciseTitles[dest.slug] || `${dest.title} | ${BRAND_NAME}`;
   const description = `${dest.overview.slice(0, 155)}... Book authorized 2027 ${dest.title} with local 4x4 Bolero, SDM Inner Line Permit clearance, homestays, and medical oxygen support.`;
   const canonicalUrl = `${BASE_URL}/destinations/${dest.slug}`;
   const ogImage = dest.bannerImage || DEFAULT_OG_IMAGE;
@@ -213,7 +223,7 @@ export function getDestinationSeoConfig(slug: string): SEOConfig {
     `${dest.title} permit`,
     `${dest.title} itinerary`,
     `${dest.location} tour`,
-    "Gotrek travels Pithoragarh",
+    "Gotrek travels Dharchula",
     "Uttarakhand Pilgrimage 2027",
     "Inner Line Permit Dharchula",
     ...(dest.highlights || []).slice(0, 5)
@@ -457,10 +467,10 @@ export function getStaticPageSeoConfig(pageType: string): SEOConfig {
     case "about-us":
     case "about":
       return {
-        title: "About Gotrek travels Pithoragarh | Uttarakhand Tourism Reg #UTTR/PITHORAGARH/04-2026/450066",
+        title: "About Gotrek travels Dharchula | Uttarakhand Tourism Reg #UTTR/PITHORAGARH/04-2026/450066",
         description: "Learn about Gotrek travels — Dharchula's premier local ground operator for Adi Kailash, Om Parvat & sacred Kumaon pilgrimages. Direct SDM permit desk & 15+ years Himalayan expertise.",
         canonicalUrl: `${BASE_URL}/about-us`,
-        keywords: ["About Gotrek travels", "Pithoragarh tour operator", "Uttarakhand Tourism Registered", "Adi Kailash local guide"],
+        keywords: ["About Gotrek travels", "Dharchula tour operator", "Uttarakhand Tourism Registered", "Adi Kailash local guide"],
         breadcrumbs: [
           { name: "Home", url: "/" },
           { name: "About Us", url: "/about-us" }
@@ -472,7 +482,7 @@ export function getStaticPageSeoConfig(pageType: string): SEOConfig {
         title: "Meet the GoTrek Mountain Leaders & Dharchula Ground Team | Gotrek travels",
         description: "Meet our certified local Kumaoni trek leaders, high-altitude 4x4 drivers, medical officers, and SDM permit filing specialists in Dharchula & Pithoragarh.",
         canonicalUrl: `${BASE_URL}/team`,
-        keywords: ["Gotrek Team", "Pitoragarh Guides", "Himalayan Expedition Leaders", "Adi Kailash Local Staff"],
+        keywords: ["GoTrek Team", "Dharchula Guides", "Himalayan Expedition Leaders", "Adi Kailash Local Staff"],
         breadcrumbs: [
           { name: "Home", url: "/" },
           { name: "Our Team", url: "/team" }
@@ -484,7 +494,7 @@ export function getStaticPageSeoConfig(pageType: string): SEOConfig {
         title: "Careers at Gotrek travels | Join Our Himalayan Expedition Team",
         description: "Explore career opportunities in mountain guiding, high-altitude logistics, customer support, and travel operations in Uttarakhand with Gotrek travels.",
         canonicalUrl: `${BASE_URL}/careers`,
-        keywords: ["Gotrek Careers", "Travel Jobs Uttarakhand", "Trekking Guide Hiring", "Pithoragarh Jobs"],
+        keywords: ["GoTrek Careers", "Travel Jobs Uttarakhand", "Trekking Guide Hiring", "Dharchula Jobs"],
         breadcrumbs: [
           { name: "Home", url: "/" },
           { name: "Careers", url: "/careers" }
@@ -522,7 +532,7 @@ export function getStaticPageSeoConfig(pageType: string): SEOConfig {
         title: "Pilgrim Photo Gallery & Yatra Memories 2026-2027 | Gotrek travels",
         description: "High-resolution photos of Parvati Sarovar, Gauri Kund, Om Parvat, Gunji village, and happy yatris guided by Gotrek travels.",
         canonicalUrl: `${BASE_URL}/memories`,
-        keywords: ["Adi Kailash Photos", "Parvati Sarovar Gallery", "Om Parvat Pictures", "Gotrek Yatra Memories"],
+        keywords: ["Adi Kailash Photos", "Parvati Sarovar Gallery", "Om Parvat Pictures", "GoTrek Yatra Memories"],
         breadcrumbs: [
           { name: "Home", url: "/" },
           { name: "Photo Gallery", url: "/memories" }
@@ -532,8 +542,8 @@ export function getStaticPageSeoConfig(pageType: string): SEOConfig {
     case "terms":
     case "terms-and-conditions":
       return {
-        title: "Terms & Conditions | Gotrek travels Pithoragarh Booking & Cancellation Policy",
-        description: "Read official booking guidelines, permit verification policies, advance refund rules, and weather contingency terms for Gotrek Himalayan tours.",
+        title: "Terms & Conditions | Gotrek travels Dharchula Booking & Cancellation Policy",
+        description: "Read official booking guidelines, permit verification policies, advance refund rules, and weather contingency terms for GoTrek Himalayan tours.",
         canonicalUrl: `${BASE_URL}/terms`,
         breadcrumbs: [
           { name: "Home", url: "/" },
@@ -544,7 +554,7 @@ export function getStaticPageSeoConfig(pageType: string): SEOConfig {
     case "privacy-policy":
     case "privacy":
       return {
-        title: "Privacy Policy | Gotrek travels Pithoragarh Pilgrim Data Security",
+        title: "Privacy Policy | Gotrek travels Dharchula Pilgrim Data Security",
         description: "Our commitment to protecting pilgrim identity documents, Aadhar details for Inner Line Permit filing, and secure payment processing.",
         canonicalUrl: `${BASE_URL}/privacy-policy`,
         breadcrumbs: [
@@ -610,16 +620,18 @@ export function getStaticPageSeoConfig(pageType: string): SEOConfig {
  */
 export function getDefaultSeoConfig(): SEOConfig {
   return {
-    title: "Adi Kailash Yatra 2027 Package | Om Parvat & Vyas Valley Inner Line Permit | Gotrek travels Pithoragarh",
-    description: "Official Gotrek travels Pithoragarh (Uttarakhand Tourism Reg #UTTR/PITHORAGARH/04-2026/450066, MSME #UDYAM-UK-09-0011014) — Book Adi Kailash Yatra 2027, Om Parvat, Parvati Sarovar & Panchachuli Base Camp. Complete 4x4 Bolero, SDM Inner Line Permit filing, Rung Homestays, doctor-certified oxygen support & Helicopter packages.",
+    title: "Adi Kailash & Om Parvat Yatra 2027 | Gotrek travels",
+    description: "Book Adi Kailash & Om Parvat Yatra 2027 from ₹25,000. Official Dharchula operator with SDM permit, 4x4 Bolero, Rung homestays & oxygen support. Call now.",
     canonicalUrl: `${BASE_URL}/`,
-    ogTitle: "Adi Kailash Yatra 2027 & Om Parvat Expedition | GoTrek Official Permits",
-    ogDescription: "Guaranteed SDM Inner Line Permit, 4x4 Bolero, Oxygen Support & Rung Community Homestays. Book May & June 2027 Batches with ₹3,000 advance.",
+    ogTitle: "Adi Kailash & Om Parvat Yatra 2027 | Gotrek travels",
+    ogDescription: "Book Adi Kailash & Om Parvat Yatra 2027 from ₹25,000. Official Dharchula operator with SDM permit, 4x4 Bolero, Rung homestays & oxygen support.",
     ogImage: DEFAULT_OG_IMAGE,
-    ogImageAlt: "Adi Kailash and Om Parvat Sacred Peak",
+    ogImageAlt: "Adi Kailash & Om Parvat Yatra 2027 - Gotrek travels",
     ogType: "website",
     keywords: [
-      "Adi Kailash Yatra 2027",
+      "Adi Kailash Om Parvat Yatra 2027",
+      "Adi Kailash Yatra package",
+      "Om Parvat Yatra cost",
       "Adi Kailash package from Delhi",
       "Adi Kailash tour from Mumbai",
       "Adi Kailash Yatra from Ahmedabad",
@@ -627,18 +639,16 @@ export function getDefaultSeoConfig(): SEOConfig {
       "Adi Kailash tour from Pune",
       "Adi Kailash tour from Kolkata",
       "Adi Kailash tour from Lucknow",
-      "Om Parvat package 2027",
       "Inner Line Permit Dharchula",
       "Vyas Valley trek",
       "Chota Kailash registration",
       "Parvati Sarovar altitude",
       "Jolingkong homestay",
-      "KMVN alternative tour operator",
+      "Nabhidhang Om Parvat",
       "Char Dham Yatra 2027",
-      "Gunji homestay",
+      "Kailash Mansarovar Yatra 2027",
       "Pithoragarh helicopter booking",
-      "Gotrek travels Pithoragarh",
-      "Kumaon Mandal Vikas Nigam",
+      "Gotrek travels Dharchula",
       "Panchachuli Base Camp Trek",
       "आदि कैलाश यात्रा 2027",
       "ॐ पर्वत पैकेज 2027",

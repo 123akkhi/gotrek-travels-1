@@ -168,7 +168,7 @@ const PILLARS = [
 
 const FAQS = [
   {
-    q: "How is GoTrek Travels different from booking with travel agencies in Delhi or Mumbai?",
+    q: "How is Gotrek travels different from booking with travel agencies in Delhi or Mumbai?",
     a: "Most metropolitan travel portals are aggregators who sub-contract your booking to multiple third parties, leaving you stranded if roadblocks or permit delays happen. GoTrek is a native, registered ground operator based in Dharchula and Pithoragarh. We own our 4x4 fleet, run our own homestay camps in Nabi, and have direct daily liaison with SDM Dharchula and the ITBP."
   },
   {
@@ -184,8 +184,8 @@ const FAQS = [
     a: "Because we have 5 operational base stations across the route (Kathgodam, Pithoragarh, Dharchula, Nabi, and Gunji) and radio/mobile communications with Border Roads Organisation (BRO), our team can dynamically adjust lodging, supply hot food, and reroute batches without compromising safety."
   },
   {
-    q: "Is GoTrek Travels an authorized government-registered operator?",
-    a: "Yes. GoTrek Travels is registered with Uttarakhand Tourism (Reg #UTTR/PITHORAGARH/04-2026/450066), holds a valid GSTIN (05CEQPB8319P1ZX), is MSME registered (UDYAM-UK-09-0011014), Nidhi Portal verified (EUK000366), Tripadvisor Traveller's Choice recipient, and is an authorized KMVN local booking partner."
+    q: "Is Gotrek travels an authorized government-registered operator?",
+    a: "Yes. Gotrek travels is registered with Uttarakhand Tourism (Reg #UTTR/PITHORAGARH/04-2026/450066), holds a valid GSTIN (05CEQPB8319P1ZX), is MSME registered (UDYAM-UK-09-0011014), Nidhi Portal verified (EUK000366), Tripadvisor Traveller's Choice recipient, and is an authorized KMVN local booking partner."
   }
 ];
 
@@ -216,7 +216,7 @@ export const AboutUsPage = memo(({
       <PageBreadcrumbs
         items={[
           { label: 'Home', onClick: onBack },
-          { label: 'About GoTrek Travels', active: true }
+          { label: 'About Gotrek travels', active: true }
         ]}
         onBack={onBack}
         backLabel="Home"
@@ -281,7 +281,7 @@ export const AboutUsPage = memo(({
             transition={{ duration: 0.5, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
             className="text-sm sm:text-base text-slate-300 max-w-3xl mx-auto leading-relaxed font-normal"
           >
-            GoTrek Travels is the pioneer native pilgrimage authority of Uttarakhand. For over 15 years, we have guided thousands of devotees across the sacred heights of <strong>Adi Kailash, Om Parvat, Kailash Mansarovar Viewpoint (Lipulekh), Valley of Flowers, and Char Dham</strong> with direct SDM permit clearance, high-altitude medical safety, and authentic Kumaoni warmth.
+            Gotrek travels is the pioneer native pilgrimage authority of Uttarakhand. For over 15 years, we have guided thousands of devotees across the sacred heights of <strong>Adi Kailash, Om Parvat, Kailash Mansarovar Viewpoint (Lipulekh), Valley of Flowers, and Char Dham</strong> with direct SDM permit clearance, high-altitude medical safety, and authentic Kumaoni warmth.
           </motion.p>
 
           {/* Quick Action CTAs */}
@@ -395,7 +395,7 @@ export const AboutUsPage = memo(({
                 Devbhoomi Pilgrimage Heritage
               </div>
               <h2 className="text-2xl sm:text-4xl font-serif font-black text-slate-900">
-                Why GoTrek Travels Was Born
+                Why Gotrek travels Was Born
               </h2>
               <p className="text-xs sm:text-sm text-slate-600">
                 A story born out of devotion to Mount Kailash, pride in Kumaoni mountains, and a mission to replace commercial middleman chaos with genuine safety.
@@ -411,7 +411,7 @@ export const AboutUsPage = memo(({
                   Commercial city agencies in Delhi, Ahmedabad, or Mumbai would advertise packages at inflated prices, only to sub-contract the entire journey to inexperienced third parties who lacked high-altitude medical protocols, local SDM Dharchula relationships, or reliable 4x4 vehicles.
                 </p>
                 <p>
-                  In 2010, native mountaineers, local expedition coordinators, and Kumaoni community leaders in <strong>Dharchula and Pithoragarh</strong> came together to establish <strong>GoTrek Travels</strong>. Our philosophy is simple:
+                  In 2010, native mountaineers, local expedition coordinators, and Kumaoni community leaders in <strong>Dharchula and Pithoragarh</strong> came together to establish <strong>Gotrek travels</strong>. Our philosophy is simple:
                 </p>
 
                 <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-2">

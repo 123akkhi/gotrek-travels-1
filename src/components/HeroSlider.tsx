@@ -148,8 +148,8 @@ const BANNER_SLIDES: BannerSlide[] = [
       mr: "यात्रा तपशील",
       bn: "ভ্রমণসূচি দেখুন"
     },
-    image: "/images/kailash/day-07-mansarovar.webp",
-    fallbackImage: "/images/destinations/adi-kailash2.webp",
+    image: "/images/kailash/mount-kailash-south-face-gotrek-travels-desktop.webp",
+    fallbackImage: "/images/kailash/mount-kailash-south-face-gotrek-travels-desktop.webp",
     objectPosition: "center 30%",
     blurDataURL: getDestinationBlurPlaceholder("kailash-lipulekh"),
     destinationSlug: "kailash-mansarovar",

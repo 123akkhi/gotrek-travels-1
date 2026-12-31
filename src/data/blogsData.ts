@@ -59,6 +59,232 @@ export interface YatraNewsBulletin {
 }
 
 export const DEFAULT_BLOG_ARTICLES: BlogArticle[] = [
+   {
+    slug: "adi-kailash-yatra-2027-opening-dates-closing-weather-permit-full-guide",
+    title: "Adi Kailash Yatra 2027 Full Guide: Opening & Closing Dates, Why It Closes, Current Weather, SDM Permit & Complete Cost",
+    subtitle: "Latest December 2026 winter status, expected May 2027 reopening schedule, month-by-month weather chart, SDM Dharchula Inner Line Permit checklist, 6D/5N itinerary, and booking costs by Gotrek travels.",
+    category: "Pilgrimage Guide",
+    author: {
+      name: "Vinay Gururani",
+      role: "Co-Founder & SDM Permit Director, Gotrek travels",
+      avatar: "/logo.jpg",
+    },
+    publishedAt: "December 28, 2026 • Updated for 2027 Season",
+    readTime: "12 min read",
+    coverImage: "/images/destinations/adi-kailash4.webp",
+    relatedTourSlug: "adi-kailash",
+    summary: "Planning the Adi Kailash & Om Parvat Yatra in 2027? Here is the complete ground-verified handbook from Dharchula: current December 2026 winter closure status, expected 2027 opening and closing dates, why the route shuts in winter and monsoon, month-by-month weather conditions at Jolingkong (14,500 ft) and Nabhidhang (14,000 ft), compulsory SDM Dharchula Inner Line Permit (ILP) documents, full 6D/5N itinerary, package pricing from ₹25,000, transport from Delhi/Kathgodam/Pithoragarh, and high-altitude safety tips.",
+    views: 4820,
+    tableOfContents: [
+      { id: "current-status", title: "1. Current Status (December 2026): Is Adi Kailash Open Right Now?" },
+      { id: "opening-closing-2027", title: "2. Adi Kailash Yatra 2027 Opening & Closing Dates" },
+      { id: "why-it-closes", title: "3. Why Adi Kailash & Om Parvat Yatra Closes Twice a Year" },
+      { id: "current-weather", title: "4. Current Weather & Month-by-Month Temperature Guide (May–Dec)" },
+      { id: "sdm-permit", title: "5. Inner Line Permit (ILP) SDM Dharchula 2027: Documents & Rules" },
+      { id: "itinerary-route", title: "6. Route Map, Altitude Profile & Day-by-Day 6D/5N Itinerary" },
+      { id: "cost-packages", title: "7. Adi Kailash Yatra 2027 Package Cost & Inclusions" },
+      { id: "how-to-reach", title: "8. How to Reach from Delhi, Mumbai, Ahmedabad, Bengaluru & Kolkata" },
+      { id: "safety-packing", title: "9. Medical Fitness, Oxygen Safety, Network & Packing Checklist" },
+    ],
+    gallery: [
+      {
+        url: "/images/destinations/adi-kailash4.webp",
+        caption: "Sacred Adi Kailash peak reflected in Parvati Sarovar at Jolingkong (14,500 ft) during clear post-monsoon morning skies.",
+        tag: "Jolingkong · 14,500 ft",
+        altitude: "14,500 ft / 4,420m",
+        photographer: "Gotrek travels Field Team"
+      },
+      {
+        url: "/images/destinations/adi-kailash3.webp",
+        caption: "Om Parvat (18,340 ft) viewed from Nabhidhang with the natural snow formation of sacred 'ॐ' clearly visible.",
+        tag: "Nabhidhang · Om Parvat",
+        altitude: "14,000 ft / 4,267m",
+        photographer: "Gotrek travels Field Team"
+      }
+    ],
+    sections: [
+      {
+        id: "current-status",
+        heading: "1. Current Status (Late December 2026): Is Adi Kailash Open Right Now?",
+        paragraphs: [
+          "No — as of late December 2026, the Adi Kailash and Om Parvat Yatra is completely closed for the deep winter season. For the 2026 season, the Shiva-Parvati temple (Kapat) at Jolingkong closed for winter rituals on November 5, 2026, and the SDM Office Dharchula officially stopped issuing new Inner Line Permits (ILPs) on November 10, 2026.",
+          "Heavy winter snowfall currently blankets the high-altitude stretch beyond Bundi and Gunji across Chialekh Pass, Jolingkong, and Nabhidhang. Night temperatures have plunged below freezing, and local Rung (Bhotia) communities from Gunji, Nabi, Kuti, and Garbyang have already completed their annual winter migration (Kooch) down to Dharchula."
+        ],
+        calloutBox: {
+          title: "Winter Booking Alert — Pre-Book May & June 2027 Early",
+          content: "Even though physical travel is closed until spring, permit paperwork guidance and seat reservations for May–June 2027 and September–October 2027 batches are open with Gotrek travels. Early May and post-monsoon October seats fill first due to limited homestays in Gunji and Nabi.",
+          type: "info"
+        }
+      },
+      {
+        id: "opening-closing-2027",
+        heading: "2. Adi Kailash Yatra 2027 Opening & Closing Dates (Expected Schedule)",
+        paragraphs: [
+          "Official dates for Adi Kailash Yatra 2027 are finalized by the Pithoragarh District Administration and SDM Dharchula after reviewing spring snow clearance reports from the Border Roads Organisation (BRO) and ITBP. Based on the 2026 season (which opened May 1, paused for monsoon, reopened September 20, and closed November 5–10) and multi-year Himalayan patterns, here is the expected 2027 schedule:"
+        ],
+        bulletPoints: [
+          "Online Permit Portal Opens (Expected): Late April 2027 (around April 28–30, 2027) for document uploads and registration.",
+          "Phase 1 — Summer Opening (Expected): Early to mid-May 2027 (approx. May 1–15, 2027), subject to BRO snow clearance between Gunji and Jolingkong.",
+          "Phase 1 — Peak Summer Window: May 15 to June 30, 2027 (best for fresh snow on Om Parvat and crisp mornings).",
+          "Monsoon Pause / Partial Closure: July and August 2027 (heavy rain, Kali River swelling, and landslide risk along the Dharchula–Gunji corridor).",
+          "Phase 2 — Autumn Reopening (Expected): Mid-September 2027 (typically September 15–25, 2027) after road repairs.",
+          "Phase 2 — Peak Clear-Sky Window: Late September to October 31, 2027 (sharpest blue skies and golden alpine valleys).",
+          "Temple Closing & Last Permit Date (Expected): First or second week of November 2027 (approx. November 5–10, 2027)."
+        ],
+        calloutBox: {
+          title: "Dynamic Daily Clearance Rule",
+          content: "Movement beyond Dharchula depends daily on SDM Dharchula, BRO, and ITBP weather/road advisories. Always build a 1-day buffer into your return train or flight booking.",
+          type: "warning"
+        }
+      },
+      {
+        id: "why-it-closes",
+        heading: "3. Why Adi Kailash & Om Parvat Yatra Closes (Winter & Monsoon Reasons)",
+        paragraphs: [
+          "Unlike plains pilgrimages, the Vyas Valley route hugs the Indo-Tibetan border between 10,500 ft and 14,950 ft. The administration closes the yatra twice every year strictly for pilgrim safety and military border logistics."
+        ],
+        bulletPoints: [
+          "Heavy Winter Snowfall (Nov–Apr): Snow piles several feet deep over Chialekh Pass, Gunji, Jolingkong, and Nabhidhang, making 4x4 tracks impassable and risking avalanches.",
+          "Extreme Sub-Zero Temperatures: Winter lows at Jolingkong (14,500 ft) and Nabhidhang (14,000 ft) drop to -15°C to -25°C, freezing water lines and increasing hypothermia and acute mountain sickness (AMS) risks.",
+          "Annual Rung Village Migration ('Kooch'): Every November, families who run homestays in Gunji, Nabi, Kuti, and Garbyang descend to Dharchula's warmer valleys and return only in late April/May—so food and shelter in the upper valley remain shut all winter.",
+          "Shiva-Parvati Temple Kapat Closure: Following Kumaoni Vyas Valley tradition, the Jolingkong shrine closes before peak snowfall until the spring reopening rituals.",
+          "Monsoon Landslides (Jul–Aug): Intense Uttarakhand rainfall triggers falling boulders, mudslides, and Kali River flash surges along the cliff-cut Tanakpur–Dharchula–Garbyang road, prompting BRO closures for restoration."
+        ]
+      },
+      {
+        id: "current-weather",
+        heading: "4. Current Weather & Month-by-Month Temperature Guide (2027)",
+        paragraphs: [
+          "Right now (late December 2026), upper Vyas Valley experiences freezing winter conditions: heavy snow cover, daytime temperatures hovering near or below 0°C at Jolingkong/Nabhidhang, and night lows well below -10°C. In Dharchula base town (3,000 ft), days are crisp (10°C to 16°C) and nights chilly (2°C to 6°C), making Dharchula accessible even though the upper Adi Kailash route stays closed.",
+          "Use this month-by-month weather guide to pick the ideal 2027 batch:"
+        ],
+        bulletPoints: [
+          "January to March (CLOSED): Deep snow, harsh blizzards, and sub-zero temperatures (-10°C to -25°C) above Bundi. No tourist permits issued.",
+          "April (PREP / LATE PORTAL): Snow melting slowly in lower Vyas Valley; BRO bulldozers clear roads. Still closed to general pilgrims until late April/May clearance.",
+          "May (BEST FOR SNOW): Day 8°C to 14°C | Night -2°C to 4°C. Heavy fresh snow on Om Parvat and frozen edges around Parvati Sarovar; carry full thermal layers.",
+          "June (PLEASANT & POPULAR): Day 10°C to 16°C | Night 2°C to 6°C. Comfortable road conditions and vibrant high-altitude greenery before monsoon arrives.",
+          "July to August (MONSOON PAUSE): Day 10°C to 15°C | Frequent mist, rain, and landslide delays. Most batches pause until mid-September.",
+          "September (FRESH & POST-MONSOON): Day 8°C to 14°C | Night 0°C to 5°C. Lush valleys, waterfalls at full force, clearing skies from mid-month onward.",
+          "October (BEST FOR CLEAR DARSHAN): Day 5°C to 12°C | Night -4°C to 2°C. Highest probability of crystal-clear blue skies over Adi Kailash and Om Parvat.",
+          "Early November (LAST WINDOW): Day 2°C to 8°C | Night -8°C to -2°C. Very cold mornings and first winter flurries before official closure around Nov 5–10."
+        ],
+        calloutBox: {
+          title: "Pro Photography Tip for Om Parvat",
+          content: "Om Parvat clouds over quickly after 9:30 AM. Departing Gunji/Nabi before dawn gives you the sharpest, unobstructed sunrise view of the natural snow 'ॐ' symbol.",
+          type: "tip"
+        }
+      },
+      {
+        id: "sdm-permit",
+        heading: "5. Inner Line Permit (ILP) SDM Dharchula 2027: Required Documents",
+        paragraphs: [
+          "Because Adi Kailash and Om Parvat lie near the Indo-Tibetan (China) and Indo-Nepal borders, every Indian pilgrim must obtain a valid Inner Line Permit (ILP) from the SDM Office in Dharchula, followed by checkpoint clearance by ITBP personnel. No passport or visa is required for Indian citizens."
+        ],
+        bulletPoints: [
+          "Valid Government Photo ID: Aadhaar Card (original + 2 photocopies); Voter ID or Passport can also be carried as backup.",
+          "Passport-Size Photographs: 2–4 recent colour photographs with plain background.",
+          "Medical Fitness Certificate: Signed and stamped by a registered MBBS doctor or government hospital confirming high-altitude fitness (BP, SpO2, heart/lung clearance).",
+          "Police Verification Report (PVR): Local police character/verification certificate (issued online or from your home police station) or district-accepted affidavit as notified for 2027.",
+          "Compulsory In-Person Verification: Even after online portal submission, physical verification at the SDM Office Dharchula is mandatory before permits are stamped.",
+          "Age Limit: Generally 9 to 70 years. Pilgrims above 70 need enhanced medical clearance and are advised to travel in small 4x4 SUVs with dedicated oxygen support."
+        ],
+        calloutBox: {
+          title: "How Gotrek travels Handles Your Permit",
+          content: "Our dedicated Dharchula ground team pre-checks all your PDFs before you leave home and files directly at the SDM Dharchula permit desk, saving you queues and last-minute rejections.",
+          type: "info"
+        }
+      },
+      {
+        id: "itinerary-route",
+        heading: "6. Route, Altitude Profile & Day-by-Day 6D/5N Itinerary (Ex Kathgodam)",
+        paragraphs: [
+          "Adi Kailash Yatra is primarily a 4x4 mountain road expedition rather than a strenuous multi-day trek, with only short high-altitude walks at Jolingkong (to Parvati Sarovar) and Nabhidhang."
+        ],
+        bulletPoints: [
+          "Day 1 — Kathgodam / Haldwani to Dharchula (280 km | 3,000 ft): Scenic drive via Bhimtal, Kainchi Dham (Neem Karoli Baba Ashram), and Pithoragarh. Complete SDM permit stamping in Dharchula; overnight hotel stay.",
+          "Day 2 — Dharchula to Gunji / Nabi Village (75 km | 10,500 ft): Drive along the Kali River through Lakhanpur, Chialekh Pass (11,000 ft), and historic Garbyang village. Acclimatisation night in a warm Rung community homestay.",
+          "Day 3 — Gunji / Nabi to Jolingkong — Adi Kailash Darshan (36 km | 14,500 ft): Morning drive past Bheem Ki Kheti and Kuti village (last border hamlet) to Jolingkong. Darshan of Adi Kailash, holy dip/prayer at Parvati Sarovar, Gauri Kund & Shiva-Parvati Temple. Return to Gunji/Nabi.",
+          "Day 4 — Gunji / Nabi to Nabhidhang — Om Parvat Darshan & Return to Dharchula (24 km to Nabhidhang | 14,000 ft): Early sunrise departure via Kalapani (Kali Mata Temple & origin of Kali River) and Vyas Gufa to Nabhidhang for sacred Om Parvat darshan. Drive back down to Dharchula.",
+          "Day 5 — Dharchula to Jageshwar Dham / Almora (210 km | 6,100 ft): Descend through Pithoragarh with optional stop at Patal Bhuvaneshwar Cave. Evening darshan at ancient Jageshwar Dham (124 stone temples) or Chitai Golu Devta Mandir.",
+          "Day 6 — Jageshwar Dham / Almora to Kathgodam Drop (105 km): Return to Kathgodam railway station or Pantnagar Airport (PGH) with lifelong blessings of Mahadev."
+        ]
+      },
+      {
+        id: "cost-packages",
+        heading: "7. Adi Kailash Yatra 2027 Package Cost & Inclusions",
+        paragraphs: [
+          "Transparent per-person 2027 package pricing with Gotrek travels (ex Kathgodam / Haldwani) — covering tolls, driver allowance, fuel, SDM permit coordination, meals, and high-altitude stays:"
+        ],
+        bulletPoints: [
+          "Budget / Early-Bird Yatra (From ₹25,000 / person): Sharing 4x4 Bolero / Tempo Traveller, clean traditional village homestays, daily breakfast & dinner, basic oxygen canister, and full SDM permit filing.",
+          "Standard 6D/5N Homestay Package (₹28,000 / person): Core Adi Kailash, Om Parvat, Parvati Sarovar & Kalapani circuit with experienced local Kumaoni mountain driver, triple/quad sharing rooms, and sattvik vegetarian meals.",
+          "Premium 4x4 SUV Expedition (₹40,000 / person): Maximum 4 yatris per comfortable 4x4 SUV (Scorpio), upgraded Pithoragarh hotels + wooden cottages in Nabi, double/twin sharing rooms with heated blankets, priority medical oxygen cylinder + pulse oximeter, dedicated coordinator & extended temples (Patal Bhuvaneshwar, Jageshwar & Kainchi Dham).",
+          "VIP Helicopter Yatra Option (Custom Quote): Faster aerial route via Pithoragarh/Gunji helipad for senior citizens and time-constrained pilgrims, subject to 2027 heli slot availability."
+        ]
+      },
+      {
+        id: "how-to-reach",
+        heading: "8. How to Reach Adi Kailash from Major Indian Cities",
+        paragraphs: [
+          "You do not need to drive directly from metro cities into the high Himalayas. Reach Kumaon's gateway hubs first, then transfer smoothly with our local 4x4 fleet:"
+        ],
+        bulletPoints: [
+          "By Train (Best Budget Option): Overnight trains from Delhi/Anand Vihar (Ranikhet Express, Kathgodam Shatabdi, Sampark Kranti) reach Kathgodam (KGM) easily. Direct trains also connect Lucknow, Howrah (Kolkata), Mumbai, and Ahmedabad via Delhi/Bareilly.",
+          "By Flight to Pithoragarh (NGH): Alliance Air operates regional ATR flights from Delhi (DEL) and Dehradun (DED) to Naini Saini Airport, Pithoragarh — cutting road travel time dramatically.",
+          "By Flight to Pantnagar (PGH): Frequent flights from Delhi connect Pantnagar Airport, just ~35 km from Kathgodam/Haldwani.",
+          "By Road from Delhi NCR: Overnight Volvo/AC bus or private taxi from Delhi to Haldwani/Kathgodam (approx. 280 km / 6–7 hrs) or direct to Pithoragarh."
+        ]
+      },
+      {
+        id: "safety-packing",
+        heading: "9. Medical Fitness, Oxygen Safety, Mobile Network & Packing Tips",
+        paragraphs: [
+          "Good preparation makes a high-altitude pilgrimage effortless even for first-time Himalayan travellers and healthy senior citizens."
+        ],
+        bulletPoints: [
+          "Mobile Network & Internet: Jio and Airtel work decently up to Dharchula and sparingly in lower stretches. Above Dharchula (Gunji, Nabi, Jolingkong, Nabhidhang), only BSNL postpaid/local connections work intermittently — inform your family before ascending.",
+          "Clothing & Layering: Carry thermal innerwear (2 sets), fleece jacket, windproof/waterproof down jacket, woollen cap, waterproof gloves, warm woollen socks, UV sunglasses, and sturdy ankle-support trekking shoes.",
+          "High-Altitude Acclimatisation: Walk slowly, stay hydrated with warm water/ORS, avoid heavy oily meals at night, and carry prescribed altitude medication only after consulting your doctor.",
+          "Oxygen & Monitoring: Every Gotrek travels vehicle carries portable medical oxygen canisters/cylinders and pulse oximeters so SpO2 levels are checked at Gunji, Jolingkong, and Nabhidhang.",
+          "Cash & Documents: Carry ₹5,000–₹8,000 in cash (ATMs are reliable only up to Dharchula), printed copies of Aadhaar, medical certificate, police verification, and passport photos."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Is Adi Kailash Yatra open right now in December 2026?",
+        answer: "No. Adi Kailash and Om Parvat Yatra is closed for deep winter. The Jolingkong temple closed on November 5, 2026, and SDM Dharchula halted permits on November 10, 2026 due to heavy snowfall, sub-zero temperatures, and the annual winter migration of Rung villagers."
+      },
+      {
+        question: "When will Adi Kailash Yatra 2027 open?",
+        answer: "Permit registration is expected to open in late April 2027 (around April 28–30), with official ground travel expected to resume in early to mid-May 2027 (subject to BRO snow clearance and SDM Dharchula notification)."
+      },
+      {
+        question: "Why does Adi Kailash Yatra close in winter and monsoon?",
+        answer: "In winter (November–April), heavy snow blocks the 14,000+ ft passes, temperatures drop to -15°C to -25°C, and Rung villagers migrate down to Dharchula. In monsoon (July–August), heavy rainfall triggers landslides and road closures along the Kali River gorge."
+      },
+      {
+        question: "What is the best month to visit Adi Kailash and Om Parvat in 2027?",
+        answer: "May–June is best for dramatic fresh snow on Om Parvat and frozen edges around Parvati Sarovar, while late September–October offers the sharpest crystal-clear blue skies and lowest landslide risk."
+      },
+      {
+        question: "What documents are mandatory for the SDM Dharchula Inner Line Permit?",
+        answer: "Indian citizens need an Aadhaar Card (or approved Govt ID), 2–4 passport photographs, an MBBS doctor-signed Medical Fitness Certificate, and a Police Verification Report (or accepted affidavit). No passport or visa is required."
+      },
+      {
+        question: "What is the Adi Kailash Yatra 2027 package price?",
+        answer: "Packages with Gotrek travels start at ₹25,000 per person (early-bird budget), ₹28,000 for the Standard 6D/5N Homestay Package, and ₹38,000 for the Premium 4x4 SUV Expedition (max 4 yatris per SUV, wooden cottages, priority permit & medical oxygen cylinder)."
+      },
+      {
+        question: "Which mobile SIM works in Gunji, Jolingkong, and Om Parvat?",
+        answer: "Only BSNL works intermittently in upper Vyas Valley (Gunji/Nabi/Kalapani). Jio and Airtel work reliably up to Dharchula and Pithoragarh."
+      },
+      {
+        question: "What is the age limit and is oxygen provided?",
+        answer: "Pilgrims aged 9 to 70 years with valid medical clearance are eligible (70+ require enhanced medical approval). Every Gotrek travels vehicle carries medical oxygen and pulse oximeters."
+      }
+    ]
+  },
   {
     slug: "adi-kailash-parikrama-run-2-0-winners-guide",
     title: "Adi Kailash Parikrama Run 2.0: Full Race Report, Winners List, 70KM Ultra High-Altitude Guide & Extreme Endurance Stories",

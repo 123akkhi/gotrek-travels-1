@@ -293,7 +293,7 @@ export const InquiryModal = memo(({
         detail: { fullName, phone, destination, pickupLocation: resolvedPickup }
       }));
 
-      const message = `*Yatra Booking Inquiry 2027 — GoTrek Travels Pithoragarh*%0A%0A*Name:* ${encodeURIComponent(fullName)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Selected Destination:* ${encodeURIComponent(destination)}%0A*Pick-up City:* ${encodeURIComponent(resolvedPickup)}%0A*Preferred Travel Date:* ${encodeURIComponent(travelDate)} (${encodeURIComponent(formattedTravelDate)})%0A*Group Size:* ${encodeURIComponent(travellers)} Travelers%0A*Vehicle Preference:* ${encodeURIComponent(vehicle === "suv" ? "Scorpio / Isuzu 4x4" : "Bolero 4x4 Camper")}%0A${notes ? `*Special Request:* ${encodeURIComponent(notes)}%0A` : ""}%0A_Please share 2027 batch availability, inner line permit prerequisites, and confirmation details._`;
+      const message = `*Yatra Booking Inquiry 2027 — Gotrek travels Pithoragarh*%0A%0A*Name:* ${encodeURIComponent(fullName)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Selected Destination:* ${encodeURIComponent(destination)}%0A*Pick-up City:* ${encodeURIComponent(resolvedPickup)}%0A*Preferred Travel Date:* ${encodeURIComponent(travelDate)} (${encodeURIComponent(formattedTravelDate)})%0A*Group Size:* ${encodeURIComponent(travellers)} Travelers%0A*Vehicle Preference:* ${encodeURIComponent(vehicle === "suv" ? "Scorpio /  4x4" : "Bolero 4x4 Camper")}%0A${notes ? `*Special Request:* ${encodeURIComponent(notes)}%0A` : ""}%0A_Please share 2027 batch availability, inner line permit prerequisites, and confirmation details._`;
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
       setSubmitted(true);
@@ -902,7 +902,7 @@ export const InquiryModal = memo(({
                                 : "bg-white border-[#E6E2D3] text-[#1E293B] hover:bg-slate-50"
                             }`}
                           >
-                            Scorpio / Isuzu 4x4
+                            Scorpio / 4x4
                           </button>
                         </div>
                       </div>

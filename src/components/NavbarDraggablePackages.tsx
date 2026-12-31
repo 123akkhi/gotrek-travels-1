@@ -180,9 +180,9 @@ export const NAV_SACRED_PACKAGES: NavPackageItem[] = [
     id: "nav-ak-2",
     pillar: "adi-kailash",
     title: "Premium Spiritual Expedition",
-    subtitle: "Luxury 4x4 Isuzu / Scorpio · Deluxe Homestays",
+    subtitle: "Luxury 4x4  / Scorpio · Deluxe Homestays",
     duration: "7D / 6N",
-    price: "₹45,000",
+    price: "₹40,000",
     originalPrice: "₹55,000",
     location: "Kathgodam → Gunji → Nabi Village",
     altitude: "14,500 ft",
@@ -543,14 +543,6 @@ const PILLAR_CONFIG: {
     color: "from-amber-500 to-amber-600",
   },
   {
-    id: "himachal",
-    label: "Himachal Pradesh Trips",
-    shortLabel: "Himachal",
-    icon: <Compass size={15} className="text-emerald-400" />,
-    tag: "Spiti, Manali, Shimla, Dharamshala, Kasol, Kinnaur & Dalhousie",
-    color: "from-emerald-500 to-cyan-600",
-  },
-  {
     id: "adi-kailash",
     label: "Adi Kailash & Om Parvat",
     shortLabel: "Adi Kailash",
@@ -558,13 +550,13 @@ const PILLAR_CONFIG: {
     tag: "Official Local Operator · Opens May 2027",
     color: "from-amber-500 to-orange-500",
   },
-  {
-    id: "dodham",
-    label: "Do Dham Packages",
-    shortLabel: "Do Dham",
-    icon: <Flame size={15} className="text-amber-400" />,
-    tag: "Kedarnath & Badrinath · Yamunotri & Gangotri",
-    color: "from-amber-500 to-red-600",
+   {
+    id: "kailash-mansarovar",
+    label: "Kailash Mansarovar",
+    shortLabel: "Mansarovar",
+    icon: <Sun size={15} className="text-sky-400" />,
+    tag: "Old Lipulekh View (No China Visa) & Heli",
+    color: "from-sky-500 to-blue-600",
   },
   {
     id: "chardham",
@@ -574,6 +566,24 @@ const PILLAR_CONFIG: {
     tag: "Garhwal 4-Shrines Circuit & VIP Helicopter",
     color: "from-orange-500 to-red-600",
   },
+  {
+    id: "himachal",
+    label: "Himachal Pradesh Trips",
+    shortLabel: "Himachal",
+    icon: <Compass size={15} className="text-emerald-400" />,
+    tag: "Spiti, Manali, Shimla, Dharamshala, Kasol, Kinnaur & Dalhousie",
+    color: "from-emerald-500 to-cyan-600",
+  },
+  
+  {
+    id: "dodham",
+    label: "Do Dham Packages",
+    shortLabel: "Do Dham",
+    icon: <Flame size={15} className="text-amber-400" />,
+    tag: "Kedarnath & Badrinath · Yamunotri & Gangotri",
+    color: "from-amber-500 to-red-600",
+  },
+  
   {
     id: "kailash-mansarovar",
     label: "Kailash Mansarovar",

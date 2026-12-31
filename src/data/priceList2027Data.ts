@@ -18,8 +18,8 @@ export const ADI_KAILASH_PRICE_TABLES: AdiKailashPriceTable[] = [
     title: "Adi Kailash Yatra",
     duration: "6 Days / 5 Nights",
     rows: [
-      { category: "Elite", exDelhiDehradun: 30000, exKathgodam: 28000, exPithoragarh: 24000 },
-      { category: "Comfort / Standard", exDelhiDehradun: 27000, exKathgodam: 25000, exPithoragarh: 21000 },
+      { category: "Elite", exDelhiDehradun: 35000, exKathgodam: 28000, exPithoragarh: 24000 },
+      { category: "Comfort / Standard", exDelhiDehradun: 30000, exKathgodam: 25000, exPithoragarh: 21000 },
     ],
   },
   {
@@ -27,8 +27,8 @@ export const ADI_KAILASH_PRICE_TABLES: AdiKailashPriceTable[] = [
     title: "Adi Kailash Yatra",
     duration: "5 Days / 4 Nights",
     rows: [
-      { category: "Elite", exDelhiDehradun: 28000, exKathgodam: 26000, exPithoragarh: 22000 },
-      { category: "Comfort / Standard", exDelhiDehradun: 25000, exKathgodam: 23000, exPithoragarh: 19000 },
+      { category: "Elite", exDelhiDehradun: 32000, exKathgodam: 26000, exPithoragarh: 22000 },
+      { category: "Comfort / Standard", exDelhiDehradun: 28000, exKathgodam: 23000, exPithoragarh: 19000 },
     ],
   },
   {
@@ -36,8 +36,8 @@ export const ADI_KAILASH_PRICE_TABLES: AdiKailashPriceTable[] = [
     title: "Adi Kailash with Darma Valley",
     duration: "6 Days / 5 Nights",
     rows: [
-      { category: "Elite", exDelhiDehradun: 35000, exKathgodam: 33000, exPithoragarh: 29000 },
-      { category: "Comfort / Standard", exDelhiDehradun: 30000, exKathgodam: 28000, exPithoragarh: 24000 },
+      { category: "Elite", exDelhiDehradun: 40000, exKathgodam: 33000, exPithoragarh: 29000 },
+      { category: "Comfort / Standard", exDelhiDehradun: 35000, exKathgodam: 28000, exPithoragarh: 24000 },
     ],
   },
 ];

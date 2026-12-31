@@ -47,6 +47,30 @@ interface BlogDetailPageProps {
   onSelectArticle: (slug: string) => void;
 }
 
+interface SelectedImage {
+  url: string;
+  caption: string;
+  tag?: string;
+  altitude?: string;
+}
+
+interface NewsletterSubscription {
+  email: string;
+  name?: string;
+  topics: string[];
+  subscribedAt: string;
+}
+
+interface NewsletterRecord extends NewsletterSubscription {
+  source: string;
+}
+
+interface InternalBacklink {
+  label: string;
+  href: string;
+  tag: string;
+}
+
 export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
   slug,
   onBack,
@@ -192,6 +216,9 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
 
   useEffect(() => {
     setAllArticles(getAllBlogArticles());
+    fetchBlogsFromFirestore().then((live) => {
+      if (live && live.length > 0) setAllArticles(live);
+    }).catch(() => {});
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [slug]);
 
@@ -231,13 +258,38 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
   // Other related articles
   const relatedArticles = allArticles.filter((a) => a.slug !== article.slug).slice(0, 3);
 
+  const whatsappBookingUrl = `https://wa.me/917248285767?text=${encodeURIComponent(
+    `Namaste Gotrek travels! I just read "${article.title}" and want to book / check dates & price for the 2027 Yatra.`
+  )}`;
+
+  const handleInternalNav = (e: React.MouseEvent, path: string) => {
+    e.preventDefault();
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, "", path);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const internalBacklinks = [
+    { label: "Adi Kailash Yatra 2027", href: "/destinations/adi-kailash", tag: "Most Popular" },
+    { label: "Om Parvat Yatra 2027", href: "/destinations/om-parvat", tag: "Sacred Om" },
+    { label: "Inner Line Permit Dharchula", href: "/inner-line-permit-dharchula", tag: "Permit Guide" },
+    { label: "2027 Yatra Price List", href: "/price-list-2027", tag: "From ₹25,000" },
+    { label: "Adi Kailash From Delhi", href: "/destinations/adi-kailash-from-delhi", tag: "Route" },
+    { label: "Pithoragarh Flights (NGH)", href: "/pithoragarh-flights", tag: "Flights" },
+    { label: "Medical Fitness Pass", href: "/medical-fitness", tag: "Checklist" },
+    { label: "Kailash Mansarovar Yatra 2027", href: "/destinations/kailash-mansarovar", tag: "Overland" },
+    { label: "Char Dham Yatra 2027", href: "/destinations/chardham-yatra", tag: "Uttarakhand" },
+  ];
+
   return (
     <motion.article 
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -15 }}
       transition={{ duration: 0.35 }}
-      className="min-h-screen bg-[#FDFBF7] text-[#1E293B] pt-[104px] sm:pt-[116px] lg:pt-[124px] pb-20 font-sans relative overflow-hidden"
+      className="min-h-screen bg-[#FCF8F2] text-slate-900 pt-20 sm:pt-24 pb-20 font-sans relative overflow-hidden"
     >
       {/* Smooth Floating Om Light Motifs in Background */}
       <FloatingOmBackground density="rich" className="opacity-75" />
@@ -248,7 +300,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
           <button
             type="button"
             onClick={onBack}
-            className="min-h-[44px] inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-white border border-[#E6E2D3] text-xs font-bold text-slate-700 hover:text-slate-900 shadow-2xs hover:bg-slate-50 transition-colors cursor-pointer shrink-0"
+            className="min-h-[44px] inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-white border border-[#E2E8F0] text-xs font-bold text-slate-700 hover:text-slate-900 shadow-2xs hover:bg-slate-50 transition-colors cursor-pointer shrink-0"
           >
             <ArrowLeft size={14} />
             <span className="hidden sm:inline">Back to All Articles & Bulletins</span>
@@ -269,7 +321,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
             <button
               type="button"
               onClick={handleCopyLink}
-              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#E6E2D3] text-xs font-bold text-slate-700 hover:text-slate-900 shadow-2xs transition-colors cursor-pointer"
+              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#E2E8F0] text-xs font-bold text-slate-700 hover:text-slate-900 shadow-2xs transition-colors cursor-pointer"
               title="Copy Link"
             >
               {copied ? (
@@ -300,7 +352,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-[10px] font-bold uppercase tracking-[0.2em]"
           >
-            <BookOpen size={13} className="text-amber-800" />
+            <BookOpen size={13} className="text-orange-800" />
             <span>{article.category}</span>
           </motion.div>
 
@@ -327,7 +379,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="pt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-600 border-t border-b border-[#E6E2D3] py-3"
+            className="pt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-600 border-t border-b border-[#E2E8F0] py-3"
           >
             <div className="flex items-center gap-2">
               <img
@@ -339,28 +391,49 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
             </div>
             <span className="text-slate-300">•</span>
             <div className="flex items-center gap-1.5">
-              <Calendar size={13} className="text-amber-800" />
+              <Calendar size={13} className="text-orange-800" />
               <span>{article.publishedAt}</span>
             </div>
             <span className="text-slate-300">•</span>
             <div className="flex items-center gap-1.5">
-              <Clock size={13} className="text-amber-800" />
+              <Clock size={13} className="text-orange-800" />
               <span>{article.readTime}</span>
             </div>
             {article.views && (
               <>
                 <span className="text-slate-300">•</span>
                 <div className="flex items-center gap-1.5 text-slate-500">
-                  <Eye size={13} className="text-amber-800" />
+                  <Eye size={13} className="text-orange-800" />
                   <span>{article.views.toLocaleString()} Yatris read</span>
                 </div>
               </>
             )}
           </motion.div>
+
+          {/* Direct WhatsApp Booking & Package Action Bar */}
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={whatsappBookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all"
+            >
+              <WhatsAppIcon size={16} />
+              <span>Book Directly on WhatsApp</span>
+            </a>
+            <a
+              href={article.relatedTourSlug ? `/destinations/${article.relatedTourSlug}` : "/destinations/adi-kailash"}
+              onClick={(e) => handleInternalNav(e, article.relatedTourSlug ? `/destinations/${article.relatedTourSlug}` : "/destinations/adi-kailash")}
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-bold shadow-md transition-all"
+            >
+              <span>View 2027 Package &amp; Dates</span>
+              <ArrowRight size={15} />
+            </a>
+          </div>
         </motion.div>
 
         {/* Hero Cover Image */}
-        <div className="relative rounded-[32px] overflow-hidden border border-[#E6E2D3] shadow-lg aspect-[16/9] bg-slate-900">
+        <div className="relative rounded-[32px] overflow-hidden border border-[#E2E8F0] shadow-lg aspect-[16/9] bg-slate-900">
           <BlurUpImage
             src={article.coverImage}
             blurDataURL={getDestinationBlurPlaceholder(article.slug)}
@@ -374,8 +447,8 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
 
         {/* Article Summary Box */}
         <div className="p-6 rounded-3xl bg-amber-50/80 border border-amber-200 text-amber-950 space-y-2">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-amber-900 flex items-center gap-1.5">
-            <Sparkles size={14} className="text-amber-700" />
+          <div className="text-[10px] font-bold uppercase tracking-widest text-orange-900 flex items-center gap-1.5">
+            <Sparkles size={14} className="text-orange-700" />
             <span>Executive Article Summary</span>
           </div>
           <p className="text-xs sm:text-sm leading-relaxed font-medium">
@@ -385,9 +458,9 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
 
         {/* Table of Contents Box */}
         {article.tableOfContents && article.tableOfContents.length > 0 && (
-          <div className="p-6 rounded-3xl bg-white border border-[#E6E2D3] shadow-sm space-y-3">
+          <div className="p-6 rounded-3xl bg-white border border-[#E2E8F0] shadow-sm space-y-3">
             <div className="text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center gap-2">
-              <Compass size={16} className="text-amber-800" />
+              <Compass size={16} className="text-orange-800" />
               <span>Table of Contents & Quick Navigation</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -395,9 +468,9 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
                 <a
                   key={toc.id}
                   href={`#${toc.id}`}
-                  className="p-2 rounded-xl bg-[#FDFBF7] hover:bg-amber-100/60 text-slate-700 hover:text-amber-950 font-medium transition-colors flex items-center gap-2"
+                  className="p-2 rounded-xl bg-[#FFFFFF] hover:bg-amber-100/60 text-slate-700 hover:text-amber-950 font-medium transition-colors flex items-center gap-2"
                 >
-                  <span className="text-amber-800 font-bold">•</span>
+                  <span className="text-orange-800 font-bold">•</span>
                   <span>{toc.title}</span>
                 </a>
               ))}
@@ -406,10 +479,10 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
         )}
 
         {/* Article Body Sections */}
-        <div className="space-y-12 bg-white border border-[#E6E2D3] rounded-[32px] p-6 sm:p-10 shadow-sm">
+        <div className="space-y-12 bg-white border border-[#E2E8F0] rounded-[32px] p-6 sm:p-10 shadow-sm">
           {article.sections.map((section) => (
             <section key={section.id} id={section.id} className="space-y-5 scroll-mt-28">
-              <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#1E293B] border-b border-[#E6E2D3] pb-3">
+              <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#1E293B] border-b border-[#E2E8F0] pb-3">
                 {section.heading}
               </h2>
 
@@ -442,10 +515,10 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
 
               {/* Bullet Points */}
               {section.bulletPoints && section.bulletPoints.length > 0 && (
-                <ul className="space-y-2 bg-[#FDFBF7] p-5 rounded-2xl border border-[#E6E2D3]">
+                <ul className="space-y-2 bg-[#FFFFFF] p-5 rounded-2xl border border-[#E2E8F0]">
                   {section.bulletPoints.map((bp, bpIdx) => (
                     <li key={bpIdx} className="flex items-start gap-2 text-xs sm:text-sm text-slate-800 font-medium">
-                      <Check size={16} className="text-amber-800 shrink-0 mt-0.5" />
+                      <Check size={16} className="text-orange-800 shrink-0 mt-0.5" />
                       <span>{bp}</span>
                     </li>
                   ))}
@@ -455,8 +528,8 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
               {/* Photo Glimpses Grid if present */}
               {section.gallery && section.gallery.length > 0 && (
                 <div className="pt-2 pb-2 space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-900">
-                    <Camera size={16} className="text-amber-700" />
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-900">
+                    <Camera size={16} className="text-orange-700" />
                     <span>Visual Photo Glimpses ({section.gallery.length} Photos)</span>
                   </div>
 
@@ -488,7 +561,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
                             <ZoomIn size={14} />
                           </div>
                         </div>
-                        <div className="p-3 bg-[#FAF8F5] border-t border-stone-100">
+                        <div className="p-3 bg-[#F8FAFC] border-t border-stone-100">
                           <p className="text-xs text-slate-700 font-medium line-clamp-2 leading-relaxed">
                             {item.caption}
                           </p>
@@ -500,13 +573,62 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
               )}
             </section>
           ))}
+
+          {/* Top-Level Visual Gallery (if attached from device) */}
+          {article.gallery &&
+            article.gallery.length > 0 &&
+            !article.sections.some((s) => s.gallery && s.gallery.length > 0) && (
+              <div className="pt-4 pb-2 space-y-4">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-900">
+                  <Camera size={16} className="text-orange-700" />
+                  <span>Visual Photo Glimpses ({article.gallery.length} Photos)</span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {article.gallery.map((item, gIdx) => (
+                    <div
+                      key={gIdx}
+                      onClick={() => setSelectedImageForModal(item)}
+                      className="group relative rounded-2xl overflow-hidden bg-stone-900 border border-stone-200 cursor-pointer shadow-xs hover:shadow-md transition-all duration-300"
+                    >
+                      <div className="relative aspect-4/3 overflow-hidden">
+                        <BlurUpImage
+                          src={item.url}
+                          alt={item.caption}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+                        {item.tag && (
+                          <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[10px] font-bold tracking-wide border border-white/20">
+                            {item.tag}
+                          </span>
+                        )}
+                        {item.altitude && (
+                          <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-amber-500/90 text-slate-950 text-[10px] font-extrabold shadow-xs">
+                            {item.altitude}
+                          </span>
+                        )}
+                        <div className="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-slate-900 opacity-0 group-hover:opacity-100 transition-opacity shadow-xs">
+                          <ZoomIn size={14} />
+                        </div>
+                      </div>
+                      <div className="p-3 bg-[#F8FAFC] border-t border-stone-100">
+                        <p className="text-xs text-slate-700 font-medium line-clamp-2 leading-relaxed">
+                          {item.caption}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
         </div>
 
         {/* FAQs Accordion */}
         {article.faqs && article.faqs.length > 0 && (
-          <div className="bg-white border border-[#E6E2D3] rounded-[32px] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white border border-[#E2E8F0] rounded-[32px] p-6 sm:p-8 shadow-sm space-y-6">
             <div className="flex items-center gap-2.5">
-              <HelpCircle size={20} className="text-amber-800" />
+              <HelpCircle size={20} className="text-orange-800" />
               <h3 className="text-xl font-serif font-bold text-[#1E293B]">
                 Frequently Asked Pilgrim Questions
               </h3>
@@ -516,7 +638,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
               {article.faqs.map((faq, idx) => (
                 <div
                   key={idx}
-                  className="border border-[#E6E2D3] rounded-2xl overflow-hidden bg-[#FDFBF7]"
+                  className="border border-[#E2E8F0] rounded-2xl overflow-hidden bg-[#FFFFFF]"
                 >
                   <button
                     onClick={() => setOpenFaqIndex(openFaqIndex === idx ? null : idx)}
@@ -530,7 +652,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
                   </button>
 
                   {openFaqIndex === idx && (
-                    <div className="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-[#E6E2D3] bg-white">
+                    <div className="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-[#E2E8F0] bg-white">
                       {faq.answer}
                     </div>
                   )}
@@ -544,7 +666,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
         <section
           id="blog-newsletter-signup"
           aria-labelledby="newsletter-heading"
-          className="bg-linear-to-br from-[#FFFDF9] via-[#FAF6EE] to-[#F5EFE1] border border-amber-300/70 rounded-[28px] p-6 sm:p-10 shadow-sm relative overflow-hidden"
+          className="bg-linear-to-br from-[#FFFFFF] via-[#FAF6EE] to-[#F5EFE1] border border-amber-300/70 rounded-[28px] p-6 sm:p-10 shadow-sm relative overflow-hidden"
         >
           {/* Subtle decorative atmospheric gradients */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-amber-200/25 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
@@ -572,12 +694,12 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
                   </h3>
                   <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                     Thank you {newsletterSuccessData.name && newsletterSuccessData.name !== "Himalayan Traveler" ? <span className="font-semibold text-slate-800">{newsletterSuccessData.name}</span> : "pilgrim"}. 
-                    We have successfully registered <span className="font-bold text-amber-900 bg-amber-100/80 px-2 py-0.5 rounded-md">{newsletterSuccessData.email}</span> to receive verified Yatra bulletins, weather reports, and high-altitude travel tips.
+                    We have successfully registered <span className="font-bold text-orange-900 bg-amber-100/80 px-2 py-0.5 rounded-md">{newsletterSuccessData.email}</span> to receive verified Yatra bulletins, weather reports, and high-altitude travel tips.
                   </p>
                 </div>
 
                 {/* Subscribed Preferences Summary */}
-                <div className="bg-white/90 border border-[#E6E2D3] rounded-2xl p-4 max-w-lg mx-auto text-left space-y-3 shadow-2xs">
+                <div className="bg-white/90 border border-[#E2E8F0] rounded-2xl p-4 max-w-lg mx-auto text-left space-y-3 shadow-2xs">
                   <div className="flex items-center justify-between text-xs text-slate-500 font-semibold border-b border-slate-100 pb-2">
                     <span>Selected Advisory Topics:</span>
                     <span>Subscribed on {newsletterSuccessData.subscribedAt}</span>
@@ -586,15 +708,15 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
                     {newsletterSuccessData.topics.map((t, idx) => (
                       <span
                         key={idx}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-[11px] font-medium"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-orange-900 border border-amber-200 text-[11px] font-medium"
                       >
-                        <Check size={11} className="text-amber-700" />
+                        <Check size={11} className="text-orange-700" />
                         <span>{t}</span>
                       </span>
                     ))}
                   </div>
                   <div className="pt-2 text-[11px] text-slate-600 flex items-center gap-2">
-                    <Info size={13} className="text-amber-700 shrink-0" />
+                    <Info size={13} className="text-orange-700 shrink-0" />
                     <span>Next dispatch: 2027 Season Opening & Inner Line Permit Release Bulletin.</span>
                   </div>
                 </div>
@@ -621,8 +743,8 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
                 {/* Header Badge & Title */}
                 <div className="space-y-2.5 max-w-2xl">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/90 text-amber-900 border border-amber-300/80 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shadow-2xs">
-                      <Mail size={12} className="text-amber-800" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/90 text-orange-900 border border-amber-300/80 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shadow-2xs">
+                      <Mail size={12} className="text-orange-800" />
                       Official Yatra Dispatch • Free Newsletter
                     </span>
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
@@ -660,7 +782,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
                           className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
                             isSelected
                               ? "bg-amber-800 text-white border-amber-800 shadow-sm"
-                              : "bg-white/90 text-slate-700 border-[#E6E2D3] hover:border-amber-400 hover:bg-amber-50/50"
+                              : "bg-white/90 text-slate-700 border-[#E2E8F0] hover:border-amber-400 hover:bg-amber-50/50"
                           }`}
                         >
                           <span>{topic.icon}</span>
@@ -721,7 +843,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
                     <button
                       type="submit"
                       disabled={newsletterStatus === "submitting"}
-                      className="w-full min-h-[44px] py-3 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="w-full min-h-[44px] py-3 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-orange-800 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {newsletterStatus === "submitting" ? (
                         <>
@@ -767,11 +889,50 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
           </div>
         </section>
 
+        {/* Internal Backlinks Hub (Crawlable SEO Links to Core Yatra Pages) */}
+        <section
+          aria-label="Essential 2027 Yatra Pages"
+          className="bg-white border border-[#E9E0D2] rounded-[28px] p-6 sm:p-8 shadow-sm space-y-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Compass size={19} className="text-orange-600" />
+              <h3 className="text-lg sm:text-xl font-serif font-bold text-slate-900">
+                Essential Adi Kailash &amp; Yatra Links (2027)
+              </h3>
+            </div>
+            <span className="text-[11px] font-semibold text-orange-700 bg-orange-50 border border-orange-200 px-2.5 py-0.5 rounded-full">
+              Official Gotrek travels Pages
+            </span>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-600">
+            Jump directly to live package prices, SDM Dharchula permit rules, flight timings, and medical fitness pass before you book.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
+            {internalBacklinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleInternalNav(e, link.href)}
+                className="group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#FCF8F2] hover:bg-orange-50 border border-[#E9E0D2] hover:border-orange-300 text-xs font-bold text-slate-800 hover:text-orange-700 transition-all"
+              >
+                <span className="truncate">{link.label}</span>
+                <span className="flex items-center gap-1 shrink-0">
+                  <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-white text-orange-700 border border-orange-200">
+                    {link.tag}
+                  </span>
+                  <ArrowRight size={13} className="text-orange-600 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+
         {/* Consultation Callout CTA */}
         <div className="rounded-[32px] bg-[#1E293B] text-white p-8 sm:p-10 text-center space-y-6 shadow-xl relative overflow-hidden">
           <div className="space-y-2 max-w-xl mx-auto">
             <h3 className="text-2xl sm:text-3xl font-serif font-light">
-              Planning Your <span className="text-amber-400 font-normal italic">2027 Sacred Expedition?</span>
+              Planning Your <span className="text-orange-400 font-normal italic">2027 Sacred Expedition?</span>
             </h3>
             <p className="text-slate-300 text-xs sm:text-sm">
               Our Dharchula permit liaison officers and high-altitude mountain drivers handle all permits, 4x4 vehicles, and verified Kumaoni homestays.
@@ -779,9 +940,18 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={whatsappBookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white font-bold text-xs uppercase tracking-wider shadow-md transition-all"
+            >
+              <WhatsAppIcon size={16} />
+              <span>Book on WhatsApp</span>
+            </a>
             <button
               onClick={() => onOpenInquiry(article.title)}
-              className="px-6 py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-md hover:scale-102 transition-all cursor-pointer"
+              className="px-6 py-3 rounded-full bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs uppercase tracking-wider shadow-md hover:scale-102 transition-all cursor-pointer"
             >
               Consult Expedition Director
             </button>
@@ -803,7 +973,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
               </h3>
               <button
                 onClick={onBack}
-                className="text-xs font-bold text-amber-900 hover:underline flex items-center gap-1"
+                className="text-xs font-bold text-orange-900 hover:underline flex items-center gap-1"
               >
                 <span>View All</span>
                 <ArrowRight size={13} />
@@ -812,10 +982,14 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {relatedArticles.map((rel) => (
-                <div
+                <a
                   key={rel.slug}
-                  onClick={() => onSelectArticle(rel.slug)}
-                  className="group bg-white border border-[#E6E2D3] rounded-[24px] overflow-hidden shadow-2xs hover:shadow-lg transition-all duration-300 cursor-pointer flex flex-col justify-between"
+                  href={`/blogs/${rel.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onSelectArticle(rel.slug);
+                  }}
+                  className="group bg-white border border-[#E2E8F0] rounded-[24px] overflow-hidden shadow-2xs hover:shadow-lg transition-all duration-300 cursor-pointer flex flex-col justify-between"
                 >
                   <div className="aspect-[16/10] overflow-hidden bg-slate-900">
                     <BlurUpImage
@@ -830,19 +1004,19 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
                   </div>
                   <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
                     <div className="space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-orange-800">
                         {rel.category}
                       </span>
-                      <h4 className="text-xs sm:text-sm font-bold font-serif text-slate-900 line-clamp-2 group-hover:text-amber-900 transition-colors">
+                      <h4 className="text-xs sm:text-sm font-bold font-serif text-slate-900 line-clamp-2 group-hover:text-orange-900 transition-colors">
                         {rel.title}
                       </h4>
                     </div>
-                    <span className="text-[11px] font-bold text-amber-900 flex items-center gap-1 group-hover:translate-x-1 transition-transform pt-2">
+                    <span className="text-[11px] font-bold text-orange-900 flex items-center gap-1 group-hover:translate-x-1 transition-transform pt-2">
                       <span>Read Guide</span>
                       <ArrowRight size={12} />
                     </span>
                   </div>
-                </div>
+                </a>
               ))}
             </div>
           </div>
@@ -902,4 +1076,19 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({
 };
 
 export default BlogDetailPage;
+
+async function fetchBlogsFromFirestore(): Promise<BlogArticle[]> {
+  if (typeof window === "undefined") return [];
+
+  try {
+    const firebase = (window as any).firebase;
+    if (!firebase?.firestore) return [];
+
+    const snapshot = await firebase.firestore().collection("blogs").get();
+    return snapshot.docs.map((doc: { data: () => BlogArticle }) => doc.data());
+  } catch (error) {
+    console.warn("Unable to load live blog articles from Firestore:", error);
+    return [];
+  }
+}
 

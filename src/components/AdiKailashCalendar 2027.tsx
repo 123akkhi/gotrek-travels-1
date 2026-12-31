@@ -318,7 +318,7 @@ export const AdiKailashCalendar2027: React.FC<AdiKailashCalendar2027Props> = ({ 
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#F5C563]">
               <Calendar size={14} />
-              <span>GoTrek Travels · UTDB Approved</span>
+              <span>Gotrek travels · UTDB Approved</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-white">
               Adi Kailash &amp; Om Parvat Yatra

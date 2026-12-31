@@ -43,7 +43,7 @@ export const GoTrekLogo: React.FC<GoTrekLogoProps> = ({
         {currentSrcIndex < sources.length ? (
           <img
             src={sources[currentSrcIndex]}
-            alt="GoTrek Travels Official Emblem"
+            alt="Gotrek travels Official Emblem"
             onError={handleImgError}
             loading="eager"
             decoding="async"

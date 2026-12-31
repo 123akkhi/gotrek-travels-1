@@ -178,7 +178,7 @@ export const ContactSection = memo(({ onOpenInquiry }: ContactSectionProps) => {
               <div className="space-y-4 text-xs text-slate-700">
                 <div className="p-3.5 rounded-2xl bg-[#F8F6F0] border border-[#E6E2D3] space-y-1 hover:border-amber-400 transition-colors">
                   <div className="font-bold text-slate-900 flex items-center justify-between">
-                    <span>GoTrek Travels Head Office</span>
+                    <span>Gotrek travels Head Office</span>
                     <span className="text-[9px] bg-amber-200 text-amber-950 px-2 py-0.5 rounded-full font-bold">Main Office</span>
                   </div>
                   <p className="text-slate-700 font-medium">Roadways Workshop Road, Opp. Joshi Bhawan, Chandrabhaga, Pithoragarh, Uttarakhand</p>
