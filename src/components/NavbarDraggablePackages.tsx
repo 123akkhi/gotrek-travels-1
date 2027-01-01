@@ -183,7 +183,7 @@ export const NAV_SACRED_PACKAGES: NavPackageItem[] = [
     subtitle: "Luxury 4x4  / Scorpio · Deluxe Homestays",
     duration: "7D / 6N",
     price: "₹40,000",
-    originalPrice: "₹55,000",
+    originalPrice: "₹40,000",
     location: "Kathgodam → Gunji → Nabi Village",
     altitude: "14,500 ft",
     badge: "Luxury 4x4",
