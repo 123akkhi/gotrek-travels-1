@@ -362,7 +362,7 @@ export const YATRA_TIERS: YatraTier[] = [
       "Best For: Budget Yatris, Solo Pilgrims & Adventurers",
     ],
   },
-  {
+{
     key: "premium",
     slug: "adi-kailash-spiritual-expedition-premium",
     label: "Premium Spiritual Expedition",
