@@ -291,7 +291,7 @@ export const WomenSpecialBatchPage = memo(function WomenSpecialBatchPage({
           {/* Quick Price Badge */}
           <div className="hidden lg:flex items-center gap-2 text-right shrink-0">
             <span className="text-[11px] text-rose-900 font-medium">All-Inclusive</span>
-            <span className="text-base font-black text-rose-800">₹36,500</span>
+            <span className="text-base font-black text-rose-800">₹27,000</span>
             <span className="text-[10px] text-slate-500">/ yatri</span>
           </div>
         </div>
@@ -833,7 +833,7 @@ export const WomenSpecialBatchPage = memo(function WomenSpecialBatchPage({
 
             <div className="flex items-baseline gap-2">
               <span className="font-serif text-3xl sm:text-4xl font-extrabold text-rose-800">
-                ₹36,500
+                ₹27,000
               </span>
               <span className="text-xs text-slate-500 font-medium">
                 per yatri (Ex-Kathgodam 6D/5N)
