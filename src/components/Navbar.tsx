@@ -263,7 +263,7 @@ const PACKAGES_SHOWCASE: PackageShowcaseCard[] = [
     type: "package",
   },
   {
-    title: "tual Expedition",
+    title: "Spirtual Expedition",
     duration: "7D / 6N",
     price: "₹40,000",
     badge: "VIP Comfort",
